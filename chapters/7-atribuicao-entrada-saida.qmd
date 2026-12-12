@@ -8,27 +8,203 @@
 
 <!-- Base: slides de Algoritmos — Aula7-atribuicao-es (atribuicao-es.tex). -->
 
-<!-- A escrever. -->
+Constantes, variáveis e expressões descrevem os dados e os cálculos de um algoritmo,
+mas sozinhas não fazem nada acontecer. Quem age são os **comandos**. Um **comando** é
+uma ação a ser executada num dado momento, como "guarde este valor nesta variável"
+ou "escreva este resultado". Os principais comandos usados nos algoritmos são:
+
+- o comando de **atribuição**;
+- os comandos de **entrada** e de **saída**;
+- a **estrutura sequencial**;
+- a **estrutura condicional**;
+- a **estrutura de repetição**.
+
+Este capítulo trata dos três primeiros; as estruturas condicional e de repetição são
+os assuntos do @sec-condicao e do @sec-repeticao. Como nos capítulos anteriores, as
+definições e a notação seguem @farrer1999.
 
 ## Comando de atribuição
 
-<!-- A escrever. -->
+O **comando de atribuição** fornece um valor a uma variável. A sua forma geral, no
+pseudocódigo, é
+
+$$
+\textit{identificador} \leftarrow \textit{expressão}
+$$
+
+em que:
+
+- o **identificador** é o nome da variável que recebe o valor;
+- a seta $\leftarrow$ é o símbolo da atribuição, lido "recebe";
+- a **expressão** pode ser aritmética, lógica ou literal, e o seu valor, calculado no
+  momento da execução do comando, é guardado na variável.
+
+O tipo da variável e o tipo do valor atribuído devem ser **compatíveis**: uma variável
+numérica recebe números, uma lógica recebe verdadeiro ou falso, e uma literal recebe
+literais. São exemplos de atribuições:
+
+- $K \leftarrow 1$
+- $\mathrm{COR} \leftarrow \text{"VERDE"}$
+- $\mathrm{TESTE} \leftarrow \text{falso}$
+- $A \leftarrow B$
+- $\mathrm{MEDIA} \leftarrow \mathrm{SOMA} / N$
+- $\mathrm{COD} \leftarrow \mathrm{N2} + 1 \geq 5$
+- $\mathrm{SIM} \leftarrow X = 0$ **e** $Y \neq 2$
+- $\mathrm{TOTAL} \leftarrow \sqrt{N + \mathrm{X2} + Y}$
+
+Nos três primeiros exemplos, a expressão é uma constante. Em $A \leftarrow B$, a
+variável $A$ recebe uma cópia do valor de $B$, e $B$ não muda. Em
+$\mathrm{COD} \leftarrow \mathrm{N2} + 1 \geq 5$, a expressão é uma relação, e
+$\mathrm{COD}$ é uma variável lógica, que recebe verdadeiro ou falso.
+
+### Atribuição não é igualdade
+
+A atribuição se parece com uma igualdade da matemática, mas não é. O comando
+$X \leftarrow X + 1$ não tem sentido como equação (nenhum número é igual a ele mesmo
+mais 1), mas é um comando perfeitamente válido: ele calcula o valor de $X + 1$, usando
+o valor **atual** de $X$, e guarda o resultado em $X$, no lugar do valor anterior. Se
+$X$ valia 5, passa a valer 6.
+
+Uma atribuição é executada sempre em duas etapas:
+
+1. a expressão do lado direito é calculada, com os valores que as variáveis têm
+   naquele momento;
+2. o resultado é guardado na variável do lado esquerdo, e o valor anterior dela é
+   perdido.
+
+É por isso que o pseudocódigo usa a seta $\leftarrow$, e não o sinal $=$: a seta
+mostra o sentido em que o valor "anda", da expressão para a variável.
+
+### Atribuição na linguagem Simples
+
+Na linguagem Simples, a atribuição é escrita com os dois caracteres `<-`, que
+lembram a seta. Os exemplos acima ficam assim (com `nao` e `=` no lugar de $\geq$ e
+$\neq$, como vimos no @sec-expressoes; a raiz quadrada não existe na linguagem):
+
+```{.simples .executavel}
+programa atribuicoes
+    inteiro k n n2
+    real soma media x y
+    logico teste cod sim
+    literal cor
+inicio
+    k <- 1
+    cor <- "VERDE"
+    teste <- F
+    soma <- 17
+    n <- 4
+    media <- soma / n
+    n2 <- 3
+    cod <- nao (n2 + 1 < 5)
+    x <- 0
+    y <- 2
+    sim <- x = 0 e nao (y = 2)
+    escreva "k = " k ", cor = " cor ", teste = " teste
+    escreva "media = " media ", cod = " cod ", sim = " sim
+fimprograma
+```
+
+O compilador da linguagem Simples verifica a compatibilidade dos tipos. Uma variável
+`real` pode receber um valor inteiro, que é convertido para real, mas o contrário não
+vale: atribuir `4,25` a uma variável `inteiro` é um erro, porque a parte fracionária
+seria perdida. Também é erro atribuir um literal a uma variável numérica.
+
+O programa a seguir mostra que a atribuição substitui o valor da variável, usando o
+valor anterior no cálculo do novo.
+
+```{.simples .executavel}
+programa contador
+    inteiro x
+inicio
+    x <- 5
+    escreva "x vale " x
+    x <- x + 1
+    escreva "x vale " x
+    x <- x * 2
+    escreva "x vale " x
+fimprograma
+```
+
+::: {.content-visible when-format="html"}
+Execute o programa com o botão **🐞 Depurar** e avance com **Próxima**: o painel ao lado
+do editor mostra o valor de `x` mudando a cada atribuição.
+:::
 
 ## Comandos de entrada e saída
 
-<!-- A escrever. -->
+As unidades de **entrada** e de **saída** são os dispositivos que permitem a
+comunicação entre o usuário e o computador. Pelo **teclado**, o dispositivo de
+entrada mais comum, o usuário fornece ao programa os dados, que vão para a memória do
+computador. Pelo **monitor**, a tela, o dispositivo de saída mais comum, o computador
+apresenta ao usuário os resultados e outras mensagens. No computador simplificado do
+@sec-computador, esses papéis eram da bandeja de cartões e da máquina de escrever.
+
+Uma pergunta importante é: **como se determina o momento** em que os dados entram no
+programa e o momento em que os resultados saem para o usuário? Essa é uma tarefa do
+programador, que determina esses momentos no algoritmo por meio dos comandos de
+entrada e de saída.
 
 ### Comando de leitura
 
-<!-- A escrever. -->
+O comando de entrada, ou **comando de leitura**, tem a forma geral
+
+```pseudocodigo
+leia lista-de-identificadores
+```
+
+em que **leia** é a palavra-chave do comando e a **lista de identificadores** tem os
+nomes das variáveis, separados por vírgulas, que vão receber os valores lidos do
+dispositivo de entrada.
+
+Na execução do comando de leitura, o algoritmo **para** e fica aguardando a entrada
+dos dados. No computador, o comando faz com que o programa pare e espere que o usuário
+digite um valor no teclado e tecle **Enter**, para finalizar a entrada. Os valores
+digitados são guardados nas variáveis da lista, na mesma ordem.
 
 ### Comando de saída
 
-<!-- A escrever. -->
+O comando de saída, ou **comando de escrita**, tem a forma geral
 
-## Estrutura sequencial
+```pseudocodigo
+escreva lista-de-expressões
+```
 
-<!-- A escrever. -->
+em que **escreva** é a palavra-chave do comando e a **lista de expressões** tem uma ou
+mais expressões, separadas por vírgulas, cujos valores, depois de calculados, são
+apresentados no dispositivo de saída. As expressões podem ser constantes literais,
+como mensagens para o usuário, variáveis ou cálculos. Por exemplo:
+
+```pseudocodigo
+leia X
+leia NOME, N, Y
+escreva SOMA
+escreva "Dobro da idade = ", IDADE * 2
+escreva "MEDIA = ", TOTAL / QTDADE
+```
+
+O primeiro comando lê um valor para $X$; o segundo lê três valores, para
+$\mathrm{NOME}$, $N$ e $Y$. O terceiro escreve o valor de $\mathrm{SOMA}$; os dois
+últimos escrevem uma mensagem seguida do resultado de um cálculo.
+
+### Entrada e saída na linguagem Simples
+
+Na linguagem Simples, os comandos são `leia` e `escreva`, com duas diferenças em
+relação ao pseudocódigo:
+
+- o `leia` lê **uma** variável de cada vez. Para ler três variáveis, usam-se três
+  comandos `leia`. Na execução, porém, o usuário pode digitar os três valores numa
+  mesma linha, separados por espaços: cada `leia` usa o valor seguinte. Um literal é
+  a exceção: o `leia` de uma variável literal lê a linha inteira digitada, com os
+  espaços;
+- os itens do `escreva` são separados por **espaços**, e não por vírgulas, e as
+  expressões com operadores ficam entre parênteses. Os itens são escritos um logo
+  depois do outro, sem espaço entre eles, e cada `escreva` escreve uma linha.
+
+O valor digitado precisa ser do tipo da variável: se o usuário digitar `abc` para uma
+variável inteira, o jswi avisa que o valor é inválido e pede de novo. Os números reais
+podem ser digitados com vírgula ou com ponto.
+
+O programa a seguir lê dois números e escreve a soma.
 
 ```{.simples .executavel entrada="12 30"}
 programa soma
@@ -40,6 +216,123 @@ inicio
 fimprograma
 ```
 
+::: {.content-visible when-format="html"}
+Ao executar, o terminal mostra `?` e espera um valor. Digite `12`, tecle Enter, depois
+`30` e Enter; ou digite `12 30` numa só linha.
+:::
+
+Um bom programa sempre avisa o usuário do que ele deve digitar. Sem a mensagem, o
+usuário vê o programa parado, sem saber o que se espera dele. O programa a seguir
+escreve uma mensagem antes de cada leitura.
+
+```{.simples .executavel}
+programa aluno
+    literal nome
+    real nota
+inicio
+    escreva "Nome do aluno:"
+    leia nome
+    escreva "Nota:"
+    leia nota
+    escreva "Aluno: " nome
+    escreva "Nota: " nota ", o dobro da nota é " (nota * 2)
+fimprograma
+```
+
+::: {.content-visible when-format="html"}
+Como `nome` é literal, digite o nome e tecle Enter; só depois digite a nota.
+:::
+
+## Estrutura sequencial
+
+Os comandos de um algoritmo, se não houver indicação em contrário, são executados
+numa **sequência linear**, na ordem em que estão escritos, de cima para baixo. Essa é
+a **estrutura sequencial**, que já vimos no @sec-algoritmos. Ela é consequência do
+ciclo de máquina do @sec-computador: depois de executar uma instrução, o processador
+passa à instrução seguinte.
+
+Um algoritmo completo, em pseudocódigo, com a estrutura sequencial:
+
+```pseudocodigo
+algoritmo
+    declare A, B, C numérico
+    leia A, B
+    C ← (A + B) / B
+    escreva A, B, C
+fim-algoritmo
+```
+
+O algoritmo declara as variáveis, lê os valores de $A$ e de $B$, calcula $C$ e
+escreve os três valores. A ordem é essencial: $C$ só pode ser calculado depois que
+$A$ e $B$ forem lidos, e só pode ser escrito depois de calculado. Em Simples:
+
+```{.simples .executavel entrada="6 2"}
+programa sequencial
+    real a b c
+inicio
+    leia a
+    leia b
+    c <- (a + b) / b
+    escreva a " " b " " c
+fimprograma
+```
+
+Quase todo algoritmo com estrutura sequencial segue o mesmo roteiro, em três
+partes: **entrada** dos dados, **processamento** (os cálculos) e **saída** dos
+resultados. Para desenvolver um algoritmo desse tipo, pergunte:
+
+1. quais são os dados de que o algoritmo precisa? Eles serão lidos;
+2. quais são os resultados que o algoritmo deve apresentar? Eles serão escritos;
+3. como os resultados são calculados a partir dos dados? Esses cálculos são as
+   atribuições.
+
+Vejamos um exemplo: converter uma temperatura de graus Celsius para graus Fahrenheit.
+O dado é a temperatura em Celsius, $C$; o resultado é a temperatura em Fahrenheit,
+$F$; e o cálculo é dado pela fórmula $F = C \times 9/5 + 32$.
+
+```{.simples .executavel entrada="36,5"}
+programa temperatura
+    real celsius fahrenheit
+inicio
+    escreva "Temperatura em graus Celsius:"
+    leia celsius
+    fahrenheit <- celsius * 9 / 5 + 32
+    escreva "Em graus Fahrenheit: " fahrenheit
+fimprograma
+```
+
 ## Exercícios
 
-<!-- A escrever. -->
+1. Após a execução dos comandos de atribuição abaixo, quais serão os valores
+   guardados em $\mathrm{NOME}$, $\mathrm{SOMA}$ e $\mathrm{TUDO}$, supondo que
+   $\mathrm{NUM}$, $X$, $\mathrm{COR}$, $\mathrm{DIA}$, $\mathrm{TESTE}$ e
+   $\mathrm{COD}$ valem, respectivamente, 5, 2,5, "AZUL", "TERÇA", falso e
+   verdadeiro?
+   a) $\mathrm{NOME} \leftarrow \mathrm{DIA}$;
+   b) $\mathrm{SOMA} \leftarrow \mathrm{NUM}^2 / X + \mathrm{ARREDONDA}(X + 1)$;
+   c) $\mathrm{TUDO} \leftarrow$ **não** $\mathrm{TESTE}$ **ou** $\mathrm{COD}$ **e**
+   $\mathrm{SOMA} < X$.
+2. Foram digitadas três linhas, cada uma com o nome e a nota de um aluno:
+   PAULO 100, MARIA 75 e JOSÉ 80. Escreva os comandos de entrada, em pseudocódigo,
+   para ler essas linhas e guardar os valores em variáveis. Depois, escreva os
+   comandos de saída para escrever os valores lidos.
+3. Desenvolva um algoritmo completo para calcular a área de um quadrado: declare as
+   variáveis, leia o valor do lado, calcule a área e apresente o valor calculado.
+4. Desenvolva um algoritmo para calcular a área de um círculo, dada pela fórmula
+   $\mathrm{AREA} = 3{,}14 \times \mathrm{RAIO}^2$.
+5. Construa um algoritmo que calcule o salário líquido de um professor. Os dados
+   são o valor da hora-aula, o número de aulas dadas no mês e o percentual de desconto
+   do INSS.
+6. Desenvolva um algoritmo para calcular a quantidade de litros de combustível gastos
+   numa viagem, considerando que o carro faz 12 km por litro. O usuário fornece o
+   tempo gasto na viagem e a velocidade média. A distância percorrida é
+   $\mathrm{DISTANCIA} = \mathrm{TEMPO} \times \mathrm{VELOCIDADE}$, e os litros
+   usados são $\mathrm{LITROS} = \mathrm{DISTANCIA} / 12$.
+7. Desenvolva um algoritmo que leia dois valores para as variáveis $A$ e $B$ e troque
+   os valores, de forma que $A$ passe a ter o valor de $B$ e $B$ passe a ter o valor de
+   $A$. Apresente os valores trocados. Dica: por que $A \leftarrow B$ seguido de
+   $B \leftarrow A$ não funciona?
+8. Desenvolva um algoritmo que leia dois valores inteiros, $A$ e $B$, e calcule a
+   soma, a diferença, o produto e a divisão de $A$ por $B$, apresentando os quatro
+   resultados.
+9. Escreva na linguagem Simples os algoritmos dos exercícios 3 a 8 e execute-os.

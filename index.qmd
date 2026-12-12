@@ -6,7 +6,7 @@ Este livro é uma introdução à construção de **algoritmos** e à programaç
 
 Os materiais reunidos aqui foram desenvolvidos e utilizados pelo autor ao longo de vários anos na disciplina de **Algoritmos**, na Universidade Federal de Alfenas (UNIFAL-MG). As apresentações usadas em aula foram reorganizadas e ampliadas para compor este livro.
 
-A notação de algoritmos em pseudocódigo, as definições dos itens fundamentais (ação, algoritmo, constantes, variáveis, expressões, comandos) e vários exemplos seguem o livro *Algoritmos Estruturados* [@farrer1999], adotado como referência na disciplina. O computador simplificado do @sec-computador foi adaptado do material de Resende [@resende2007].
+A notação de algoritmos em pseudocódigo, as definições dos itens fundamentais (ação, algoritmo, constantes, variáveis, expressões, comandos) e vários exemplos seguem o livro *Algoritmos Estruturados* [@farrer1999], adotado como referência na disciplina. O computador simplificado, apresentado no [Capítulo 2](chapters/2-computador-simplificado.qmd), foi adaptado do material de Resende [@resende2007].
 
 ## Como usar os exemplos {.unnumbered}
 
