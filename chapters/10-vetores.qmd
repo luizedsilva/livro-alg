@@ -8,62 +8,406 @@
 
 <!-- Base: slides de Algoritmos — Aula10-vetor (vetor.tex) e Aula-EXTRA(vetor) (vetor.tex). -->
 
-<!-- A escrever. -->
+Até aqui, cada variável guardava um único valor. Considere, porém, o seguinte
+problema: calcular a média das notas dos 10 alunos de uma disciplina e determinar
+quantos alunos tiveram nota maior que a média.
+
+Com o que vimos no @sec-repeticao, calcular a média é fácil: basta ler as notas numa
+repetição, somando-as num acumulador. O problema está na segunda parte. Só depois de
+ler **todas** as notas é que a média é conhecida, e só então podemos comparar cada
+nota com ela. Mas, a essa altura, as notas já foram lidas, uma de cada vez, na mesma
+variável, e cada uma apagou a anterior. Precisamos **guardar** as notas lidas para
+**processá-las de novo**.
+
+Uma solução seria declarar dez variáveis, $\mathrm{NOTA1}$, $\mathrm{NOTA2}$, …,
+$\mathrm{NOTA10}$, mas ela não serve para uma turma de 50 ou de 500 alunos, e nem
+poderíamos usar uma repetição para percorrê-las, porque cada uma tem um nome
+diferente. A solução adequada são as **variáveis compostas**, também chamadas de
+**estruturas de dados**: conjuntos de variáveis agrupadas sob um único nome. Como nos
+capítulos anteriores, as definições e a notação seguem @farrer1999.
 
 ## Variáveis compostas homogêneas
 
-<!-- A escrever. -->
+Uma **variável composta homogênea** é um conjunto de variáveis do **mesmo tipo**
+(daí o nome *homogênea*), com **um único nome** para o conjunto, cujas variáveis podem
+ser acessadas **individualmente** por meio de um **índice**. Ela é indicada
+justamente para os problemas em que precisamos guardar os dados lidos para
+reprocessá-los.
+
+No exemplo, o conjunto das 10 notas pode formar uma variável composta homogênea, à
+qual se associa o nome único $\mathrm{NOTA}$. Para acessar a $n$-ésima nota do
+conjunto, escreve-se $\mathrm{NOTA}[n]$, em que $n$ é um valor ou uma variável
+inteira. A @tbl-nota mostra a variável com as notas de uma turma.
+
+|                   | 1 | 2 | 3 | 4 | 5   | 6   | 7 | 8 | 9 | 10  |
+|-------------------|:-:|:-:|:-:|:-:|:---:|:---:|:-:|:-:|:-:|:---:|
+| $\mathrm{NOTA}$   | 6 | 7 | 8 | 5 | 6,5 | 8,5 | 4 | 7 | 1 | 9,5 |
+
+: A variável composta $\mathrm{NOTA}$, com os índices na primeira linha. {#tbl-nota}
+
+A expressão $\mathrm{NOTA}[3]$ se refere ao **terceiro** elemento do conjunto, cujo
+conteúdo é 8. O índice também pode ser uma variável inteira: se a variável $I$
+contém o valor 5, então $\mathrm{NOTA}[I]$ se refere ao quinto elemento, que contém
+6,5. É esse acesso por meio de uma variável que torna as variáveis compostas tão
+úteis: numa repetição em que $I$ vale 1, 2, 3, …, 10, a expressão
+$\mathrm{NOTA}[I]$ percorre todos os elementos do conjunto.
+
+Cada elemento, como $\mathrm{NOTA}[3]$, é uma variável como as outras: pode receber
+um valor numa atribuição ou num **leia**, e pode aparecer em expressões.
 
 ## Vetores
 
-<!-- A escrever. -->
+As variáveis compostas homogêneas cujos elementos são acessados por **um único
+índice** são chamadas de variáveis compostas **unidimensionais**, ou **vetores**. A
+variável $\mathrm{NOTA}$ da @tbl-nota é um vetor. No @sec-matrizes, veremos as
+variáveis compostas com mais de um índice, as matrizes.
 
 ### Declaração
 
-<!-- A escrever. -->
+No pseudocódigo, a forma geral da declaração de um vetor é
 
-### Acesso aos elementos
+```pseudocodigo
+declare lista-de-identificadores [limite1:limite2] tipo
+```
 
-<!-- A escrever. -->
+em que:
 
-```{.simples .executavel entrada="7 4,5 9 6"}
+- a **lista de identificadores** tem os nomes das variáveis declaradas;
+- **limite1** é o limite inferior do intervalo dos índices;
+- **limite2** é o limite superior;
+- **tipo** é o tipo de cada elemento do conjunto.
+
+Assim, a variável $\mathrm{NOTA}$, com 10 elementos numéricos, de índices 1 a 10, é
+declarada com
+
+```pseudocodigo
+declare NOTA[1:10] numérico
+```
+
+A declaração reserva espaço na memória para os 10 elementos, mas não lhes dá valor:
+os elementos só terão valores depois de lidos ou atribuídos.
+
+### Vetores na linguagem Simples
+
+Na linguagem Simples, um vetor é declarado com o tipo, o nome e, entre colchetes, o
+**tamanho**, isto é, o número de elementos:
+
+```simples
+real nota[10]
+```
+
+Há uma diferença importante em relação ao pseudocódigo: na Simples, como na
+linguagem C e em muitas outras, os índices **começam em 0**. Um vetor de tamanho 10
+tem os elementos `nota[0]`, `nota[1]`, …, `nota[9]`; não existe `nota[10]`. O
+primeiro elemento é `nota[0]` e o último é `nota[9]`, como mostra a
+@tbl-nota-simples. O tamanho deve ser uma constante inteira, escrita no programa.
+
+|                | 0 | 1 | 2 | 3 | 4   | 5   | 6 | 7 | 8 | 9   |
+|----------------|:-:|:-:|:-:|:-:|:---:|:---:|:-:|:-:|:-:|:---:|
+| `nota`         | 6 | 7 | 8 | 5 | 6,5 | 8,5 | 4 | 7 | 1 | 9,5 |
+
+: O vetor `nota` na linguagem Simples, com os índices de 0 a 9. {#tbl-nota-simples}
+
+## Acesso aos elementos
+
+Para percorrer um vetor, usamos uma repetição com uma variável inteira como índice,
+que começa no primeiro índice e é aumentada de 1 a cada volta, até passar do último.
+O trecho de algoritmo a seguir lê as 10 notas e as guarda no vetor
+$\mathrm{NOTA}$:
+
+```pseudocodigo
+I ← 1
+repita
+    se I > 10
+        então interrompa
+    fim-se
+    leia NOTA[I]
+    I ← I + 1
+fim-repita
+```
+
+Na primeira volta, $I$ vale 1, e o valor lido vai para $\mathrm{NOTA}[1]$; na
+segunda, $I$ vale 2, e o valor vai para $\mathrm{NOTA}[2]$; e assim por diante, até a
+décima volta. Para calcular também a média, basta acrescentar um acumulador:
+
+```pseudocodigo
+I ← 1
+SOMA ← 0
+repita
+    se I > 10
+        então interrompa
+    fim-se
+    leia NOTA[I]
+    SOMA ← SOMA + NOTA[I]
+    I ← I + 1
+fim-repita
+MEDIA ← SOMA / 10
+```
+
+Agora, com as notas guardadas e a média calculada, uma segunda repetição percorre o
+vetor e conta as notas maiores que a média:
+
+```pseudocodigo
+I ← 1
+QTDADE ← 0
+repita
+    se I > 10
+        então interrompa
+    fim-se
+    se NOTA[I] > MEDIA
+        então QTDADE ← QTDADE + 1
+    fim-se
+    I ← I + 1
+fim-repita
+escreva MEDIA, QTDADE
+```
+
+Juntando os três trechos, temos a solução do problema do início do capítulo. Na
+linguagem Simples, com os índices de 0 a 9, a condição de interrupção passa a ser
+$i > 9$, ou seja, a repetição continua enquanto $i < 10$:
+
+```{.simples .executavel entrada="6 7 8 5 6,5 8,5 4 7 1 9,5"}
 programa notas
-    real nota[4]
+    real nota[10]
     real soma media
-    inteiro i
+    inteiro i quantidade
 inicio
     soma <- 0
     i <- 0
-    enquanto i < 4 faca
+    enquanto i < 10 faca
         leia nota[i]
         soma <- soma + nota[i]
         i <- i + 1
     fimenquanto
-    media <- soma / 4
-    escreva "Média da turma: " media
+    media <- soma / 10
+    quantidade <- 0
     i <- 0
-    enquanto i < 4 faca
+    enquanto i < 10 faca
         se nota[i] > media entao
-            escreva "Nota acima da média: " nota[i]
+            quantidade <- quantidade + 1
         senao
         fimse
         i <- i + 1
     fimenquanto
+    escreva "Média da turma: " media
+    escreva "Alunos com nota acima da média: " quantidade
+fimprograma
+```
+
+::: {.content-visible when-format="html"}
+Execute com o **🐞 Depurar**: o painel das variáveis mostra o vetor `nota`; clique no
+**+** ao lado dele para ver os elementos sendo preenchidos a cada volta.
+:::
+
+### Cuidado com os limites
+
+Um erro comum é usar um índice fora dos limites do vetor, como `nota[10]` num vetor
+de tamanho 10, ou `nota[i]` quando `i` vale 10. Na linguagem Simples, um índice
+constante fora do vetor é um erro de compilação, mas um índice calculado, como
+`nota[i]`, não é conferido durante a execução, como na linguagem C: o programa
+acessa outra posição da memória, que não pertence ao vetor, e os resultados ficam
+errados sem nenhum aviso. Por isso, confira sempre as condições das repetições que
+percorrem vetores: com índices de 0 a $n - 1$, a repetição continua enquanto
+$i < n$.
+
+### Leitura e escrita de um vetor inteiro
+
+Na linguagem Simples, o `leia` e o `escreva` aceitam também o vetor inteiro, sem
+índice: o `leia` lê todos os elementos, em ordem, e o `escreva` escreve todos eles,
+separados por espaços.
+
+```{.simples .executavel entrada="3 1 4 1 5"}
+programa vetorinteiro
+    inteiro v[5]
+inicio
+    leia v
+    escreva v
+    escreva "Primeiro: " v[0] ", último: " v[4]
+fimprograma
+```
+
+Fora do `leia` e do `escreva`, os vetores são usados elemento por elemento: um vetor
+inteiro não entra em expressões, e dois vetores não podem ser comparados com `=`.
+
+### Usando só uma parte do vetor
+
+Como o tamanho do vetor é fixado na declaração, quando a quantidade de dados só é
+conhecida durante a execução, declara-se um vetor com o tamanho **máximo** previsto
+e usa-se apenas a parte necessária. O programa lê a quantidade $n$ de valores, que
+não pode passar do tamanho do vetor, e todas as repetições vão de 0 a $n - 1$. O
+programa a seguir, com um vetor de até 100 valores, calcula a média de $n$ valores.
+
+```{.simples .executavel entrada="5 2 4 5 6 18"}
+programa media
+    real x[100]
+    real soma media
+    inteiro i n
+inicio
+    escreva "Quantidade de valores (até 100):"
+    leia n
+    i <- 0
+    enquanto i < n faca
+        leia x[i]
+        i <- i + 1
+    fimenquanto
+    soma <- 0
+    i <- 0
+    enquanto nao (i > n - 1) faca
+        soma <- soma + x[i]
+        i <- i + 1
+    fimenquanto
+    media <- soma / n
+    escreva "Média: " media
 fimprograma
 ```
 
 ## Aplicação: estatística com vetores
 
-<!-- A escrever. -->
+A **ciência de dados** é uma área de aplicação recente que reúne diversas
+disciplinas, entre elas a ciência da computação e a estatística. Uma das primeiras
+tarefas de um cientista de dados é **explorar os dados**, isto é, analisá-los em busca
+de padrões e características que ajudem a interpretá-los. Os dados podem estar em
+várias formas, e uma das mais simples é um conjunto de valores numéricos, num
+**vetor**. A partir desse conjunto, podem-se calcular **estimativas de localização**,
+que indicam um valor típico dos dados, e **estimativas de dispersão**, que indicam
+quanto os dados se espalham em torno desse valor.
+
+Nesta seção, os índices começam em 0, como na linguagem Simples: os $n$ valores do
+vetor são $x_0, x_1, \ldots, x_{n-1}$. Usaremos como exemplo os valores 2, 4, 5, 6 e
+18, já em ordem crescente.
 
 ### Média e média aparada
 
-<!-- A escrever. -->
+A **média** é a estimativa de localização mais conhecida. Ela é a soma dos valores
+dividida pela quantidade de valores:
+
+$$
+\bar{x} = \frac{\displaystyle\sum_{i=0}^{n-1} x_i}{n}
+$$
+
+em que $\bar{x}$ é a média, $n$ é a quantidade de valores e $x_i$ é cada valor do
+vetor. No exemplo, $\bar{x} = (2 + 4 + 5 + 6 + 18) / 5 = 35 / 5 = 7$.
+
+O somatório $\sum$ da fórmula corresponde diretamente a uma repetição com um
+acumulador, como no programa `media` da seção anterior:
+
+- o limite inferior, $i = 0$, é a **inicialização** do índice: $I \leftarrow 0$;
+- o limite superior, $n - 1$, dá a **condição de interrupção**: a repetição para
+  quando $I$ passa de $n - 1$, isto é, quando $I \geq N$;
+- o termo somado, $x_i$, é o que se soma ao acumulador a cada volta:
+  $\mathrm{SOMA} \leftarrow \mathrm{SOMA} + X[I]$.
+
+```pseudocodigo
+I ← 0
+SOMA ← 0
+repita
+    se I = N
+        então interrompa
+    fim-se
+    SOMA ← SOMA + X[I]
+    I ← I + 1
+fim-repita
+```
+
+A média tem um defeito: ela é muito afetada por valores extremos. No exemplo, o valor
+18, muito maior que os outros, puxa a média para 7, maior que quatro dos cinco
+valores. A **média aparada** é uma estimativa de localização menos afetada pelos
+valores extremos: com os valores em ordem crescente, ela descarta os $p$ menores e os
+$p$ maiores valores e calcula a média dos restantes.
+
+$$
+\bar{x}_a = \frac{\displaystyle\sum_{i=p}^{n-p-1} x_i}{n - 2p}
+$$
+
+em que $p$ é a quantidade de valores descartados no início e no fim do vetor. Os
+limites do somatório mudam: a repetição começa em $i = p$ e termina em $i = n - p - 1$;
+e a divisão é por $n - 2p$, que é a quantidade de valores somados. No exemplo, com
+$p = 1$, são descartados o 2 e o 18, e $\bar{x}_a = (4 + 5 + 6) / 3 = 5$, um valor
+mais típico do conjunto que a média 7.
 
 ### Desvio padrão
 
-<!-- A escrever. -->
+Duas turmas podem ter a mesma média com notas muito diferentes: numa, todas as notas
+estão perto de 7; na outra, metade é 4 e metade é 10. As **estimativas de dispersão**,
+ou de variabilidade, indicam se os dados estão concentrados ou espalhados. A mais
+usada é o **desvio padrão**:
+
+$$
+s = \sqrt{\frac{\displaystyle\sum_{i=0}^{n-1} (x_i - \bar{x})^2}{n - 1}}
+$$
+
+em que $n$ é a quantidade de valores, $\bar{x}$ é a média e $x_i$ é cada valor do
+vetor. Cada diferença $x_i - \bar{x}$ é o **desvio** de um valor em relação à média; os
+desvios são elevados ao quadrado, para que os negativos não cancelem os positivos.
+
+O cálculo precisa de **duas** passagens pelo vetor: a primeira calcula a média, e a
+segunda soma os quadrados dos desvios, que dependem da média. É mais um problema que
+exige guardar os dados num vetor. No exemplo, com $\bar{x} = 7$, os desvios são −5,
+−3, −2, −1 e 11; os seus quadrados, 25, 9, 4, 1 e 121, somam 160; e
+$s = \sqrt{160 / 4} = \sqrt{40} \approx 6{,}32$.
+
+A linguagem Simples não tem a função raiz quadrada, nem o operador de potência. O
+quadrado é calculado multiplicando o desvio por ele mesmo, e a raiz quadrada pode ser
+calculada com uma repetição, como sugere o exercício 7.
 
 ## Exercícios
 
-<!-- A escrever. -->
+1. Leia um vetor de 100 elementos numéricos e verifique se existem elementos iguais a
+   30. Se existirem, escreva as posições em que estão guardados.
+2. Faça um algoritmo que calcule e escreva o somatório dos valores guardados num
+   vetor $A$ de 100 elementos numéricos, lidos do dispositivo de entrada:
+   $$
+   \mathrm{SOMA} = \sum_{I=1}^{100} A[I]
+   $$
+3. Escreva um algoritmo que gere e escreva um vetor $A$, obtido pela inversão da
+   ordem de 200 valores numéricos lidos do dispositivo de entrada.
+4. Numa cidade do interior, sabe-se que, de janeiro a abril de 1976 (121 dias), não
+   ocorreram temperaturas inferiores a 15 °C nem superiores a 40 °C. Faça um
+   algoritmo que leia as temperaturas dos 121 dias e calcule e escreva:
+   a) a menor temperatura ocorrida;
+   b) a maior temperatura ocorrida;
+   c) a temperatura média do período;
+   d) o número de dias em que a temperatura foi menor que a temperatura média.
+5. Faça um algoritmo que:
+   a) leia o valor de $n$ ($n \leq 1000$) e os $n$ valores de um vetor $A$ de valores
+   numéricos, em ordem crescente;
+   b) determine e escreva, para cada número que se repete no conjunto, a quantidade de
+   vezes em que ele se repete;
+   c) elimine os elementos repetidos, formando um novo conjunto;
+   d) escreva o conjunto obtido no item anterior.
+6. Complete o algoritmo a seguir, que declara um vetor $X$ com até 100 valores
+   numéricos. A parte já pronta lê os valores de $N$ e de $P$, que são,
+   respectivamente, a quantidade de valores usados no vetor e a quantidade de valores
+   descartados em cada extremo no cálculo da média aparada; em seguida, lê os $N$
+   valores do vetor, que, para simplificar, são digitados em ordem crescente. Faça:
+   a) uma repetição para o cálculo da média;
+   b) uma repetição para o cálculo da média aparada;
+   c) uma repetição para o cálculo do desvio padrão.
+
+   ```pseudocodigo
+   algoritmo
+       declare X[0:99] numérico
+       declare I, N, P, MEDIA, MEDAPARA, DESVIO numérico
+       leia N
+       leia P
+       I ← 0
+       repita
+           se I = N
+               então interrompa
+           fim-se
+           leia X[I]
+           I ← I + 1
+       fim-repita
+       { complete aqui }
+   fim-algoritmo
+   ```
+
+   Confira o seu algoritmo com o exemplo do capítulo: para os valores 2, 4, 5, 6 e 18,
+   com $P = 1$, a média é 7, a média aparada é 5 e o desvio padrão é
+   aproximadamente 6,32.
+7. Para escrever o exercício anterior na linguagem Simples, é preciso calcular a raiz
+   quadrada. Uma forma é o **método de Newton**: para calcular $\sqrt{v}$, com
+   $v > 0$, comece com uma aproximação $r = v$ e repita a atribuição
+   $r \leftarrow (r + v / r) / 2$; a cada volta, $r$ fica mais perto de $\sqrt{v}$.
+   Escreva um programa que calcule a raiz quadrada de um número lido, repetindo a
+   atribuição 20 vezes, e use-o para completar o exercício 6 na linguagem Simples.
