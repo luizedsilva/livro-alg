@@ -138,7 +138,7 @@ início, o fim e a ordem dos comandos.
 
 Um algoritmo em pseudocódigo tem um nome e um corpo:
 
-```
+```pseudocodigo
 algoritmo "termos de Fibonacci"
 inicio
     escreva os termos de Fibonacci inferiores a L
@@ -159,7 +159,7 @@ um problema grande de uma vez, resolvemos vários problemas pequenos.
 
 Numeramos os comandos para identificar os refinamentos:
 
-```
+```pseudocodigo
 algoritmo "termos de Fibonacci"
 inicio
     1. escreva os termos inferiores a L
@@ -168,7 +168,7 @@ fim-algoritmo
 
 O comando 1 é detalhado no refinamento 1:
 
-```
+```pseudocodigo
 refinamento 1
     1.1. receba o valor de L
     1.2. processe os dois primeiros termos
@@ -191,7 +191,7 @@ com mais detalhes, nos capítulos [-@sec-atribuicao], [-@sec-condicao] e
 
 Na **estrutura sequencial**, os comandos são escritos um depois do outro
 
-```
+```pseudocodigo
 comando 1
 comando 2
 ...
@@ -208,7 +208,7 @@ importante: não podemos comparar um termo com $L$ antes de conhecer o valor de 
 
 Na **estrutura condicional**, um teste decide quais comandos serão executados:
 
-```
+```pseudocodigo
 se condição
     então comandos-1
     senão comandos-2
@@ -223,7 +223,7 @@ Ao processar os dois primeiros termos, não basta escrevê-los: um termo só dev
 escrito se for menor que $L$. Se o usuário escolher $L = 1$, por exemplo, nenhum termo
 deve ser escrito. O refinamento do comando 1.2 usa duas estruturas condicionais:
 
-```
+```pseudocodigo
 refinamento 1.2
     atribua 1 ao valor do primeiro termo
     se ele é menor que L
@@ -241,7 +241,7 @@ fim-refinamento
 Na **estrutura de repetição**, uma sequência de comandos é executada várias vezes, até
 que uma condição seja verificada como verdadeira:
 
-```
+```pseudocodigo
 repita
     comandos
     se condição
@@ -259,7 +259,7 @@ antecipadamente: com $L = 13$ são quatro termos (2, 3, 5 e 8), mas com $L = 100
 nove. Por isso, usamos uma repetição, que termina quando encontramos o primeiro termo
 maior ou igual a $L$:
 
-```
+```pseudocodigo
 refinamento 1.3
     repita
         calcule o novo termo somando os dois termos anteriores
@@ -280,7 +280,7 @@ verdadeira não termina, e o algoritmo deixa de ser um algoritmo.
 
 Substituindo cada comando pelo seu refinamento, obtemos o algoritmo completo:
 
-```
+```pseudocodigo
 algoritmo "termos de Fibonacci"
     receba o valor de L
     atribua 1 ao valor do primeiro termo
@@ -390,7 +390,7 @@ escolher, entre eles, o mais claro e o mais eficiente.
 7. O algoritmo a seguir pretende escrever os números ímpares de 1 a 9. Ele está
    correto? Ele termina? Corrija-o, se necessário.
 
-   ```
+   ```pseudocodigo
    algoritmo "ímpares"
        atribua 1 a n
        repita

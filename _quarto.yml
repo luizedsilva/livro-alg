@@ -23,9 +23,11 @@ filters:
 #   jswi-url: "https://cdn.jsdelivr.net/gh/luizedsilva/jswi@<commit>/"
 jswi-url: "https://luizedsilva.github.io/jswi/"
 
-# Realce de sintaxe da linguagem Simples (blocos ```simples```).
+# Realce de sintaxe da linguagem Simples (blocos ```simples```) e do pseudocódigo
+# (blocos ```pseudocodigo```).
 syntax-definitions:
   - simples.xml
+  - pseudocodigo.xml
 
 syntax-highlighting: github
 

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<!--
+  Realce do pseudocódigo do livro para o Pandoc/Quarto (formato KDE).
+  Usado nos blocos ```pseudocodigo```: destaca as palavras das estruturas de controle
+  (algoritmo, se, então, senão, repita, interrompa…), deixando o resto em texto normal.
+  O hífen faz parte das palavras, para que fim-se e fim-repita sejam reconhecidas inteiras.
+-->
+<language name="Pseudocodigo" section="Other" version="1" kateversion="5.0" extensions="*.pseudo" casesensitive="0" license="MIT">
+  <highlighting>
+    <list name="keywords">
+      <item>algoritmo</item>
+      <item>fim-algoritmo</item>
+      <item>inicio</item>
+      <item>início</item>
+      <item>refinamento</item>
+      <item>fim-refinamento</item>
+      <item>se</item>
+      <item>então</item>
+      <item>entao</item>
+      <item>senão</item>
+      <item>senao</item>
+      <item>fim-se</item>
+      <item>repita</item>
+      <item>interrompa</item>
+      <item>fim-repita</item>
+      <item>enquanto</item>
+      <item>faça</item>
+      <item>fim-enquanto</item>
+    </list>
+    <contexts>
+      <context attribute="Normal Text" lineEndContext="#stay" name="Normal">
+        <keyword attribute="Keyword" context="#stay" String="keywords"/>
+        <DetectChar attribute="String" context="String" char="&quot;"/>
+        <Detect2Chars attribute="Comment" context="Comment" char="/" char1="/"/>
+      </context>
+      <context attribute="String" lineEndContext="#pop" name="String">
+        <DetectChar attribute="String" context="#pop" char="&quot;"/>
+      </context>
+      <context attribute="Comment" lineEndContext="#pop" name="Comment"/>
+    </contexts>
+    <itemDatas>
+      <itemData name="Normal Text" defStyleNum="dsNormal"/>
+      <itemData name="Keyword" defStyleNum="dsKeyword" bold="1"/>
+      <itemData name="String" defStyleNum="dsString"/>
+      <itemData name="Comment" defStyleNum="dsComment"/>
+    </itemDatas>
+  </highlighting>
+  <general>
+    <keywords casesensitive="0" weakDeliminator="-"/>
+  </general>
+</language>

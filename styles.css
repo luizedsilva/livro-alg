@@ -198,3 +198,18 @@ h1.dedicatoria-titulo {
   font-size: 0.9em;
   color: #6c757d;
 }
+
+/* Pseudocódigo (blocos ```pseudocodigo```): texto livre em cor neutra e as palavras
+   das estruturas de controle em negrito e cor de destaque. */
+pre.pseudocodigo,
+pre.pseudocodigo code,
+pre.pseudocodigo code span {
+  color: #24292e;
+}
+pre.pseudocodigo code span.st {
+  color: #0a3069;
+}
+pre.pseudocodigo code span.kw {
+  color: #0550ae;
+  font-weight: bold;
+}

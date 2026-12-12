@@ -47,6 +47,11 @@ fimprograma
   *Experimente digitar:*. No PDF e no EPUB, aparece abaixo do código como *Entrada:*.
 - `altura` (opcional): altura do editor, por exemplo `altura="14em"`.
 
+Os algoritmos em pseudocódigo vão em blocos ```` ```pseudocodigo ````: as palavras das estruturas de
+controle (`algoritmo`, `se`, `então`, `senão`, `fim-se`, `repita`, `interrompa`, `fim-repita`,
+`refinamento`…) aparecem em negrito e em destaque, e o resto fica como texto comum. As palavras estão
+em `pseudocodigo.xml`.
+
 O jswi é carregado de `jswi-url` (em `_quarto.yml`), por padrão o site do jswi, que acompanha a
 versão mais recente. Para fixar uma versão, use um commit pelo jsDelivr:
 `https://cdn.jsdelivr.net/gh/luizedsilva/jswi@<commit>/`.
