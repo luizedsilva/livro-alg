@@ -39,6 +39,8 @@ book:
   repo-actions: [source, issue]
   author: "Luiz Eduardo da Silva"
   date: today
+  cover-image: capa-livro-alg/exportacao/ebook-capa-1600x2300.jpg
+  cover-image-alt: "Capa do livro Algoritmos: uma abordagem interativa com a linguagem Simples, de Luiz Eduardo da Silva"
   chapters:
     - index.qmd               # prefácio (página inicial do site)
     - part: "Fundamentos"
@@ -83,6 +85,8 @@ format:
     documentclass: book
     geometry: "paperwidth=17cm,paperheight=24cm,margin=2cm"
     include-in-header: include-in-header.tex
+    template-partials:
+      - before-body.tex
 
   epub:
     css: styles.css
