@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1137" width="1240" height="1137" font-family="DejaVu Sans, sans-serif">
+<defs><marker id="m" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b02a10"/></marker></defs>
+<rect x="1" y="1" width="1238" height="1135" fill="#fff" stroke="#000" stroke-width="2"/>
+<line x1="10" y1="124" x2="1230" y2="124" stroke="#888" stroke-width="2"/>
+<text x="1228" y="117" text-anchor="end" font-size="22" fill="#000">1960</text>
+<line x1="10" y1="294" x2="1230" y2="294" stroke="#888" stroke-width="2"/>
+<text x="1228" y="287" text-anchor="end" font-size="22" fill="#000">1970</text>
+<line x1="10" y1="464" x2="1230" y2="464" stroke="#888" stroke-width="2"/>
+<text x="1228" y="457" text-anchor="end" font-size="22" fill="#000">1980</text>
+<line x1="10" y1="634" x2="1230" y2="634" stroke="#888" stroke-width="2"/>
+<text x="1228" y="627" text-anchor="end" font-size="22" fill="#000">1990</text>
+<line x1="10" y1="804" x2="1230" y2="804" stroke="#888" stroke-width="2"/>
+<text x="1228" y="797" text-anchor="end" font-size="22" fill="#000">2000</text>
+<line x1="10" y1="974" x2="1230" y2="974" stroke="#888" stroke-width="2"/>
+<text x="1228" y="967" text-anchor="end" font-size="22" fill="#000">2010</text>
+<line x1="406.8" y1="84.6" x2="243.0" y2="114.8" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="456.1" y1="91.0" x2="391.9" y2="174.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="486.6" y1="91.0" x2="563.4" y2="174.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="652.5" y1="125.0" x2="599.5" y2="174.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="205.7" y1="142.0" x2="264.3" y2="225.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="320.4" y1="258.5" x2="348.4" y2="268.6" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="392.5" y1="295.0" x2="409.5" y2="310.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="185.3" y1="142.0" x2="127.7" y2="276.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="989.8" y1="108.0" x2="1144.2" y2="225.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="959.9" y1="108.0" x2="846.1" y2="446.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="966.0" y1="108.0" x2="966.0" y2="701.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="115.0" y1="312.0" x2="87.0" y2="412.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="125.6" y1="312.0" x2="199.4" y2="548.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="132.8" y1="312.0" x2="264.2" y2="497.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="82.0" y1="448.0" x2="82.0" y2="667.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="433.3" y1="346.0" x2="466.7" y2="531.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="449.9" y1="346.0" x2="635.1" y2="514.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="421.8" y1="346.0" x2="260.2" y2="701.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="453.6" y1="340.0" x2="1027.7" y2="633.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="791.0" y1="482.0" x2="704.0" y2="514.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="821.0" y1="482.0" x2="590.0" y2="701.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="1063.0" y1="244.0" x2="1063.0" y2="633.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="313.8" y1="521.5" x2="433.2" y2="542.5" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="480.7" y1="567.0" x2="560.3" y2="701.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="467.7" y1="567.0" x2="439.3" y2="786.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="471.8" y1="567.0" x2="519.2" y2="1041.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="542.6" y1="737.0" x2="465.4" y2="786.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="614.4" y1="719.0" x2="883.0" y2="719.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="222.5" y1="584.0" x2="419.5" y2="786.0" stroke="#000" stroke-width="1.2" marker-end="url(#m)"/>
+<rect x="406.8" y="55.0" width="126.4" height="36" rx="2" fill="#f2f2f2" stroke="#333333"/>
+<text x="470" y="80.9" text-anchor="middle" font-size="22" fill="#111111">FORTRAN</text>
+<rect x="922.6" y="72.0" width="86.8" height="36" rx="2" fill="#f2f2f2" stroke="#333333"/>
+<text x="966" y="97.9" text-anchor="middle" font-size="22" fill="#111111">LISP</text>
+<rect x="622.0" y="89.0" width="100.0" height="36" rx="2" fill="#f2f2f2" stroke="#333333"/>
+<text x="672" y="114.9" text-anchor="middle" font-size="22" fill="#111111">COBOL</text>
+<rect x="143.0" y="106.0" width="100.0" height="36" rx="2" fill="#f2f2f2" stroke="#d00000"/>
+<text x="193" y="131.9" text-anchor="middle" font-size="22" fill="#d00000" font-weight="bold">ALGOL</text>
+<rect x="328.0" y="174.0" width="100.0" height="36" rx="2" fill="#f2f2f2" stroke="#333333"/>
+<text x="378" y="199.9" text-anchor="middle" font-size="22" fill="#111111">BASIC</text>
+<rect x="536.6" y="174.0" width="86.8" height="36" rx="2" fill="#f2f2f2" stroke="#333333"/>
+<text x="580" y="199.9" text-anchor="middle" font-size="22" fill="#111111">PL/I</text>
+<rect x="1026.2" y="208.0" width="73.6" height="36" rx="2" fill="#f2f2f2" stroke="#333333"/>
+<text x="1063" y="233.9" text-anchor="middle" font-size="22" fill="#111111">APL</text>
+<rect x="1124.6" y="225.0" width="86.8" height="36" rx="2" fill="#f2f2f2" stroke="#333333"/>
+<text x="1168" y="250.9" text-anchor="middle" font-size="22" fill="#111111">LOGO</text>
+<rect x="233.6" y="225.0" width="86.8" height="36" rx="2" fill="#f2f2f2" stroke="#d00000"/>
+<text x="277" y="250.9" text-anchor="middle" font-size="22" fill="#d00000" font-weight="bold">BCPL</text>
+<rect x="348.4" y="259.0" width="47.2" height="36" rx="2" fill="#f2f2f2" stroke="#d00000"/>
+<text x="372" y="284.9" text-anchor="middle" font-size="22" fill="#d00000" font-weight="bold">B</text>
+<rect x="63.4" y="276.0" width="113.2" height="36" rx="2" fill="#f2f2f2" stroke="#333333"/>
+<text x="120" y="301.9" text-anchor="middle" font-size="22" fill="#111111">Pascal</text>
+<rect x="406.4" y="310.0" width="47.2" height="36" rx="2" fill="#f2f2f2" stroke="#d00000"/>
+<text x="430" y="335.9" text-anchor="middle" font-size="22" fill="#d00000" font-weight="bold">C</text>
+<rect x="1102.4" y="310.0" width="113.2" height="36" rx="2" fill="#f2f2f2" stroke="#333333"/>
+<text x="1159" y="335.9" text-anchor="middle" font-size="22" fill="#111111">Prolog</text>
+<rect x="12.2" y="412.0" width="139.6" height="36" rx="2" fill="#f2f2f2" stroke="#333333"/>
+<text x="82" y="437.9" text-anchor="middle" font-size="22" fill="#111111">Modula-2</text>
+<rect x="763.6" y="446.0" width="152.8" height="36" rx="8" fill="#eef7fc" stroke="#333333"/>
+<text x="840" y="471.9" text-anchor="middle" font-size="22" fill="#0b2a8a">Smalltalk</text>
+<rect x="240.2" y="497.0" width="73.6" height="36" rx="2" fill="#f2f2f2" stroke="#333333"/>
+<text x="277" y="522.9" text-anchor="middle" font-size="22" fill="#111111">Ada</text>
+<rect x="565.4" y="514.0" width="179.2" height="36" rx="8" fill="#eef7fc" stroke="#333333"/>
+<text x="655" y="539.9" text-anchor="middle" font-size="22" fill="#0b2a8a">Objective-C</text>
+<rect x="433.2" y="531.0" width="73.6" height="36" rx="8" fill="#eef7fc" stroke="#333333"/>
+<text x="470" y="556.9" text-anchor="middle" font-size="22" fill="#0b2a8a">C++</text>
+<rect x="102.2" y="548.0" width="205.6" height="36" rx="8" fill="#eef7fc" stroke="#333333"/>
+<text x="205" y="573.9" text-anchor="middle" font-size="22" fill="#0b2a8a">Object Pascal</text>
+<rect x="1006.4" y="633.0" width="113.2" height="36" rx="8" fill="#eef7fc" stroke="#333333"/>
+<text x="1063" y="658.9" text-anchor="middle" font-size="22" fill="#0b2a8a">Python</text>
+<rect x="45.2" y="667.0" width="73.6" height="36" rx="2" fill="#f2f2f2" stroke="#333333"/>
+<text x="82" y="692.9" text-anchor="middle" font-size="22" fill="#111111">Lua</text>
+<rect x="215.2" y="701.0" width="73.6" height="36" rx="2" fill="#f2f2f2" stroke="#333333"/>
+<text x="252" y="726.9" text-anchor="middle" font-size="22" fill="#111111">PHP</text>
+<rect x="527.6" y="701.0" width="86.8" height="36" rx="8" fill="#eef7fc" stroke="#333333"/>
+<text x="571" y="726.9" text-anchor="middle" font-size="22" fill="#0b2a8a">Java</text>
+<rect x="883.0" y="701.0" width="166.0" height="36" rx="8" fill="#eef7fc" stroke="#333333"/>
+<text x="966" y="726.9" text-anchor="middle" font-size="22" fill="#0b2a8a">JavaScript</text>
+<rect x="406.8" y="786.0" width="60.4" height="36" rx="8" fill="#eef7fc" stroke="#333333"/>
+<text x="437" y="811.9" text-anchor="middle" font-size="22" fill="#0b2a8a">C#</text>
+<rect x="477.6" y="1041.0" width="86.8" height="36" rx="2" fill="#f2f2f2" stroke="#333333"/>
+<text x="521" y="1066.9" text-anchor="middle" font-size="22" fill="#111111">Rust</text>
+<rect x="36.2" y="837.0" width="337.6" height="36" rx="2" fill="#f2f2f2" stroke="#333333"/>
+<text x="205" y="862.9" text-anchor="middle" font-size="22" fill="#111111">não orientada a objetos</text>
+<rect x="62.6" y="881.0" width="284.8" height="36" rx="8" fill="#eef7fc" stroke="#333333"/>
+<text x="205" y="906.9" text-anchor="middle" font-size="22" fill="#0b2a8a">orientada a objetos</text>
+<rect x="56.0" y="925.0" width="298.0" height="36" rx="2" fill="#f2f2f2" stroke="#d00000"/>
+<text x="205" y="950.9" text-anchor="middle" font-size="22" fill="#d00000" font-weight="bold">linha que levou ao C</text>
+<text x="1228" y="1119" text-anchor="end" font-size="18" font-style="italic">adaptado de: Wikipédia</text>
+</svg>

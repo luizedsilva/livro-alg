@@ -93,7 +93,7 @@ A partir do FORTRAN, surgiram centenas de linguagens de programação. A
 : Algumas linguagens de programação, com o ano em que surgiram. {#tbl-linguagens}
 
 As linguagens não surgem do nada: cada uma herda ideias das anteriores, formando uma
-espécie de árvore genealógica. Alguns exemplos:
+espécie de árvore genealógica, como mostra a @fig-genealogia. Alguns exemplos:
 
 - O ALGOL introduziu a organização do programa em blocos e as estruturas de controle
   do @sec-estruturados. Dele descendem, direta ou indiretamente, quase todas as
@@ -109,6 +109,8 @@ espécie de árvore genealógica. Alguns exemplos:
   linguagens como Objective-C, C++, Java e Python.
 - O **Lua** foi criado no Brasil, na PUC-Rio, e é usado no mundo todo, principalmente
   em jogos e como linguagem de extensão de outros programas.
+
+![Genealogia das linguagens da @tbl-linguagens. Cada seta liga uma linguagem a outra que ela influenciou; a posição vertical de cada caixa indica o ano em que a linguagem surgiu. Adaptado do diagrama da história das linguagens de programação da Wikipédia.](images/genealogia.png){#fig-genealogia width=100%}
 
 ## Compilação
 
