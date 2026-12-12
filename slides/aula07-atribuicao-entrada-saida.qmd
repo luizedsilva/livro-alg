@@ -1,0 +1,322 @@
+---
+title: "Atribuição, entrada e saída"
+subtitle: "Algoritmos · Aula 7"
+---
+
+## Objetivos da aula
+
+- Usar o comando de **atribuição**
+- Ler dados com **leia** e mostrar resultados com **escreva**
+- Construir algoritmos com **estrutura sequencial**
+
+::: {.nota}
+Material completo: [Capítulo 7 do livro](https://luizedsilva.github.io/livro-alg/chapters/7-atribuicao-entrada-saida.html)
+:::
+
+## Comandos
+
+Constantes, variáveis e expressões, sozinhas, não fazem nada acontecer: quem age são
+os **comandos**.
+
+Um **comando** é uma **ação** a ser executada num dado momento. Os principais:
+
+- **atribuição**;
+- **entrada** e **saída**;
+- **estrutura sequencial**;
+- estrutura **condicional** e estrutura de **repetição** (próximas aulas).
+
+# Comando de atribuição {background-color="#1e3a34"}
+
+## Forma geral
+
+$$
+\textit{identificador} \leftarrow \textit{expressão}
+$$
+
+- **identificador**: o nome da variável que recebe o valor;
+- a seta $\leftarrow$ é o símbolo da atribuição, lido **"recebe"**;
+- **expressão**: aritmética, lógica ou literal, calculada **no momento da execução**.
+
+. . .
+
+Os tipos da variável e do valor devem ser **compatíveis**: numérica recebe números,
+lógica recebe verdadeiro ou falso, literal recebe literais.
+
+## Exemplos de atribuição
+
+:::: {.columns}
+::: {.column width="45%"}
+- $K \leftarrow 1$
+- $\mathrm{COR} \leftarrow \text{"VERDE"}$
+- $\mathrm{TESTE} \leftarrow \text{falso}$
+- $A \leftarrow B$
+- $\mathrm{MEDIA} \leftarrow \mathrm{SOMA} / N$
+- $\mathrm{COD} \leftarrow \mathrm{N2} + 1 \geq 5$
+- $\mathrm{SIM} \leftarrow X = 0$ **e** $Y \neq 2$
+:::
+::: {.column width="55%"}
+- Nos três primeiros, a expressão é uma **constante**.
+- Em $A \leftarrow B$, $A$ recebe uma **cópia** do valor de $B$, e $B$ **não muda**.
+- Em $\mathrm{COD} \leftarrow \mathrm{N2} + 1 \geq 5$, a expressão é uma relação:
+  $\mathrm{COD}$ é **lógica**.
+:::
+::::
+
+## Atribuição não é igualdade
+
+$X \leftarrow X + 1$ não tem sentido como equação, mas é um comando válido: se $X$
+valia 5, passa a valer **6**.
+
+Toda atribuição é executada em **duas etapas**:
+
+1. a expressão do lado direito é **calculada**, com os valores **atuais** das variáveis;
+2. o resultado é **guardado** na variável da esquerda, e o valor anterior é **perdido**.
+
+. . .
+
+Por isso a **seta**, e não o $=$: ela mostra o sentido em que o valor "anda", da
+expressão para a variável.
+
+## Atribuição na linguagem Simples
+
+:::: {.columns}
+::: {.column width="45%"}
+```simples
+k <- 1
+cor <- "VERDE"
+teste <- F
+media <- soma / n
+cod <- nao (n2 + 1 < 5)
+sim <- x = 0 e nao (y = 2)
+```
+:::
+::: {.column width="55%"}
+- Escrita com os dois caracteres **`<-`**, que lembram a seta.
+- O compilador verifica a **compatibilidade**:
+  - `real` pode receber inteiro (convertido para real);
+  - atribuir `4,25` a um `inteiro` é **erro**: a parte fracionária seria perdida;
+  - um literal numa variável numérica também é **erro**.
+:::
+::::
+
+## O valor anterior no cálculo do novo
+
+```{.simples .executavel}
+programa contador
+    inteiro x
+inicio
+    x <- 5
+    escreva "x vale " x
+    x <- x + 1
+    escreva "x vale " x
+    x <- x * 2
+    escreva "x vale " x
+fimprograma
+```
+
+::: {.nota}
+Use **🐞 Depurar** e avance com **Próxima**: o painel mostra `x` mudando a cada atribuição.
+:::
+
+# Comandos de entrada e saída {background-color="#1e3a34"}
+
+## Entrada e saída de dados {.nostretch}
+
+![Entrada e saída de dados. Ilustração gerada por inteligência artificial.](images/entrada-saida.png){width=50% fig-alt="Um computador sobre uma mesa, com teclado e mouse. Uma seta azul, com o rótulo Entrada, aponta para o teclado; uma seta verde, com o rótulo Saída, sai da tela."}
+
+## Quem decide o momento?
+
+- Pelo **teclado** (entrada), o usuário fornece os **dados**, que vão para a memória.
+- Pelo **monitor** (saída), o computador apresenta os **resultados** e mensagens.
+- No computador simplificado: a bandeja de cartões e a máquina de escrever.
+
+. . .
+
+**Como se determina o momento** em que os dados entram e os resultados saem?
+
+É tarefa do **programador**, por meio dos comandos de **entrada** e de **saída**.
+
+## Comando de leitura
+
+```pseudocodigo
+leia lista-de-identificadores
+```
+
+- **leia** é a palavra-chave; a lista tem os nomes das variáveis, separados por
+  vírgulas, que recebem os valores lidos.
+- O algoritmo **para** e fica **aguardando** a entrada dos dados.
+- No computador, o usuário digita e tecla **Enter**; os valores vão para as variáveis
+  da lista, **na mesma ordem**.
+
+## Comando de saída
+
+:::: {.columns}
+::: {.column width="45%"}
+```pseudocodigo
+escreva lista-de-expressões
+```
+
+```pseudocodigo
+leia X
+leia NOME, N, Y
+escreva SOMA
+escreva "Dobro da idade = ", IDADE * 2
+escreva "MEDIA = ", TOTAL / QTDADE
+```
+:::
+::: {.column width="55%"}
+- A lista tem uma ou mais **expressões**, separadas por vírgulas.
+- Os valores, **depois de calculados**, são apresentados no dispositivo de saída.
+- Podem ser **mensagens** para o usuário, **variáveis** ou **cálculos**.
+:::
+::::
+
+## Entrada e saída na linguagem Simples
+
+- O `leia` lê **uma variável de cada vez**; o usuário pode digitar vários valores
+  numa linha, separados por espaços. **Exceção**: o `leia` de um literal lê a
+  **linha inteira**.
+- No `escreva`, os itens são separados por **espaços**, e as expressões com
+  operadores ficam **entre parênteses**; cada `escreva` escreve **uma linha**.
+- O valor digitado precisa ser do **tipo da variável**: `abc` para um inteiro é
+  inválido. Reais: com **vírgula** ou com **ponto**.
+
+## Somando dois números
+
+```{.simples .executavel entrada="12 30"}
+programa soma
+    inteiro x y
+inicio
+    leia x
+    leia y
+    escreva "Soma: " (x + y)
+fimprograma
+```
+
+::: {.nota}
+O terminal mostra `?` e espera: digite `12` Enter e `30` Enter, ou `12 30` numa só linha.
+:::
+
+## Avise o usuário
+
+Sem mensagem, o usuário vê o programa **parado**, sem saber o que digitar.
+
+```{.simples .executavel}
+programa aluno
+    literal nome
+    real nota
+inicio
+    escreva "Nome do aluno:"
+    leia nome
+    escreva "Nota:"
+    leia nota
+    escreva "Aluno: " nome
+    escreva "Nota: " nota ", o dobro da nota é " (nota * 2)
+fimprograma
+```
+
+::: {.nota}
+Como `nome` é literal, digite o nome e tecle Enter; só depois digite a nota.
+:::
+
+# Estrutura sequencial {background-color="#1e3a34"}
+
+## Sequência linear
+
+:::: {.columns}
+::: {.column width="45%"}
+```pseudocodigo
+algoritmo
+    declare A, B, C numérico
+    leia A, B
+    C ← (A + B) / B
+    escreva A, B, C
+fim-algoritmo
+```
+:::
+::: {.column width="55%"}
+- Os comandos são executados **na ordem em que estão escritos**, de cima para baixo.
+- Consequência do **ciclo de máquina**: depois de uma instrução, vem a seguinte.
+- A **ordem é essencial**: $C$ só é calculado depois de lidos $A$ e $B$, e só é
+  escrito depois de calculado.
+:::
+::::
+
+## Sequencial em Simples
+
+```{.simples .executavel entrada="6 2"}
+programa sequencial
+    real a b c
+inicio
+    leia a
+    leia b
+    c <- (a + b) / b
+    escreva a " " b " " c
+fimprograma
+```
+
+## Entrada, processamento e saída
+
+Quase todo algoritmo sequencial segue o roteiro: **entrada** dos dados,
+**processamento** (os cálculos) e **saída** dos resultados.
+
+Para desenvolvê-lo, pergunte:
+
+1. Quais são os **dados**? Eles serão **lidos**.
+2. Quais são os **resultados**? Eles serão **escritos**.
+3. Como os resultados são **calculados** a partir dos dados? São as **atribuições**.
+
+. . .
+
+Exemplo: Celsius para Fahrenheit. Dado: $C$; resultado: $F$; cálculo:
+$F = C \times 9/5 + 32$.
+
+## Celsius para Fahrenheit
+
+```{.simples .executavel entrada="36,5"}
+programa temperatura
+    real celsius fahrenheit
+inicio
+    escreva "Temperatura em graus Celsius:"
+    leia celsius
+    fahrenheit <- celsius * 9 / 5 + 32
+    escreva "Em graus Fahrenheit: " fahrenheit
+fimprograma
+```
+
+## Exercícios
+
+1. Leia o lado de um quadrado e calcule a **área**.
+2. Calcule a área de um **círculo**: $\mathrm{AREA} = 3{,}14 \times \mathrm{RAIO}^2$.
+3. Calcule o **salário líquido** de um professor, dados o valor da hora-aula, o
+   número de aulas no mês e o percentual de desconto do INSS.
+4. Calcule os **litros** gastos numa viagem (12 km por litro), dados o tempo e a
+   velocidade média: $\mathrm{DISTANCIA} = \mathrm{TEMPO} \times \mathrm{VELOCIDADE}$,
+   $\mathrm{LITROS} = \mathrm{DISTANCIA} / 12$.
+
+## Exercícios
+
+5. Leia $A$ e $B$ e **troque** os valores. Por que $A \leftarrow B$ seguido de
+   $B \leftarrow A$ não funciona?
+6. Leia dois inteiros, $A$ e $B$, e calcule a **soma**, a **diferença**, o
+   **produto** e a **divisão** de $A$ por $B$.
+7. Foram digitadas três linhas com nome e nota: PAULO 100, MARIA 75 e JOSÉ 80.
+   Escreva, em pseudocódigo, os comandos para lê-las e para escrever os valores lidos.
+
+::: {.nota}
+Escreva os algoritmos em Simples e execute-os.
+:::
+
+## Experimente aqui
+
+```{.simples .executavel .alto}
+programa exercicio
+    real a b
+inicio
+    escreva "Digite a e b:"
+    leia a
+    leia b
+    escreva "a = " a ", b = " b
+    escreva "Complete o programa"
+fimprograma
+```

@@ -1,0 +1,328 @@
+---
+title: "Registros"
+subtitle: "Algoritmos · Aula 12"
+---
+
+## Objetivos da aula
+
+- Entender as variáveis compostas **heterogêneas**
+- Definir **registros** e acessar seus **campos**
+- Trabalhar com **conjuntos** (vetores) de registros
+
+::: {.nota}
+Material completo: [Capítulo 12 do livro](https://luizedsilva.github.io/livro-alg/chapters/12-registros.html)
+:::
+
+## Dados de tipos diferentes
+
+Vetores e matrizes agrupam dados do **mesmo tipo**: todas as notas de uma turma,
+todas as temperaturas de um período.
+
+. . .
+
+Muitas vezes, os dados que queremos agrupar descrevem **uma mesma coisa**, mas são de
+**tipos diferentes**.
+
+# Variáveis compostas heterogêneas {background-color="#1e3a34"}
+
+## A ficha de um funcionário
+
+| Campo         | Valor                                           |
+|---------------|-------------------------------------------------|
+| Número        | 22345                                           |
+| Nome          | Joaquim José da Silva Xavier                    |
+| Endereço      | Rua Tiradentes, 1500 – Tiradentes, Minas Gerais |
+| Situação      | Normal                                          |
+| Estado civil  | Solteiro                                        |
+| CPF           | 111.111.111-11                                  |
+| Salário       | R\$ 2.000,00                                    |
+
+## Registros e campos
+
+**Variáveis compostas heterogêneas**: dados **logicamente relacionados**, mas de
+**tipos diferentes**.
+
+- Nome e endereço são **literais**; o salário é **numérico**.
+- Todos se referem ao **mesmo funcionário**: faz sentido tratá-los em conjunto.
+- Outro funcionário: **mesmos itens**, valores diferentes.
+
+. . .
+
+O conjunto tem **um único nome**, como $\mathrm{FICHA}$: é um **registro**, e os seus
+elementos são os **campos**.
+
+# Registros {background-color="#1e3a34"}
+
+## Campos
+
+Alguns campos do registro de um funcionário:
+
+- $\mathrm{NOME}$, do tipo literal;
+- $\mathrm{ESTADOCIVIL}$, do tipo literal;
+- $\mathrm{SALARIO}$, do tipo numérico.
+
+. . .
+
+Os campos **não são do mesmo tipo**, mas guardam uma **relação lógica** entre si.
+
+Cada campo é uma **variável como as outras**, com o seu nome e o seu tipo.
+
+## Acesso
+
+- Vetor: elementos individualizados por **índices**: $\mathrm{NOTA}[3]$.
+- Registro: elementos individualizados pelo **nome do campo**, depois de um **ponto**:
+
+$$
+\mathrm{FICHA.NOME}
+$$
+
+. . .
+
+Um campo recebe valor numa atribuição ou num **leia** e aparece em expressões. Um
+aumento de 10%:
+
+$$
+\mathrm{FICHA.SALARIO} \leftarrow \mathrm{FICHA.SALARIO} * 1{,}1
+$$
+
+## Declaração
+
+```pseudocodigo
+declare lista-de-identificadores registro (componentes)
+```
+
+:::: {.columns}
+::: {.column width="55%"}
+```pseudocodigo
+declare FICHA registro (NUMERO numérico,
+                        NOME,
+                        ENDERECO,
+                        SITUACAO,
+                        ESTADOCIVIL literal,
+                        SALARIO numérico)
+```
+:::
+::: {.column width="45%"}
+- **Componentes**: as declarações dos campos, com nomes e tipos.
+- Campos de **mesmo tipo** listados juntos, antes do tipo: $\mathrm{NOME}$, …,
+  $\mathrm{ESTADOCIVIL}$ são literais.
+:::
+::::
+
+## Campos compostos
+
+Um campo pode ser, ele mesmo, uma **variável composta**: um **vetor** ou **outro
+registro**.
+
+- O endereço poderia ser um registro com a **rua**, o **número** e o **CEP**.
+- O número da casa do funcionário seria
+
+$$
+\mathrm{FICHA.ENDERECO.NUMERO}
+$$
+
+## Registros na linguagem Simples
+
+Duas etapas:
+
+1. Definir o **tipo** do registro: entre `def` e `fimdef`, as declarações dos campos;
+   depois do `fimdef`, o **nome do tipo**.
+2. Declarar as **variáveis** com `registro`, o nome do tipo e os nomes das variáveis.
+
+. . .
+
+- Com o tipo `Pessoa` definido, declaramos **quantas variáveis quisermos**, todas com
+  os mesmos campos.
+- As definições ficam nas **declarações globais**, antes do `inicio`.
+- Um tipo deve ser definido **antes de ser usado**.
+
+## Uma pessoa
+
+```{.simples .executavel}
+programa cadastro
+    def
+        literal nome
+        inteiro idade
+        real salario
+    fimdef Pessoa
+    registro Pessoa p
+inicio
+    p.nome <- "Maria"
+    p.idade <- 30
+    p.salario <- 3500,5
+    escreva p.nome " (" p.idade " anos): R$ " p.salario
+fimprograma
+```
+
+## Registro dentro de registro
+
+- O funcionário tem um **endereço**, que é um registro do tipo `Endereco`.
+- O número da casa: `f.endereco.numero`.
+
+. . .
+
+- A atribuição `g <- f` **copia** um registro inteiro para outro do mesmo tipo,
+  campo por campo.
+- Depois da cópia, `g` é **independente** de `f`: mudar `g` não muda `f`.
+
+## A ficha em Simples
+
+```{.simples .executavel .alto}
+programa ficha
+    def
+        literal rua
+        inteiro numero
+        literal cep
+    fimdef Endereco
+    def
+        inteiro numero
+        literal nome
+        registro Endereco endereco
+        literal estadocivil
+        real salario
+    fimdef Funcionario
+    registro Funcionario f g
+inicio
+    f.numero <- 22345
+    f.nome <- "Joaquim José da Silva Xavier"
+    f.endereco.rua <- "Rua Tiradentes"
+    f.endereco.numero <- 1500
+    f.endereco.cep <- "36325-000"
+    f.estadocivil <- "solteiro"
+    f.salario <- 2000
+    g <- f
+    g.numero <- 22346
+    g.nome <- "Maria Pereira"
+    g.estadocivil <- "casada"
+    escreva f.numero " - " f.nome ", " f.estadocivil ", R$ " f.salario
+    escreva f.endereco.rua ", " f.endereco.numero " - " f.endereco.cep
+    escreva g.numero " - " g.nome ", " g.estadocivil ", R$ " g.salario
+fimprograma
+```
+
+## O que observar na ficha
+
+- Dois campos chamados `numero`, um em `Funcionario` e outro em `Endereco`, sem
+  confusão: `f.numero` e `f.endereco.numero` são **campos diferentes**.
+- O CEP é um **literal**, e não um número: não se fazem contas com ele, e ele tem um
+  hífen.
+
+::: {.nota}
+No **🐞 Depurar**, os registros aparecem no painel das variáveis com o botão **+**, que
+mostra os seus campos.
+:::
+
+# Conjunto de registros {background-color="#1e3a34"}
+
+## Vetor de registros
+
+Os registros costumam ser **muitos**, um por funcionário ou por cliente: um **conjunto
+de registros**, com um mesmo nome e **índices**.
+
+```pseudocodigo
+declare CLIENTE registro (NOME, RUA literal, NUMERO, SALDO numérico)
+declare CONTA[1:5] CLIENTE
+```
+
+- $\mathrm{CLIENTE}$ descreve os campos; $\mathrm{CONTA}$ é um **vetor de 5**
+  elementos com esses campos.
+- O nome do terceiro cliente: $\mathrm{CONTA}[3].\mathrm{NOME}$, primeiro o
+  **índice**, que escolhe o registro, depois o **campo**.
+
+## Registros ou matriz?
+
+Compare com uma matriz de 5 linhas:
+
+- as linhas seriam os clientes...
+- ...mas todas as colunas teriam de ser do **mesmo tipo**.
+
+. . .
+
+No vetor de registros, cada "coluna" é um **campo**, com o **seu nome** e o **seu
+tipo**.
+
+## Vetor de registros em Simples
+
+- Declaração: `registro`, o tipo, o nome e o tamanho: `registro Cliente conta[4]`.
+- Acesso: `conta[i].nome`.
+- O programa a seguir lê o nome e o saldo de 4 clientes, lista os de **saldo
+  negativo** e calcula o **saldo total**.
+
+::: {.callout-tip title="Lendo literais"}
+O `leia` de um literal lê a **linha inteira**: digite cada nome e tecle **Enter** antes
+de digitar o saldo.
+:::
+
+## Contas dos clientes
+
+```{.simples .executavel entrada="Ana 150 Bruno -30,5 Carla 1200 Davi -10" .alto}
+programa contas
+    def
+        literal nome
+        real saldo
+    fimdef Cliente
+    registro Cliente conta[4]
+    real total
+    inteiro i
+inicio
+    i <- 0
+    enquanto i < 4 faca
+        escreva "Nome do cliente " (i + 1) ":"
+        leia conta[i].nome
+        escreva "Saldo:"
+        leia conta[i].saldo
+        i <- i + 1
+    fimenquanto
+    total <- 0
+    escreva "Clientes com saldo negativo:"
+    i <- 0
+    enquanto i < 4 faca
+        total <- total + conta[i].saldo
+        se conta[i].saldo < 0 entao
+            escreva "   " conta[i].nome ": " conta[i].saldo
+        senao
+        fimse
+        i <- i + 1
+    fimenquanto
+    escreva "Saldo total: " total
+fimprograma
+```
+
+## Exercícios
+
+1. Declare o registro $\mathrm{CAD}$, com $\mathrm{NOME}$, $\mathrm{ENDERECO}$ (registro
+   com rua, número e CEP), $\mathrm{CPF}$, $\mathrm{SEXO}$, $\mathrm{HT}$ (vetor numérico
+   de 3 elementos), $\mathrm{NASCIMENTO}$ e $\mathrm{TEMDEP}$ (lógico). Depois, em Simples.
+2. Dados 100 códigos de profissões, escreva o **nome** de cada uma, guardando a tabela
+   num **vetor de registros** (código e nome):
+   100 Alfaiate · 101 Mecânico · 105 Padeiro · 120 Professor · 201 Vendedor.
+3. Leia datas como `15 mar 1985`, até `00 jan 0000`, num registro (dia, mês, ano), e
+   escreva "Data incorreta" se o mês, o dia ou o ano (1985) não estiverem corretos.
+
+## Exercícios
+
+4. Registro de veículos: proprietário, combustível (álcool, diesel ou gasolina),
+   modelo, cor, ano e placa; 5000 veículos, sem precisar ler os valores:
+   a) liste os proprietários de carros de **1980 ou posteriores** movidos a **diesel**;
+   b) liste as **placas** terminadas em 0, 2, 4, 6 ou 8 e os seus proprietários.
+5. Escreva em Simples o exercício 2, com a tabela preenchida por **atribuições** no
+   início e menos códigos lidos.
+
+## Experimente aqui
+
+```{.simples .executavel .alto}
+programa profissoes
+    def
+        inteiro codigo
+        literal nome
+    fimdef Profissao
+    registro Profissao tabela[5]
+    inteiro i cod
+inicio
+    tabela[0].codigo <- 100
+    tabela[0].nome <- "Alfaiate"
+    tabela[1].codigo <- 101
+    tabela[1].nome <- "Mecânico"
+    escreva "Complete o programa"
+fimprograma
+```

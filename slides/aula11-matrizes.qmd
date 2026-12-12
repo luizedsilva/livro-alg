@@ -1,0 +1,302 @@
+---
+title: "Matrizes"
+subtitle: "Algoritmos · Aula 11"
+---
+
+## Objetivos da aula
+
+- Entender as variáveis compostas **multidimensionais**
+- **Declarar** e **percorrer** matrizes
+
+::: {.nota}
+Material completo: [Capítulo 11 do livro](https://luizedsilva.github.io/livro-alg/chapters/11-matrizes.html)
+:::
+
+## Dados em tabela
+
+Os **vetores** organizam os dados numa **sequência**: cada elemento é identificado por
+**um único número**.
+
+Muitos dados, porém, formam uma **tabela**, com **linhas** e **colunas**:
+
+- as notas de uma turma: um aluno por linha, uma prova por coluna;
+- a temperatura de cada dia, em cada semana do ano;
+- as matrizes da matemática.
+
+. . .
+
+Para eles, usamos variáveis compostas com **mais de um índice**.
+
+# Conceito {background-color="#1e3a34"}
+
+## Variáveis compostas multidimensionais
+
+As **matrizes** são conjuntos de variáveis:
+
+- do **mesmo tipo**;
+- referenciadas por um **mesmo nome**;
+- acessadas individualmente por **dois ou mais índices**, conforme a **dimensão**.
+
+. . .
+
+Os **vetores** são o caso particular de **uma única dimensão**.
+
+A matriz mais comum tem **duas** dimensões: as **linhas** e as **colunas**.
+
+## Linha e coluna
+
+:::: {.columns}
+::: {.column width="40%"}
+|       | 1  | 2  | 3  |
+|:-----:|:--:|:--:|:--:|
+| **1** | 12 | 19 | 40 |
+| **2** | 51 | 22 | 25 |
+| **3** | 33 | 56 | 72 |
+:::
+::: {.column width="60%"}
+- 1º índice: a **linha**; 2º índice: a **coluna**.
+- $\mathrm{MATRIZ}[2, 3]$: linha 2, coluna 3, vale **25**.
+- A **ordem** importa: $\mathrm{MATRIZ}[3, 2]$ vale **56**.
+- Índices podem ser **variáveis**: com $I = 1$ e $J = 3$,
+  $\mathrm{MATRIZ}[I, J]$ vale **40**.
+:::
+::::
+
+# Declaração {background-color="#1e3a34"}
+
+## Forma geral
+
+$$
+\textbf{declare}\ \textit{lista-de-identificadores}\
+[\,li_1 : ls_1,\ li_2 : ls_2,\ \ldots,\ li_n : ls_n\,]\ \textit{tipo}
+$$
+
+- cada par $li_k : ls_k$: limites **inferior** e **superior** dos índices da
+  dimensão $k$;
+- $n$: o número de **dimensões**;
+- **tipo**: o tipo de cada elemento.
+
+## Exemplos
+
+4 linhas e 3 colunas:
+
+```pseudocodigo
+declare ESCANINHO[1:4,1:3] numérico
+```
+
+4 linhas, 3 colunas e 2 páginas:
+
+```pseudocodigo
+declare LIVRO[1:4,1:3,1:2] numérico
+```
+
+- Número de elementos: o **produto** dos tamanhos das dimensões.
+- $\mathrm{ESCANINHO}$: $4 \times 3 = 12$; $\mathrm{LIVRO}$: $4 \times 3 \times 2 = 24$.
+- $\mathrm{LIVRO}[4, 3, 2]$: linha 4, coluna 3, página 2.
+
+## Matrizes na linguagem Simples
+
+O tamanho de **cada dimensão** entre colchetes; um par de colchetes **por índice**.
+
+```simples
+inteiro matriz[3][3]
+real livro[4][3][2]
+```
+
+- Os índices de cada dimensão **começam em 0**.
+- Linha 2, coluna 3 da tabela: `matriz[1][2]`.
+- Último elemento de `livro`: `livro[3][2][1]`.
+
+## Vetor de vetores
+
+`matriz[3][3]` mostra como a linguagem enxerga a matriz:
+
+- `matriz` é um **vetor de 3 elementos**;
+- cada elemento, como `matriz[1]`, é um **vetor de 3 inteiros**: a **linha** 1;
+- `matriz[1][2]` é o elemento 2 dessa linha.
+
+. . .
+
+Uma matriz ou uma linha pode ser lida ou escrita **de uma vez** com `leia` e
+`escreva`: os elementos são percorridos **linha por linha**.
+
+## Matriz inteira e uma linha
+
+```{.simples .executavel entrada="12 19 40 51 22 25 33 56 72"}
+programa exemplo
+    inteiro matriz[3][3]
+inicio
+    leia matriz
+    escreva matriz
+    escreva "matriz[1][2] = " matriz[1][2]
+    escreva "Linha 1: " matriz[1]
+fimprograma
+```
+
+::: {.nota}
+`escreva matriz` escreve os 9 elementos; `matriz[1]` é a linha inteira.
+:::
+
+# Percorrendo uma matriz {background-color="#1e3a34"}
+
+## Repetições encadeadas
+
+:::: {.columns}
+::: {.column width="50%"}
+```pseudocodigo
+I ← 1
+repita
+    se I > 4
+        então interrompa
+    fim-se
+    J ← 1
+    repita
+        se J > 3
+            então interrompa
+        fim-se
+        leia ESCANINHO[I, J]
+        J ← J + 1
+    fim-repita
+    I ← I + 1
+fim-repita
+```
+:::
+::: {.column width="50%"}
+**Duas repetições, uma dentro da outra**:
+
+- a **externa** percorre as **linhas**;
+- para cada linha, a **interna** percorre as **colunas**.
+
+Lê $\mathrm{ESCANINHO}$ **linha por linha**.
+:::
+::::
+
+## A ordem das leituras
+
+- Para cada $I$, a repetição interna faz $J$ variar de 1 a 3.
+- Só quando a interna termina é que $I$ aumenta.
+- Ordem: $[1,1]$, $[1,2]$, $[1,3]$, $[2,1]$, $[2,2]$, …, $[4,3]$: $4 \times 3 = 12$
+  leituras.
+
+. . .
+
+::: {.callout-warning title="Onde fica o J ← 1?"}
+$J$ volta a 1 **dentro** da repetição externa, antes de cada linha. Antes da externa,
+$J$ já valeria 4 a partir da segunda linha, e só a **primeira** linha seria lida.
+:::
+
+## A tabuada
+
+```{.simples .executavel .alto}
+programa matriz
+    inteiro m[3][3]
+    inteiro i j
+inicio
+    i <- 0
+    enquanto i < 3 faca
+        j <- 0
+        enquanto j < 3 faca
+            m[i][j] <- (i + 1) * (j + 1)
+            j <- j + 1
+        fimenquanto
+        i <- i + 1
+    fimenquanto
+    i <- 0
+    enquanto i < 3 faca
+        escreva m[i]
+        i <- i + 1
+    fimenquanto
+fimprograma
+```
+
+## Boletim
+
+3 alunos (linhas) e 4 provas (colunas): a média de cada aluno soma a **sua linha**.
+
+```{.simples .executavel entrada="7 8 6 9 5 4,5 6 6,5 10 9 9,5 8,5" .alto}
+programa boletim
+    real nota[3][4]
+    real soma
+    inteiro aluno prova
+inicio
+    aluno <- 0
+    enquanto aluno < 3 faca
+        prova <- 0
+        enquanto prova < 4 faca
+            leia nota[aluno][prova]
+            prova <- prova + 1
+        fimenquanto
+        aluno <- aluno + 1
+    fimenquanto
+    aluno <- 0
+    enquanto aluno < 3 faca
+        soma <- 0
+        prova <- 0
+        enquanto prova < 4 faca
+            soma <- soma + nota[aluno][prova]
+            prova <- prova + 1
+        fimenquanto
+        escreva nota[aluno] " - média " (soma / 4)
+        aluno <- aluno + 1
+    fimenquanto
+fimprograma
+```
+
+## O que observar no boletim
+
+- Os nomes `aluno` e `prova`, no lugar de `i` e `j`, mostram o que **cada índice
+  representa**.
+- O acumulador `soma` volta a zero **antes de cada aluno**, dentro da repetição
+  externa, pela mesma razão que o índice da interna.
+
+::: {.nota}
+No **🐞 Depurar**, abra a matriz com o botão **+**: os elementos são preenchidos linha
+por linha.
+:::
+
+## Colunas e diagonal
+
+- Para somar uma **coluna**: **fixa-se** o índice da coluna e **varia-se** o da linha.
+- **Diagonal principal** de uma matriz quadrada: índice da linha **igual** ao da
+  coluna.
+- Basta **uma** repetição: $A[1, 1]$, $A[2, 2]$, $A[3, 3]$, …
+
+## Exercícios
+
+1. Leia uma matriz $4 \times 4$ e uma constante $K$; escreva a matriz depois de
+   multiplicar a **diagonal principal** por $K$.
+2. Numa tabela $4 \times 5$, calcule a **soma de cada linha** e a **soma total**.
+3. **Multiplique** duas matrizes: $C_{ij} = \sum_{k=1}^{n} A_{ik} \times B_{kj}$
+   (dica: três repetições encadeadas).
+4. Numa matriz $B$ de $100 \times 200$, some a **quadragésima coluna**; depois, a
+   **trigésima linha**.
+
+## Exercícios
+
+5. Leia $m$ e $n$ ($m \leq 20$, $n \leq 30$) e duas matrizes $m \times n$; escreva a
+   **soma** das duas.
+6. Leia $n$ ($n \leq 20$) e uma matriz $A$, $n \times n$; escreva "simétrica" se
+   $A[I, J] = A[J, I]$ para todos os $I$ e $J$, e "não simétrica", caso contrário.
+7. Escreva em Simples os exercícios 1, 2 e 6 e execute-os.
+
+::: {.nota}
+Tabela do exercício 2, linha por linha: `1 0 -1 3 5`, `2 4 5 -2 1`, `1 2 5 7 0`,
+`0 0 1 2 3`. Somas das linhas: 8, 10, 15 e 6; total: 39.
+:::
+
+## Experimente aqui
+
+```{.simples .executavel .alto}
+programa somas
+    inteiro t[4][5]
+    inteiro i j soma
+inicio
+    leia t
+    i <- 0
+    enquanto i < 4 faca
+        soma <- 0
+        escreva "Complete o programa"
+        i <- i + 1
+    fimenquanto
+fimprograma
+```

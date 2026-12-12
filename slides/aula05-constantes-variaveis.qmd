@@ -1,0 +1,310 @@
+---
+title: "Constantes e variáveis"
+subtitle: "Algoritmos · Aula 5"
+---
+
+## Objetivos da aula
+
+- Distinguir constantes **numéricas**, **lógicas** e **literais**
+- **Nomear** e **declarar** variáveis
+- Documentar programas com **comentários**
+
+::: {.nota}
+Material completo: [Capítulo 5 do livro](https://luizedsilva.github.io/livro-alg/chapters/5-constantes-variaveis.html)
+:::
+
+## Os dados de um algoritmo
+
+Todo algoritmo trabalha com **dados**: notas de alunos, o raio de um círculo, o nome
+de uma pessoa.
+
+- Alguns são **fixos**, como o 2 que divide a soma das notas na média: são as
+  **constantes**.
+- Outros **mudam** durante a execução, como a soma acumulada a cada nota lida: são
+  guardados em **variáveis**.
+
+. . .
+
+Constantes e variáveis são os primeiros **itens fundamentais** de uma linguagem de
+programação.
+
+# Constantes {background-color="#1e3a34"}
+
+## Três tipos de constantes
+
+Uma **constante** é um valor **fixo**, que não muda ao longo da execução.
+
+- **numéricas**: 25, 3,14
+- **lógicas**: verdadeiro, falso
+- **literais**: "José da Silva"
+
+## Constantes numéricas
+
+Um número, com ou sem parte fracionária: 25 · 3,14 · 7,8 × 10³ · −123
+
+Na linguagem Simples:
+
+- **inteiras**, sem parte fracionária: `25`, `0`, `1000`;
+- **reais**, com vírgula: `3,14`, `0,5`. Os dois lados da vírgula têm dígitos: `3,`
+  e `,5` são inválidas (escreva `3,0` e `0,5`).
+
+. . .
+
+- **Não há** notação científica nem constantes **negativas**: −123 é `0 - 123`.
+- **Não há** separador de milhar: mil é `1000`, e não `1.000`.
+
+## Constantes lógicas
+
+Só existem duas constantes lógicas: **verdadeiro** e **falso**.
+
+- Usadas nas proposições lógicas e relacionais, como "a média é maior ou igual a 6",
+  verdadeira para alguns alunos e falsa para outros.
+- Na linguagem Simples: `V` e `F`, em letra **maiúscula**.
+
+## Constantes literais
+
+Sequência de caracteres quaisquer, **entre aspas**: "José da Silva" · "123" · "23/09/55"
+
+- "123" **não é um número**: são três caracteres; não se faz conta com ele.
+- "23/09/55" não é uma divisão; "verdadeiro", entre aspas, é um texto.
+- As aspas **não fazem parte** da constante: marcam onde o texto começa e termina.
+- Em Simples: **aspas duplas**, numa única linha, sem aspas duplas dentro.
+
+## Resumo das constantes
+
+| Tipo     | No pseudocódigo            | Na linguagem Simples        |
+|----------|----------------------------|-----------------------------|
+| numérica | 25, 3,14, 7,8 × 10³, −123  | `25`, `3,14`, `7800`, `0 - 123` |
+| lógica   | verdadeiro, falso          | `V`, `F`                    |
+| literal  | "José da Silva", "123"     | `"José da Silva"`, `"123"`  |
+
+# Variáveis {background-color="#1e3a34"}
+
+## O que é uma variável
+
+Uma **variável** é uma **posição da memória**, com um **nome** associado, cujo valor
+pode mudar durante a execução.
+
+- No computador simplificado, o escaninho **E14** acumulava a soma: era uma
+  variável identificada por um **endereço**.
+- Nas linguagens, damos **nomes**, como `soma`; o tradutor escolhe a posição de
+  memória.
+
+. . .
+
+`soma <- soma + valor` é muito mais claro que "some E13 e E14 e guarde em E14".
+
+## Nome, tipo e valor
+
+Uma variável tem três características:
+
+- **nome** (ou **identificador**): como ela é referida no algoritmo;
+- **tipo**: que valores pode guardar (números, lógicos ou literais);
+- **valor**: o conteúdo atual da posição de memória.
+
+. . .
+
+Guarda **um único valor** de cada vez: um novo valor **apaga** o anterior, como um
+escaninho reescrito.
+
+## Regras para os nomes
+
+- É formado por uma **sequência de caracteres**;
+- o **primeiro** caractere é, obrigatoriamente, uma **letra**;
+- **não** são permitidos **símbolos especiais**, entre eles o **espaço**;
+- não pode ser uma **palavra reservada**, como `se`, `enquanto` ou `leia`.
+
+. . .
+
+Por quê? Se `X-Y` fosse um nome, não daria para saber se é uma variável ou a
+subtração de `Y` de `X`. Uma variável `se` confundiria o tradutor.
+
+## Nomes válidos e inválidos
+
+:::: {.columns}
+::: {.column width="35%"}
+**Válidos**
+
+- `A`
+- `Nota`
+- `A5` (dígitos depois da letra)
+- `B32C2`
+:::
+::: {.column width="65%"}
+**Inválidos**
+
+- `5B`: começa com dígito
+- `E(13)`: símbolos `(` e `)`
+- `A:B`: símbolo `:`
+- `X-Y`: seria lido como subtração
+- `B*D`: seria lido como multiplicação
+- `Um nome`: o espaço faz dois nomes
+:::
+::::
+
+## Nomes na linguagem Simples
+
+As mesmas regras, com três detalhes:
+
+- pode ter `_` (sublinhado) no lugar do espaço: `nota_final`, `media_turma`;
+- letras **sem acento** nem cedilha: `matricula` e `preco`, e não `Matrícula` e `preço`;
+- maiúsculas e minúsculas são **diferentes**: `Nota`, `nota` e `NOTA` são três variáveis.
+
+. . .
+
+Escolha nomes que **descrevam o conteúdo**: `media` diz mais do que `m` ou `x5`;
+`total_aprovados`, mais do que `t`.
+
+## Declaração no pseudocódigo
+
+Toda variável deve ser **declarada antes de ser usada**: nome e tipo.
+
+```pseudocodigo
+declare lista-de-identificadores tipo
+```
+
+Lista de nomes separados por **vírgulas**; tipo **numérico**, **lógico** ou **literal**.
+
+```pseudocodigo
+declare NOTA, COD, X5 numérico
+declare TESTE, SIM lógico
+declare NOME, END1 literal
+```
+
+::: {.nota}
+No pseudocódigo: variáveis em **maiúsculas**, palavras-chave em minúsculas.
+:::
+
+## Declaração na linguagem Simples
+
+- Começa pelo **tipo**, seguido dos nomes, separados por **espaços** (sem vírgulas).
+- O numérico se divide em **inteiro** e **real**; os outros são **logico** e
+  **literal**, sem acento.
+- As declarações ficam entre o nome do programa e o `inicio`.
+- Em Simples, os nomes das variáveis também ficam em **minúsculas**.
+
+## Uma variável de cada tipo
+
+```{.simples .executavel}
+programa declaracoes
+    inteiro idade
+    real altura
+    logico aprovado
+    literal nome
+inicio
+    idade <- 19
+    altura <- 1,75
+    aprovado <- V
+    nome <- "Ana"
+    escreva nome " tem " idade " anos e " altura " m de altura."
+    escreva "Aprovada? " aprovado
+fimprograma
+```
+
+::: {.nota}
+Provoque erros: troque `idade <- 19` por `idadde <- 19` ou por `idade <- "dezenove"`.
+:::
+
+## Por que declarar?
+
+A declaração permite que o tradutor:
+
+- **reserve** na memória o espaço de cada variável;
+- verifique se cada nome foi **declarado**: `idadde` no lugar de `idade` é um
+  **erro**, e não uma variável nova sem aviso;
+- verifique se os valores são **compatíveis com o tipo**: `"dezenove"` numa variável
+  inteira é um erro.
+
+## Valores iniciais
+
+Ao começar, as variáveis valem **zero**, **`F`** ou o **literal vazio**.
+
+```{.simples .executavel}
+programa iniciais
+    inteiro i
+    real r
+    logico l
+    literal s
+inicio
+    escreva "[" i "] [" r "] [" l "] [" s "]"
+fimprograma
+```
+
+::: {.nota}
+Boa prática: guarde um valor antes de usar a variável. Muitas linguagens não dão
+valor inicial, e o resultado fica imprevisível.
+:::
+
+# Comentários {background-color="#1e3a34"}
+
+## Comentários
+
+Um **comentário** explica o significado das variáveis e de partes do algoritmo. É
+escrito **para as pessoas**: é **ignorado** na execução.
+
+No pseudocódigo, entre **chaves**:
+
+```pseudocodigo
+declare MAT  {número de matrícula do aluno}
+        NOTA {nota do aluno} numérico
+```
+
+Na linguagem Simples, começa com **`//`** e vai até o **fim da linha**: numa linha
+inteira ou depois de uma declaração ou comando.
+
+## Área e perímetro do círculo
+
+```{.simples .executavel}
+programa circulo
+    // Calcula a área e o perímetro de um círculo de raio conhecido.
+    real raio            // raio do círculo, em metros
+    real area perimetro  // resultados do cálculo
+inicio
+    raio <- 2,5
+    area <- 3,14159 * raio * raio
+    perimetro <- 2 * 3,14159 * raio
+    escreva "Área: " area " metros quadrados"
+    escreva "Perímetro: " perimetro " metros"
+fimprograma
+```
+
+## Bons comentários
+
+Explicam o que **não é evidente** no programa:
+
+- o **objetivo** de um trecho;
+- o **significado** ou a **unidade de medida** de uma variável;
+- o **motivo** de uma decisão.
+
+. . .
+
+- Um comentário que só **repete** o comando, como `i <- i + 1  // soma 1 a i`, não
+  ajuda.
+- **Atualize** os comentários: um comentário que contradiz o programa é pior do que
+  nenhum.
+
+## Exercícios
+
+1. Identifique o tipo de cada constante: `21`; `"Bola"`; `"verdadeiro"`; falso;
+   0,21 × 10²; `"21"`; `0,5`. Como seriam escritas em Simples?
+2. Quais nomes são válidos no pseudocódigo? E em Simples? `nota1`; `1nota`;
+   `nota 1`; `nota_1`; `média`; `MEDIA`; `fim`; `se`; `x+y`; `ValorTotal`.
+3. Declare, em pseudocódigo e em Simples, as variáveis para o nome, a idade, o peso,
+   a altura e se uma pessoa é ou não doadora de sangue.
+4. O que acontece se `declaracoes` guardar `19,5` em `idade`? E `19` em `altura`?
+5. Por que `"123"` e `123` são diferentes? Dê um exemplo de dado só com dígitos que
+   deve ser literal.
+
+## Experimente aqui
+
+```{.simples .executavel .alto}
+programa pessoa
+    // Complete as declarações e os comentários
+    literal nome     // nome da pessoa
+    inteiro idade    // idade, em anos
+inicio
+    nome <- "Ana"
+    idade <- 19
+    escreva nome " tem " idade " anos."
+fimprograma
+```

@@ -1,0 +1,392 @@
+---
+title: "Arquivos"
+subtitle: "Algoritmos · Aula 15"
+---
+
+## Objetivos da aula
+
+- Entender o que é um **arquivo**
+- Distinguir arquivos **de texto** e **binários**
+- **Ler** e **gravar** arquivos
+
+::: {.nota}
+Material completo: [Capítulo 15 do livro](https://luizedsilva.github.io/livro-alg/chapters/15-arquivos.html)
+:::
+
+## Por que arquivos?
+
+Até aqui, quando o programa termina, **os dados se perdem**.
+
+- As variáveis ficam na **memória principal**, que só guarda os valores enquanto o
+  programa é executado.
+- Uma turma de 50 alunos: as 50 notas são digitadas **de novo** a cada execução.
+
+. . .
+
+Para que os dados **persistam entre as execuções**, eles são gravados em
+**arquivos**, na **memória secundária**: o disco rígido, o SSD, o *pen drive*.
+
+## Arquivos e o jswi
+
+Os exemplos desta aula estão em **linguagem C**, e não em Simples.
+
+- Um programa com arquivos precisa acessar o **sistema de arquivos** do computador.
+- O jswi roda **dentro do navegador**, que, por segurança, não deixa uma página ler
+  ou gravar livremente os arquivos de quem a visita.
+- Por isso, o jswi **não tem comandos para arquivos**, e os exemplos não são executados
+  nos slides.
+
+Use um compilador C, como o `gcc`, com o programa em `programa.c`:
+
+```bash
+gcc programa.c -o programa
+./programa
+```
+
+::: {.nota}
+No Windows, o executável se chama `programa.exe`.
+:::
+
+# Conceito {background-color="#1e3a34"}
+
+## O que é um arquivo
+
+Um **arquivo** é um conjunto de dados gravado na **memória secundária**, identificado
+por um **nome**, como `notas.txt`.
+
+Os dados de um programa podem ser gravados e lidos, e **persistir** entre as suas
+execuções, em dois tipos de arquivos:
+
+- **arquivos de texto**;
+- **arquivos binários**.
+
+# Arquivos de texto {background-color="#1e3a34"}
+
+## Arquivos de texto
+
+- Dados codificados como uma sequência de **caracteres**, organizados em **linhas**.
+- Exemplos: um documento `.txt`, e também os nossos programas `.sim` ou `.c`.
+- **Lidos facilmente por pessoas**, em qualquer editor de texto.
+- Leitura e escrita, em geral, **mais simples**: codificação padronizada, como
+  **ASCII** ou **UTF-8**.
+
+. . .
+
+- O número 2026 é guardado como os **quatro caracteres** `2`, `0`, `2`, `6`: 4 bytes.
+- O número 7,5 é guardado como os caracteres `7`, `.` e `5`.
+
+# Arquivos binários {background-color="#1e3a34"}
+
+## Arquivos binários
+
+- Dados na **representação binária** do computador, a mesma usada na memória.
+- O inteiro 2026 ocupa os **mesmos 4 bytes** de uma variável inteira, e não caracteres.
+- Usados para **dados estruturados**: imagens, áudio, vídeo, programas executáveis,
+  registros de um programa.
+- **Mais compactos** e mais **rápidos**: não há conversão entre números e caracteres.
+
+. . .
+
+- Em compensação, **não são legíveis** num editor de texto.
+- Lê-los e gravá-los exige conhecer de antemão a sua **estrutura**: quantos bytes tem
+  cada dado, e em que ordem.
+
+# Arquivos em C {background-color="#1e3a34"}
+
+## *Streams* e arquivos
+
+- Dispositivos (**impressoras**, **terminais**, **discos**) são vistos pelo programa
+  como arquivos lógicos: as ***streams*** (fluxos).
+- O dispositivo real é o **arquivo**; a *stream* é associada a ele na **abertura**.
+- O teclado e a tela também são *streams*, abertas automaticamente:
+  `stdin` (entrada padrão) e `stdout` (saída padrão).
+- Por isso, ler um arquivo se parece tanto com **ler do teclado**.
+
+. . .
+
+Dois conjuntos de funções: a **E/S ANSI** (com *buffer*, formatada) e a **E/S UNIX**
+(sem *buffer*, não formatada). Usaremos a **ANSI**, do padrão da linguagem.
+
+## Funções de `stdio.h`
+
+:::: {.columns}
+::: {.column width="50%"}
+| Função               | Descrição                     |
+|----------------------|-------------------------------|
+| `fopen()`            | abre um arquivo               |
+| `fclose()`           | fecha um arquivo              |
+| `putc()`, `fputc()`  | escreve um caractere          |
+| `getc()`, `fgetc()`  | lê um caractere               |
+| `fprintf()`          | escrita formatada             |
+| `fscanf()`           | leitura formatada             |
+:::
+::: {.column width="50%"}
+| Função      | Descrição                          |
+|-------------|------------------------------------|
+| `fputs()`   | escreve uma cadeia de caracteres   |
+| `fgets()`   | lê uma cadeia de caracteres        |
+| `feof()`    | verdadeiro no fim do arquivo       |
+| `fwrite()`  | escrita de registros               |
+| `fread()`   | leitura de registros               |
+| `fseek()`   | posiciona num registro             |
+:::
+::::
+
+## Ponteiro e abertura
+
+A estrutura `FILE` guarda o **nome**, a **situação** (aberto ou fechado) e a
+**posição atual** do arquivo; o programa usa um **ponteiro** para ela:
+
+```c
+FILE *arq;
+```
+
+`fopen()` recebe o **nome físico** e o **modo**, e devolve o ponteiro, ou **`NULL`**,
+se o arquivo não puder ser aberto:
+
+```c
+arq = fopen("teste.txt", "w");
+```
+
+::: {.nota}
+Letras do modo: `r` (leitura), `w` (escrita), `a` (acréscimo), `b` (binário), `t` (texto), `+` (leitura e escrita).
+:::
+
+## Modos de abertura
+
+| Modo                    | Significado                                                |
+|-------------------------|------------------------------------------------------------|
+| `r` ou `rt`             | abre um texto, que já deve existir, para **leitura**       |
+| `w` ou `wt`             | **cria** um texto para escrita (se existir, é apagado)     |
+| `a` ou `at`             | abre um texto para **acrescentar** dados no fim            |
+| `rb`, `wb` ou `ab`      | abre, cria ou acrescenta num **binário**                   |
+| `r+`, `w+` ou `a+`      | texto, para leitura **e** escrita                          |
+| `r+b`, `w+b` ou `a+b`   | binário, para leitura **e** escrita                        |
+
+::: {.callout-warning title="Cuidado com o modo w"}
+Se já existir um arquivo com o mesmo nome, o seu conteúdo é **perdido**. Para
+acrescentar dados, use o modo `a`.
+:::
+
+## Fechando arquivos
+
+:::: {.columns}
+::: {.column width="45%"}
+- `fclose(arq)` **esvazia o *buffer***: grava de fato no disco o que ainda estava
+  na memória intermediária.
+- Arquivo não fechado pode ficar **incompleto**.
+- Só feche o que foi aberto: `fclose()` com `NULL` é **erro**.
+- **Sempre** teste o valor de `fopen()`: o arquivo pode não existir, o nome pode
+  estar errado, pode faltar permissão.
+:::
+::: {.column width="55%"}
+```c
+#include <stdio.h>
+
+int main(void) {
+    FILE *arq;
+    arq = fopen("teste.txt", "r");
+    if (arq == NULL) {
+        puts("Arquivo não existe");
+        return 1;
+    }
+    puts("Arquivo aberto");
+    fclose(arq);
+    return 0;
+}
+```
+:::
+::::
+
+# Leitura e escrita {background-color="#1e3a34"}
+
+## Como o teclado e a tela
+
+`fgetc()`, `fputc()`, `fscanf()`, `fprintf()`, `fgets()` e `fputs()` funcionam como a
+leitura do teclado e a escrita na tela, com **um parâmetro a mais**: o **ponteiro do
+arquivo**, que diz de onde o dado é lido ou onde é escrito.
+
+```c
+printf("%d\n", x);         /* escreve x na tela      */
+fprintf(arq, "%d\n", x);   /* escreve x no arquivo   */
+```
+
+## Lendo caractere a caractere
+
+:::: {.columns}
+::: {.column width="55%"}
+```c
+int main(void) {
+    FILE *arq;
+    int c;
+    arq = fopen("texto.txt", "r");
+    if (arq == NULL) {
+        puts("Arquivo não existe");
+        return 1;
+    }
+    c = fgetc(arq);
+    while (c != EOF) {
+        putchar(c);
+        c = fgetc(arq);
+    }
+    fclose(arq);
+    return 0;
+}
+```
+:::
+::: {.column width="45%"}
+- Sem mais caracteres, `fgetc()` devolve **`EOF`** (*end of file*).
+- `c` é **`int`**, e não `char`: guarda qualquer caractere **e** o `EOF`.
+- Leitura antes da repetição e no fim de cada volta: `EOF` é o **sentinela**.
+- `feof()` só indica o fim **depois** de uma leitura falhar: testar o valor da
+  própria leitura é **mais seguro**.
+:::
+::::
+
+## Gravando dados formatados
+
+:::: {.columns}
+::: {.column width="62%"}
+```c
+arq = fopen("notas.txt", "w");
+if (arq == NULL) {
+    puts("Não foi possível criar o arquivo");
+    return 1;
+}
+printf("Quantos alunos? ");
+scanf("%d", &n);
+for (i = 0; i < n; i++) {
+    printf("Nome e nota do aluno %d: ", i + 1);
+    scanf("%49s %f", nome, &nota);
+    fprintf(arq, "%s %.1f\n", nome, nota);
+}
+fclose(arq);
+```
+:::
+::: {.column width="38%"}
+Um aluno **por linha**, com `fprintf()`. Com três alunos, `notas.txt` contém:
+
+```
+Ana 7.0
+Bruno 8.5
+Carla 6.0
+```
+
+O C usa o **ponto** decimal: digite `8.5`.
+:::
+::::
+
+::: {.nota}
+Trecho principal do programa; a versão completa, com as declarações, está no livro.
+:::
+
+## Lendo dados formatados
+
+:::: {.columns}
+::: {.column width="62%"}
+```c
+arq = fopen("notas.txt", "r");
+if (arq == NULL) {
+    puts("Arquivo notas.txt não existe");
+    return 1;
+}
+while (fscanf(arq, "%49s %f", nome, &nota) == 2) {
+    printf("%-10s %5.1f\n", nome, nota);
+    soma = soma + nota;
+    n = n + 1;
+}
+fclose(arq);
+if (n > 0)
+    printf("Média de %d alunos: %.2f\n", n, soma / n);
+```
+:::
+::: {.column width="38%"}
+Outro programa, **em outro dia**, sem digitar nada de novo:
+
+```
+Ana          7.0
+Bruno        8.5
+Carla        6.0
+Média de 3 alunos: 7.17
+```
+
+`fscanf()` devolve **quantos valores leu**: no fim do arquivo, menos que 2.
+:::
+::::
+
+## Binários: `fread()` e `fwrite()`
+
+Leem e gravam estruturas maiores, como **vetores** e **registros**, na forma binária:
+
+```c
+fread(buffer, tamanho, quantidade, arquivo);
+fwrite(buffer, tamanho, quantidade, arquivo);
+```
+
+- **buffer**: endereço da estrutura na memória (destino no `fread()`, origem no `fwrite()`);
+- **tamanho**: bytes de cada estrutura, dado por **`sizeof`**;
+- **quantidade**: número de estruturas lidas ou gravadas de cada vez;
+- **arquivo**: o ponteiro do arquivo.
+
+## Acesso direto: `fseek()`
+
+Num arquivo binário de registros, **todos têm o mesmo tamanho**: dá para ir direto a
+um registro, **sem ler os anteriores**.
+
+```c
+int fseek(FILE *arquivo, long deslocamento, int origem);
+```
+
+Reposiciona o arquivo `deslocamento` bytes a partir da `origem`:
+
+- `SEEK_SET`: o **começo** do arquivo;
+- `SEEK_CUR`: a posição **atual**;
+- `SEEK_END`: o **fim** do arquivo.
+
+## Gravando e lendo registros
+
+:::: {.columns}
+::: {.column width="36%"}
+```c
+struct Aluno {
+    char nome[20];
+    float nota;
+};
+```
+
+- `struct Aluno`: 24 bytes (20 + 4); `turma.dat` fica com **72 bytes**.
+- Saída: `Terceiro aluno: Carla, nota 6.0`
+:::
+::: {.column width="64%"}
+```c
+/* grava os 3 registros de uma vez */
+arq = fopen("turma.dat", "wb");
+fwrite(turma, sizeof(struct Aluno), 3, arq);
+fclose(arq);
+/* lê só o terceiro registro (índice 2) */
+arq = fopen("turma.dat", "rb");
+fseek(arq, 2 * sizeof(struct Aluno), SEEK_SET);
+fread(&a, sizeof(struct Aluno), 1, arq);
+printf("Terceiro aluno: %s, nota %.1f\n",
+       a.nome, a.nota);
+fclose(arq);
+```
+:::
+::::
+
+::: {.nota}
+Trecho principal: o programa completo, com os testes de `NULL`, está no livro. Num editor de
+texto, `turma.dat` mostra os nomes entre caracteres sem sentido: as notas em binário.
+:::
+
+## Exercícios
+
+1. Leia o nome de um arquivo de texto e conte quantos **caracteres** e quantas
+   **linhas** ele tem (cada linha termina com `'\n'`).
+2. **Copie** um arquivo de texto para outro, caractere a caractere.
+3. Modifique o programa das notas para que ele **acrescente** alunos a `notas.txt`.
+4. Leia `notas.txt` e grave em `aprovados.txt` só os alunos com nota $\geq 6$.
+5. Com `turma.dat`, leia $k$ e escreva o aluno da posição $k$, com `fseek()`. E se
+   $k$ for maior que o número de alunos? Dica: `SEEK_END` e `ftell()`.
+6. Grave os inteiros de 1 a 1000 num arquivo de **texto** e num **binário**; compare
+   os tamanhos e explique a diferença.

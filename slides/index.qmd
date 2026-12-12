@@ -17,4 +17,18 @@ Nos slides, tecle **F** para tela cheia, **S** para as notas do apresentador e
 
 | Aula | Tema | Capítulo do livro |
 |:----:|------|-------------------|
+| 1 | [Algoritmos](aula01-algoritmos.html) | [Capítulo 1](https://luizedsilva.github.io/livro-alg/chapters/1-algoritmos.html) |
+| 2 | [Um computador simplificado](aula02-computador-simplificado.html) | [Capítulo 2](https://luizedsilva.github.io/livro-alg/chapters/2-computador-simplificado.html) |
+| 3 | [Algoritmos estruturados](aula03-algoritmos-estruturados.html) | [Capítulo 3](https://luizedsilva.github.io/livro-alg/chapters/3-algoritmos-estruturados.html) |
+| 4 | [Linguagens de programação](aula04-linguagens-programacao.html) | [Capítulo 4](https://luizedsilva.github.io/livro-alg/chapters/4-linguagens-programacao.html) |
+| 5 | [Constantes e variáveis](aula05-constantes-variaveis.html) | [Capítulo 5](https://luizedsilva.github.io/livro-alg/chapters/5-constantes-variaveis.html) |
+| 6 | [Expressões](aula06-expressoes.html) | [Capítulo 6](https://luizedsilva.github.io/livro-alg/chapters/6-expressoes.html) |
+| 7 | [Atribuição, entrada e saída](aula07-atribuicao-entrada-saida.html) | [Capítulo 7](https://luizedsilva.github.io/livro-alg/chapters/7-atribuicao-entrada-saida.html) |
 | 8 | [Estrutura condicional](aula08-condicao.html) | [Capítulo 8](https://luizedsilva.github.io/livro-alg/chapters/8-condicao.html) |
+| 9 | [Estrutura de repetição](aula09-repeticao.html) | [Capítulo 9](https://luizedsilva.github.io/livro-alg/chapters/9-repeticao.html) |
+| 10 | [Vetores](aula10-vetores.html) | [Capítulo 10](https://luizedsilva.github.io/livro-alg/chapters/10-vetores.html) |
+| 11 | [Matrizes](aula11-matrizes.html) | [Capítulo 11](https://luizedsilva.github.io/livro-alg/chapters/11-matrizes.html) |
+| 12 | [Registros](aula12-registros.html) | [Capítulo 12](https://luizedsilva.github.io/livro-alg/chapters/12-registros.html) |
+| 13 | [Modularização](aula13-modularizacao.html) | [Capítulo 13](https://luizedsilva.github.io/livro-alg/chapters/13-modularizacao.html) |
+| 14 | [Ordenação](aula14-ordenacao.html) | [Capítulo 14](https://luizedsilva.github.io/livro-alg/chapters/14-ordenacao.html) |
+| 15 | [Arquivos](aula15-arquivos.html) | [Capítulo 15](https://luizedsilva.github.io/livro-alg/chapters/15-arquivos.html) |

@@ -1,0 +1,311 @@
+---
+title: "Um computador simplificado"
+subtitle: "Algoritmos · Aula 2"
+---
+
+## Objetivos da aula
+
+- Conhecer um **modelo simplificado** de computador
+- Entender o **ciclo de máquina**
+- Executar **à mão** pequenos programas do computador simplificado
+
+::: {.nota}
+Material completo: [Capítulo 2 do livro](https://luizedsilva.github.io/livro-alg/chapters/2-computador-simplificado.html)
+:::
+
+## Como o computador funciona?
+
+- Uma pessoa entende português e preenche com **bom senso** o que não está escrito.
+- Um computador **não**: só executa, uma depois da outra, **instruções muito simples**.
+- Para escrever algoritmos para ele, precisamos saber, em linhas gerais, **como ele
+  funciona**.
+
+. . .
+
+Um computador real tem milhões de componentes. Usaremos um **modelo**: o **computador
+simplificado**, em que cada componente é um **objeto do dia a dia**.
+
+::: {.nota}
+Modelo adaptado do material de Rodolfo F. Resende (DCC/UFMG).
+:::
+
+# O computador simplificado {background-color="#1e3a34"}
+
+## A sala
+
+:::: {.columns}
+::: {.column width="48%"}
+![Ilustração gerada por inteligência artificial.](images/computador-simplificado.png){width=100%}
+:::
+::: {.column width="52%"}
+Uma sala fechada, com uma **pessoa** no centro e:
+
+- um **quadro-negro** com escaninhos E0, E1, …, E15 (instrução ou valor);
+- um **giz** e um **apagador**;
+- uma **bandeja de cartões**, lidos um de cada vez;
+- uma **calculadora**;
+- uma **máquina de escrever**;
+- uma **folha de papel**: o escaninho da **próxima instrução**.
+:::
+::::
+
+## Simplificado × real
+
+| Computador simplificado     | Computador real                              |
+|-----------------------------|----------------------------------------------|
+| quadro-negro (escaninhos)   | **memória** principal (posições de memória)  |
+| pessoa                      | **processador** (UCP)                        |
+| folha de papel              | **contador de programa** (um registrador)    |
+| calculadora                 | unidade lógica e aritmética (**ULA**)        |
+| giz e apagador              | circuitos que leem e escrevem na memória     |
+| bandeja de cartões          | dispositivo de **entrada** (teclado)         |
+| máquina de escrever         | dispositivo de **saída** (tela, impressora)  |
+
+## Entrada, saída e carga
+
+- Valores para a pessoa: escritos nos **escaninhos** antes do início, ou nos
+  **cartões** da bandeja.
+- Valores lidos dos cartões: a **entrada** do programa.
+- Valores impressos pela máquina de escrever: a **saída**.
+
+. . .
+
+- No modelo, o programa simplesmente **aparece** no quadro-negro.
+- No computador real, os programas ficam num **disco** e são **carregados**
+  (copiados) para a memória.
+- O processador **só executa instruções que estejam na memória**.
+
+# Passos fundamentais {background-color="#1e3a34"}
+
+## O ciclo de máquina
+
+- **Passo 0**: escreva na folha o primeiro escaninho (**E0**).
+- **Passo 1**: pegue a instrução do escaninho indicado na folha.
+- **Passo 2**: escreva na folha o escaninho **seguinte**.
+- **Passo 3**: faça o que manda a instrução.
+- **Passo 4**: volte para o passo 1.
+
+. . .
+
+- O processador real faz isso **bilhões de vezes por segundo**.
+- A folha é atualizada **antes** de executar: se a instrução não mexer nela, segue a
+  próxima; se mexer, a execução **salta**. Assim o computador **decide** e **repete**.
+
+# Ações do computador simplificado {background-color="#1e3a34"}
+
+## O conjunto de instruções
+
+| Instrução                         | Efeito                                         |
+|-----------------------------------|------------------------------------------------|
+| **leia** cartão e guarde em Ei    | Ei ← valor do cartão (o cartão é descartado)   |
+| **copie** Ei em Ej                | Ej ← conteúdo de Ei (Ei não muda)              |
+| **some** Ei e Ej e guarde em Ek   | Ek ← Ei + Ej (também subtraia, multiplique, divida) |
+| **vá para** Ei                    | a folha passa a indicar Ei                     |
+| **se** Ei maior que Ej **vá para** Ek | se verdade, a folha passa a indicar Ek     |
+| **imprima** Ei                    | datilografa o conteúdo de Ei                   |
+| **pare**                          | encerra o ciclo de máquina                     |
+
+Comparações: **maior**, **menor**, **igual**, **diferente**, **maior ou igual**,
+**menor ou igual**. *vá para* e *se … vá para* são **desvios**: **incondicional** e
+**condicional**.
+
+# Exemplos de programas {background-color="#1e3a34"}
+
+## Programa 1: o maior de dois
+
+Um **programa** tem um aspecto **estático** (o texto) e um **dinâmico** (a execução).
+
+:::: {.columns}
+::: {.column width="52%"}
+```
+E0: leia cartão e guarde em E15
+E1: leia cartão e guarde em E14
+E2: se E15 maior que E14 vá para E5
+E3: imprima E14
+E4: vá para E6
+E5: imprima E15
+E6: pare
+```
+:::
+::: {.column width="48%"}
+![](images/programa1.png){width=100%}
+:::
+::::
+
+A sequência das instruções executadas é o **fluxo de controle**: depende da **entrada**.
+
+## Executando o Programa 1
+
+Cartões **4** e **3** na bandeja:
+
+| Folha | Instrução (passo 1)             | Passo 2 | Efeito (passo 3)            |
+|:-----:|---------------------------------|:-------:|-----------------------------|
+| E0    | leia cartão e guarde em E15     | E1      | E15 ← 4                     |
+| E1    | leia cartão e guarde em E14     | E2      | E14 ← 3                     |
+| E2    | se E15 maior que E14 vá para E5 | E3      | 4 > 3 é verdade: folha ← E5 |
+| E5    | imprima E15                     | E6      | imprime 4                   |
+| E6    | pare                            | E7      | fim                         |
+
+. . .
+
+Com **3** e **4**: fluxo E0, E1, E2, E3, **E4**, E6. Sem o *vá para E6* em E4, o
+programa imprimiria **também** E15.
+
+## Programa 2: repetição
+
+:::: {.columns}
+::: {.column width="45%"}
+```
+E0:  leia cartão e guarde em E13
+E1:  se E13 igual a E15 vá para E4
+E2:  se E13 igual a E14 vá para E4
+E3:  vá para E0
+E4:  pare
+E14: 0
+E15: 1
+```
+:::
+::: {.column width="55%"}
+- Lê cartões até encontrar um **0** ou um **1**.
+- Os escaninhos guardam também **valores**: E14 e E15.
+- *vá para E0* faz a execução **voltar**: E0 a E3 se **repetem**.
+- Sem cartão 0 ou 1, o programa **nunca termina**: um algoritmo precisa terminar
+  num **tempo finito**.
+:::
+::::
+
+## Programa 3: o acumulador
+
+:::: {.columns}
+::: {.column width="45%"}
+```
+E0:  leia cartão e guarde em E13
+E1:  se E13 igual a E15 vá para E4
+E2:  some E13 e E14 e guarde em E14
+E3:  vá para E0
+E4:  imprima E14
+E5:  pare
+E14: 0
+E15: 0
+```
+:::
+::: {.column width="55%"}
+- Soma os cartões até encontrar um **0** e imprime a soma.
+- E15 guarda o 0 que reconhece o **último cartão**.
+- E14 começa com 0 e recebe o seu valor **mais** o do cartão: é um **acumulador**.
+- Cartões 10, 8, 20, 15, 0, 13, 102: os cartões 13 e 102 **nunca são lidos**.
+:::
+::::
+
+# Linguagem de máquina {background-color="#1e3a34"}
+
+## Instruções em bits
+
+Na memória real ficam **zeros** e **uns**, os **bits**: a **linguagem de máquina**.
+
+:::: {.columns}
+::: {.column width="55%"}
+- **15 instruções** diferentes + "nenhuma" = 16 códigos: **4 bits** ($2^4 = 16$).
+- **16 escaninhos**: cada operando também tem **4 bits**.
+- Até 3 operandos: $4 + 3 \times 4 = 16$ **bits** por instrução.
+- Bits que sobram ficam com **zero**.
+:::
+::: {.column width="45%"}
+![](images/instrucao.png){width=100%}
+:::
+::::
+
+## Códigos das instruções
+
+| Instrução    | Código | Instrução         | Código |
+|--------------|:------:|-------------------|:------:|
+| nenhuma      | 0000   | se maior          | 1000   |
+| leia         | 0001   | se menor          | 1001   |
+| copie        | 0010   | se igual          | 1010   |
+| some         | 0011   | se diferente      | 1011   |
+| subtraia     | 0100   | se maior ou igual | 1100   |
+| multiplique  | 0101   | se menor ou igual | 1101   |
+| divida       | 0110   | imprima           | 1110   |
+| vá para      | 0111   | pare              | 1111   |
+
+## O Programa 3 em binário
+
+| Esc. | Código | Op. 1 | Op. 2 | Op. 3 | Significado                     |
+|:----:|:------:|:-----:|:-----:|:-----:|---------------------------------|
+| E0   | 0001   | 1101  | 0000  | 0000  | leia cartão e guarde em E13     |
+| E1   | 1010   | 1101  | 1111  | 0100  | se E13 igual a E15 vá para E4   |
+| E2   | 0011   | 1101  | 1110  | 1110  | some E13 e E14 e guarde em E14  |
+| E3   | 0111   | 0000  | 0000  | 0000  | vá para E0                      |
+| E4   | 1110   | 1110  | 0000  | 0000  | imprima E14                     |
+| E5   | 1111   | 0000  | 0000  | 0000  | pare                            |
+| E14  | 0000   | 0000  | 0000  | 0000  | o valor 0                       |
+
+- 16 zeros: o valor 0 ou a instrução "nenhuma"? A memória **não distingue** instruções
+  de dados.
+- Programar em binário é lento e sujeito a erros: daí as **linguagens de programação**.
+
+# O computador simplificado e o jswi {background-color="#1e3a34"}
+
+## O maior de dois em Simples
+
+Os programas em Simples são traduzidos para a **MVS**, parecida com o computador simplificado.
+
+```{.simples .executavel entrada="4 3"}
+programa maior
+    inteiro a b
+inicio
+    leia a
+    leia b
+    se a > b entao
+        escreva a
+    senao
+        escreva b
+    fimse
+fimprograma
+```
+
+::: {.nota}
+Clique em **Código MVS** para ver as instruções e em **Depuração MVS** para executá-las uma a uma.
+:::
+
+## Nas instruções da MVS
+
+Nas instruções geradas, é fácil reconhecer o Programa 1:
+
+- `LEIA` lê da entrada, como *leia cartão*; `ESCR` escreve, como *imprima*;
+- `CMMA` compara se é maior, e `DSVF L1` desvia para `L1` se for **falso**: juntas,
+  fazem o papel de *se … vá para*;
+- `DSVS L2` desvia **sempre**, como *vá para*: impede que, depois de `a`, seja
+  escrito também `b`;
+- o registrador **I** indica a próxima instrução: é a **folha de papel**.
+
+A **Pilha M** guarda as variáveis e os resultados intermediários das contas.
+
+## Exercícios
+
+1. Descreva cada passo do ciclo de máquina. E se os passos 2 e 3 fossem **trocados**?
+2. Acompanhe o **Programa 3** com os cartões 10, 8, 20, 15, 0, 13 e 102, anotando a
+   folha, E13 e E14. Qual é o valor impresso?
+3. Escreva o **fluxo de controle** do Programa 2 com os cartões 5, 7, 1 e 9.
+4. Escreva um programa que leia dois valores e imprima a **diferença**, o maior menos
+   o menor.
+5. Escreva um programa que leia $N$ e imprima os números de **1 a $N$**.
+6. **Decodifique** e diga o que faz:
+   `0001 1100 0000 0000`, `0001 1101 0000 0000`, `0101 1100 1101 1110`,
+   `1110 1110 0000 0000`, `1111 0000 0000 0000`.
+
+## Experimente aqui
+
+```{.simples .executavel .alto}
+programa diferenca
+    inteiro a b
+inicio
+    leia a
+    leia b
+    se a > b entao
+        escreva "Complete: o maior é a"
+    senao
+        escreva "Complete: o maior é b"
+    fimse
+fimprograma
+```

@@ -1,0 +1,415 @@
+---
+title: "Estrutura de repetição"
+subtitle: "Algoritmos · Aula 9"
+---
+
+## Objetivos da aula
+
+- Usar a estrutura de repetição com a **condição no início**
+- Simular a repetição com a condição **no meio** e **no fim**
+- Usar **contadores** e **acumuladores**
+
+::: {.nota}
+Material completo: [Capítulo 9 do livro](https://luizedsilva.github.io/livro-alg/chapters/9-repeticao.html)
+:::
+
+## Por que repetir?
+
+Com sequência e condição, cada comando é executado **no máximo uma vez**. Muitos
+problemas pedem as mesmas ações **várias vezes**: a média de cada aluno, uma tabuada,
+ler valores até o usuário terminar.
+
+A **estrutura de repetição** executa uma sequência de comandos repetidamente, até que
+uma **condição de interrupção** seja satisfeita.
+
+. . .
+
+- No pseudocódigo: **repita** ... **fim-repita**; o **interrompa**, dentro de um
+  **se**, pula para depois do **fim-repita**.
+- O teste pode ficar no **início**, no **meio** ou no **fim**.
+- Cada execução da sequência é uma **iteração**, ou **volta**.
+
+# Condição no início {background-color="#1e3a34"}
+
+## Forma geral
+
+:::: {.columns}
+::: {.column width="45%"}
+```pseudocodigo
+repita
+    se condição
+        então interrompa
+    fim-se
+    sequência-de-comandos
+fim-repita
+```
+:::
+::: {.column width="55%"}
+- O teste é o **primeiro** comando da repetição.
+- A sequência é repetida até a condição ser **verdadeira**; segue-se o comando depois
+  do **fim-repita**.
+- Se a condição já for verdadeira na primeira avaliação, a sequência **não é
+  executada nenhuma vez**.
+:::
+::::
+
+## Contagem regressiva
+
+:::: {.columns}
+::: {.column width="55%"}
+```pseudocodigo
+algoritmo
+    declare A numérico
+    leia A
+    repita
+        se A < 0
+            então interrompa
+        fim-se
+        escreva A
+        A ← A - 1
+    fim-repita
+    escreva "Fim da repetição"
+fim-algoritmo
+```
+:::
+::: {.column width="45%"}
+Lê um número e escreve uma contagem regressiva, do número lido **até zero**.
+
+Para entender uma repetição, **simule** a execução, anotando os valores das variáveis
+a cada volta.
+:::
+::::
+
+## Simulação para A = 3
+
+| Volta | $A$ no início | $A < 0$? | Escreve | $A$ no fim |
+|:-----:|:-------------:|:--------:|:-------:|:----------:|
+| 1     | 3             | falso    | 3       | 2          |
+| 2     | 2             | falso    | 2       | 1          |
+| 3     | 1             | falso    | 1       | 0          |
+| 4     | 0             | falso    | 0       | −1         |
+| 5     | −1            | verdadeiro | —     | —          |
+
+- Na 5ª volta, a condição é verdadeira: escreve "Fim da repetição".
+- Com um valor **negativo**, nada é escrito antes de "Fim da repetição".
+
+## O enquanto da linguagem Simples
+
+:::: {.columns}
+::: {.column width="45%"}
+```simples
+enquanto condição faca
+    comandos
+fimenquanto
+```
+:::
+::: {.column width="55%"}
+- A Simples não tem **repita** nem **interrompa**: só o **enquanto**.
+- Antes de cada volta, a condição é avaliada: **verdadeira**, executa os comandos;
+  **falsa**, continua depois do `fimenquanto`.
+:::
+::::
+
+. . .
+
+É a repetição com a **condição no início**, mas:
+
+- a condição do `enquanto` diz quando a repetição **continua**;
+- a do **repita** diz quando ela **para**.
+
+Basta **negar** a condição: "repita até que $A < 0$" é "enquanto **não** $A < 0$".
+
+## Condição no início em Simples
+
+```{.simples .executavel entrada="3"}
+programa condinicio
+    inteiro a
+inicio
+    leia a
+    enquanto nao (a < 0) faca
+        escreva a
+        a <- a - 1
+    fimenquanto
+    escreva "Fim da repetição"
+fimprograma
+```
+
+::: {.nota}
+Use **🐞 Depurar** e **Próxima** para acompanhar a simulação. Depois, execute com um
+valor negativo.
+:::
+
+# Condição no meio {background-color="#1e3a34"}
+
+## Forma geral
+
+:::: {.columns}
+::: {.column width="45%"}
+```pseudocodigo
+repita
+    sequência-de-comandos-A
+    se condição
+        então interrompa
+    fim-se
+    sequência-de-comandos-B
+fim-repita
+```
+
+- **A** é executada **pelo menos uma vez**.
+- Na volta da interrupção, **B** não é executada.
+:::
+::: {.column width="55%"}
+```pseudocodigo
+algoritmo
+    declare A numérico
+    leia A
+    repita
+        escreva A
+        se A < 0
+            então interrompa
+        fim-se
+        A ← A - 1
+    fim-repita
+    escreva "Fim da repetição"
+fim-algoritmo
+```
+
+Com $A = 3$, escreve 3, 2, 1, 0 e também **−1**.
+:::
+::::
+
+## Condição no meio em Simples
+
+Com o `enquanto`, **repete-se** a sequência A: antes do `enquanto` e no fim do corpo.
+
+```{.simples .executavel entrada="3"}
+programa meio
+    inteiro a
+inicio
+    leia a
+    escreva a
+    enquanto nao (a < 0) faca
+        a <- a - 1
+        escreva a
+    fimenquanto
+    escreva "Fim da repetição"
+fimprograma
+```
+
+## Sentinela
+
+Padrão muito comum na **leitura de dados**, quando o número de valores **não é
+conhecido** de antemão.
+
+- O usuário indica o fim com um valor especial, que não é um dado válido: o
+  **sentinela** (ou *flag*).
+- Sequência **A**: a **leitura** de um valor.
+- **Teste**: o valor é o sentinela?
+- Sequência **B**: o **processamento** do valor lido.
+
+::: {.nota}
+Veremos um exemplo com os acumuladores.
+:::
+
+# Condição no fim {background-color="#1e3a34"}
+
+## Forma geral
+
+:::: {.columns}
+::: {.column width="45%"}
+```pseudocodigo
+repita
+    sequência-de-comandos
+    se condição
+        então interrompa
+    fim-se
+fim-repita
+```
+
+- O teste é o **último** comando.
+- A sequência é executada **pelo menos uma vez**.
+:::
+::: {.column width="55%"}
+```pseudocodigo
+algoritmo
+    declare A numérico
+    leia A
+    repita
+        escreva A
+        A ← A - 1
+        se A < 0
+            então interrompa
+        fim-se
+    fim-repita
+    escreva "Fim da repetição"
+fim-algoritmo
+```
+
+Com $A = 3$, escreve 3, 2, 1 e 0.
+:::
+::::
+
+## Condição no fim em Simples
+
+Uma variável **lógica** guarda o teste: começa **falsa**, para garantir a 1ª volta.
+
+```{.simples .executavel entrada="3"}
+programa fim
+    inteiro a
+    logico terminou
+inicio
+    leia a
+    terminou <- F
+    enquanto nao terminou faca
+        escreva a
+        a <- a - 1
+        terminou <- a < 0
+    fimenquanto
+    escreva "Fim da repetição"
+fimprograma
+```
+
+::: {.nota}
+Compare os três programas com 3 e depois com −1.
+:::
+
+# Contadores e acumuladores {background-color="#1e3a34"}
+
+## Contador
+
+Um **contador** conta quantas vezes algo aconteceu:
+
+- começa com um valor inicial, geralmente **0** ou **1**;
+- a cada volta, aumenta de um valor constante, geralmente **1**: $I \leftarrow I + 1$.
+
+. . .
+
+Também **controla** uma repetição feita um **número conhecido** de vezes, como na
+tabuada.
+
+## Tabuada
+
+```{.simples .executavel entrada="7"}
+programa tabuada
+    inteiro n i
+inicio
+    leia n
+    i <- 1
+    enquanto nao (i > 10) faca
+        escreva n " x " i " = " (n * i)
+        i <- i + 1
+    fimenquanto
+fimprograma
+```
+
+## Repetição controlada por contador
+
+Três comandos precisam estar presentes:
+
+- a **inicialização** do contador ($i \leftarrow 1$), **antes** da repetição;
+- o **teste** ($i > 10$), que encerra a repetição;
+- o **incremento** ($i \leftarrow i + 1$), **dentro** dela.
+
+. . .
+
+Sem o incremento, $i$ nunca muda e a repetição não termina: é a **repetição
+infinita** (*loop* infinito), um dos erros mais comuns.
+
+::: {.nota}
+No jswi, use o botão **■ Parar** para interromper uma repetição infinita.
+:::
+
+## Acumulador
+
+Um **acumulador** acumula valores:
+
+- começa com um valor **neutro**: **0** para somas, **1** para produtos;
+- a cada volta, recebe o seu próprio valor somado (ou multiplicado) a um novo valor:
+  $\mathrm{SOMA} \leftarrow \mathrm{SOMA} + \mathrm{NOTA}$.
+
+. . .
+
+Exemplo: a **média** das notas de uma turma, com número de notas **desconhecido**.
+
+- Uma nota **negativa** é o **sentinela**: condição no meio.
+- `quantidade` é um **contador**; `soma` é um **acumulador**.
+
+## Média com sentinela
+
+:::: {.columns}
+::: {.column width="58%"}
+```simples
+soma <- 0
+quantidade <- 0
+escreva "Nota (negativa para terminar):"
+leia nota
+enquanto nao (nota < 0) faca
+    soma <- soma + nota
+    quantidade <- quantidade + 1
+    escreva "Nota (negativa para terminar):"
+    leia nota
+fimenquanto
+```
+:::
+::: {.column width="42%"}
+- A leitura aparece **antes** do `enquanto` e no **fim** do corpo.
+- O sentinela é testado **logo depois de lido**: não entra nos cálculos.
+- No fim, um `se quantidade > 0` evita a **divisão por zero**.
+:::
+::::
+
+## O maior valor
+
+O primeiro valor é, por enquanto, o **maior**; cada novo valor maior toma o seu lugar.
+
+```{.simples .executavel entrada="5 8 3 12 7 10" .alto}
+programa maior
+    inteiro i n valor maior
+inicio
+    escreva "Quantos valores?"
+    leia n
+    leia valor
+    maior <- valor
+    i <- 2
+    enquanto nao (i > n) faca
+        leia valor
+        se valor > maior entao
+            maior <- valor
+        senao
+        fimse
+        i <- i + 1
+    fimenquanto
+    escreva "O maior valor é " maior
+fimprograma
+```
+
+## Exercícios
+
+1. Calcule o **fatorial** de $N$, lido da entrada:
+   $N! = 1 \times 2 \times \cdots \times N$ e $0! = 1$.
+2. Leia um número indeterminado de idades; a última, **zero**, não entra nos
+   cálculos. Calcule a **idade média** do grupo.
+3. Escreva uma tabela de graus Celsius em função de Fahrenheit, de 50 a 150, de 1 em
+   1: $C = \frac{5}{9}(F - 32)$.
+4. 90 bois, cada um com número e peso: escreva o número e o peso do **mais gordo** e
+   do **mais magro**.
+5. **Simule** os três algoritmos da contagem regressiva para $A = 0$.
+
+::: {.nota}
+Escreva os algoritmos em Simples e execute-os.
+:::
+
+## Experimente aqui
+
+```{.simples .executavel .alto}
+programa exercicio
+    inteiro n i
+inicio
+    leia n
+    i <- 1
+    enquanto nao (i > n) faca
+        escreva i
+        i <- i + 1
+    fimenquanto
+fimprograma
+```

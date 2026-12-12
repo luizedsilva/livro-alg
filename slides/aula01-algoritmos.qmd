@@ -1,0 +1,394 @@
+---
+title: "Algoritmos"
+subtitle: "Algoritmos · Aula 1"
+---
+
+## Objetivos da aula
+
+- Entender o que é um **algoritmo**
+- Reconhecer **algoritmos do dia a dia**
+- Escrever algoritmos em **pseudocódigo** por **refinamentos sucessivos**
+
+::: {.nota}
+Material completo: [Capítulo 1 do livro](https://luizedsilva.github.io/livro-alg/chapters/1-algoritmos.html)
+:::
+
+## Algoritmos nas notícias
+
+- O algoritmo da **rede social** que escolhe as postagens que vemos
+- O algoritmo do **aplicativo de transporte** que calcula o preço da corrida
+- O algoritmo do **banco** que decide se um empréstimo será aprovado
+
+Essas decisões afetam a vida das pessoas, para o bem e para o mal.
+
+. . .
+
+Mas, afinal, **o que é um algoritmo?**
+
+Uma ideia mais antiga e mais simples que o computador: uma **receita**, escrita com
+cuidado, para resolver um problema.
+
+# O que é um algoritmo {background-color="#1e3a34"}
+
+## Ação
+
+**Ação** é um acontecimento que, a partir de um **estado inicial**, após um período
+de **tempo finito**, produz um **estado final previsível** e bem definido.
+
+![](images/acao.png){width=55%}
+
+## As três características
+
+- **Estado inicial**: toda ação parte de uma situação conhecida (para um café: há
+  água, pó e filtro?).
+- **Tempo finito**: a ação **termina**; uma ação que nunca termina não produz
+  resultado nenhum.
+- **Estado final previsível**: partindo do mesmo estado inicial, produz **sempre o
+  mesmo resultado**, dito com precisão.
+
+## Problema: termos de Fibonacci
+
+Escolha um valor $L$ e escreva os termos da sequência de Fibonacci **inferiores a $L$**.
+
+- Os dois primeiros termos valem **1**;
+- cada termo seguinte é a **soma dos dois anteriores**:
+  1, 1, 2, 3, 5, 8, 13, 21, …
+
+. . .
+
+Com o estado inicial $L = 13$, o resultado é
+
+```
+1  1  2  3  5  8
+```
+
+Previsível: hoje ou daqui a um ano, à mão ou no computador, o resultado é o mesmo.
+
+## Algoritmo
+
+Uma ação raramente resolve um problema sozinha: receber $L$, somar, comparar,
+escrever…
+
+**Algoritmo** é a descrição de um **conjunto de comandos** que, obedecidos, resultam
+numa **sucessão finita de ações**.
+
+![](images/sequencia.png){width=75%}
+
+## Descrição × execução
+
+- O algoritmo é a **descrição**: um texto, que pode ser lido, copiado e corrigido.
+- As ações são o que acontece quando alguém (pessoa ou computador) **obedece** a essa
+  descrição.
+- Um mesmo algoritmo pode ser executado muitas vezes, com **estados iniciais
+  diferentes**.
+
+. . .
+
+A receita de bolo é a mesma, mas **cada bolo é um bolo novo**.
+
+## A origem da palavra
+
+- **al-Khwarizmi**: matemático persa do século IX, da Casa da Sabedoria, em Bagdá.
+- Um de seus livros ensinava a fazer contas com os **algarismos indianos**.
+- A tradução latina começa com *Dixit Algorizmi*, "disse Algorizmi": o nome passou a
+  designar os procedimentos de cálculo.
+- Da mesma origem: **algarismo**; do título de outro livro, *al-jabr*: **álgebra**.
+
+## Algoritmos do dia a dia
+
+:::: {.columns}
+::: {.column width="45%"}
+- um **manual** de eletrodoméstico;
+- uma **receita** de bolo;
+- um guia de **formulários**;
+- uma regra para os **máximos de uma função**;
+- o cálculo da **conta de telefone**.
+:::
+::: {.column width="55%"}
+Na receita de pão:
+
+- **Ingredientes**: os **dados**, o estado inicial;
+- **Modo de preparo**, passos numerados: os **comandos**;
+- **Pão pronto**: o estado final.
+:::
+::::
+
+. . .
+
+"Fogo médio"? "Sove ligeiramente"? O computador **não tem bom senso**: cada comando
+deve ter **um único significado** possível.
+
+# Pseudocódigo {background-color="#1e3a34"}
+
+## Um meio-termo
+
+Entre a linguagem do dia a dia, **ambígua**, e uma linguagem de programação,
+**rigorosa** mas cheia de detalhes: o **pseudocódigo**.
+
+- Escrito em português, com uma **estrutura fixa**;
+- deixa claros o **início**, o **fim** e a **ordem** dos comandos.
+
+```pseudocodigo
+algoritmo "termos de Fibonacci"
+inicio
+    escreva os termos de Fibonacci inferiores a L
+fim-algoritmo
+```
+
+Correto, mas apenas repete o enunciado: o comando é **complexo demais**.
+
+## Refinamentos sucessivos
+
+Começar com uma **descrição geral** e detalhar cada comando complexo num
+**refinamento**, até que todos sejam simples: **dividir para conquistar**.
+
+:::: {.columns}
+::: {.column width="50%"}
+```pseudocodigo
+algoritmo "termos de Fibonacci"
+inicio
+    1. escreva os termos inferiores a L
+fim-algoritmo
+```
+:::
+::: {.column width="50%"}
+```pseudocodigo
+refinamento 1
+    1.1. receba o valor de L
+    1.2. processe os dois primeiros termos
+    1.3. processe os termos restantes
+fim-refinamento
+```
+:::
+::::
+
+- Os dois primeiros termos são **dados pela definição**; os restantes são
+  **calculados**.
+- Ao refinar 1.2 e 1.3 aparecem as três **estruturas de controle**: sequência,
+  condição e repetição.
+
+## Estrutura sequencial
+
+```pseudocodigo
+comando 1
+comando 2
+...
+comando n
+```
+
+- Cada comando é executado **logo depois** que termina o anterior.
+- O refinamento 1 é sequencial: recebe $L$, processa os dois primeiros termos, depois
+  os restantes.
+- A **ordem importa**: não se compara um termo com $L$ antes de conhecer $L$.
+
+## Estrutura condicional
+
+:::: {.columns}
+::: {.column width="45%"}
+```pseudocodigo
+se condição
+    então comandos-1
+    senão comandos-2
+fim-se
+```
+
+- **Verdadeira**: executa *comandos-1*;
+- **falsa**: executa *comandos-2*.
+- O *senão* pode ser **omitido**.
+:::
+::: {.column width="55%"}
+```pseudocodigo
+refinamento 1.2
+    atribua 1 ao valor do primeiro termo
+    se ele é menor que L
+        então escreva-o
+    fim-se
+    atribua 1 ao valor do segundo termo
+    se ele é menor que L
+        então escreva-o
+    fim-se
+fim-refinamento
+```
+
+Com $L = 1$, nenhum termo é escrito.
+:::
+::::
+
+## Estrutura de repetição
+
+:::: {.columns}
+::: {.column width="45%"}
+```pseudocodigo
+repita
+    comandos
+    se condição
+        então interrompa
+    fim-se
+fim-repita
+```
+
+*interrompa* encerra a repetição; a execução segue após o *fim-repita*.
+
+::: {.fragment}
+Termina? Cada termo é **maior** que o anterior: cedo ou tarde alcança $L$. O tempo
+deve ser **finito**.
+:::
+:::
+::: {.column width="55%"}
+```pseudocodigo
+refinamento 1.3
+    repita
+        calcule o novo termo somando
+            os dois termos anteriores
+        se o novo termo é maior ou igual a L
+            então interrompa
+            senão escreva-o
+        fim-se
+    fim-repita
+fim-refinamento
+```
+
+O número de termos não é conhecido antes: com $L = 13$ são 4; com $L = 100$, 9.
+:::
+::::
+
+## Juntando tudo
+
+:::: {.columns}
+::: {.column width="50%"}
+```pseudocodigo
+algoritmo "termos de Fibonacci"
+    receba o valor de L
+    atribua 1 ao valor do primeiro termo
+    se ele é menor que L
+        então escreva-o
+    fim-se
+    atribua 1 ao valor do segundo termo
+    se ele é menor que L
+        então escreva-o
+    fim-se
+```
+:::
+::: {.column width="50%"}
+```pseudocodigo
+    repita
+        calcule o novo termo somando
+            os dois termos anteriores
+        se o novo termo é maior ou igual a L
+            então interrompa
+            senão escreva-o
+        fim-se
+    fim-repita
+fim-algoritmo
+```
+:::
+::::
+
+- Detalhe impreciso: "os dois termos anteriores" **mudam a cada repetição**: o segundo
+  passa a ser o primeiro, e o novo, o segundo.
+- Uma linguagem de programação nos **obriga** a escrever esse detalhe.
+
+## Teste de mesa
+
+Execução à mão com $L = 13$:
+
+| Passo                 | Primeiro | Segundo | Novo | Escreve      |
+|-----------------------|:--------:|:-------:|:----:|:------------:|
+| dois primeiros termos | 1        | 1       |      | 1  1         |
+| 1ª repetição          | 1        | 1       | 2    | 2            |
+| 2ª repetição          | 1        | 2       | 3    | 3            |
+| 3ª repetição          | 2        | 3       | 5    | 5            |
+| 4ª repetição          | 3        | 5       | 8    | 8            |
+| 5ª repetição          | 5        | 8       | 13   | (interrompe) |
+
+O **teste de mesa** é a melhor forma de verificar um algoritmo antes de programá-lo.
+
+# Do pseudocódigo ao programa {background-color="#1e3a34"}
+
+## Fibonacci em Simples
+
+Na linguagem **Simples**, as palavras-chave estão em português e lembram o pseudocódigo.
+
+```{.simples .executavel entrada="13"}
+programa fibonacci
+    inteiro L anterior atual novo
+inicio
+    leia L
+    anterior <- 0
+    atual <- 1
+    enquanto atual < L faca
+        escreva atual
+        novo <- anterior + atual
+        anterior <- atual
+        atual <- novo
+    fimenquanto
+fimprograma
+```
+
+::: {.nota}
+Use **🐞 Depurar** para ver o valor de cada variável, como no teste de mesa.
+:::
+
+## Vários algoritmos corretos
+
+- O programa **não é uma tradução literal** do pseudocódigo.
+- Com o termo "anterior" igual a **0**, os dois primeiros termos deixam de ser um caso
+  especial: a própria repetição os trata.
+- O programa fica **mais curto** e dispensa as duas estruturas condicionais.
+
+. . .
+
+Um mesmo problema tem **vários algoritmos**, todos corretos: parte do trabalho de quem
+programa é escolher o mais **claro** e o mais **eficiente**.
+
+## Exercícios
+
+1. Dê três exemplos de algoritmos do dia a dia fora da lista da aula; identifique o
+   **estado inicial**, os **comandos** e o **estado final**.
+2. Escreva em pseudocódigo um algoritmo para **trocar uma lâmpada queimada**, com uma
+   estrutura condicional e uma de repetição.
+3. Faça o **teste de mesa** do Fibonacci com $L = 1$, $L = 2$ e $L = 30$ e confira no
+   programa em Simples.
+4. Por que "mexa até dar o ponto" não é um bom comando para um computador? Reescreva-o
+   de forma precisa.
+
+## Exercícios
+
+:::: {.columns}
+::: {.column width="55%"}
+5. Por refinamentos sucessivos, escreva um algoritmo que escreva os **$N$ primeiros
+   termos** de Fibonacci. O que muda na condição da repetição?
+6. A sequência 2, 4, 8, 16, 32, … começa com 2 e cada termo é o **dobro** do anterior.
+   Escreva o algoritmo para os termos inferiores a $L$ e altere o programa em Simples.
+7. O algoritmo ao lado pretende escrever os ímpares de 1 a 9. Está correto? Termina?
+:::
+::: {.column width="45%"}
+```pseudocodigo
+algoritmo "ímpares"
+    atribua 1 a n
+    repita
+        escreva n
+        some 2 a n
+        se n é igual a 10
+            então interrompa
+        fim-se
+    fim-repita
+fim-algoritmo
+```
+:::
+::::
+
+## Experimente aqui
+
+```{.simples .executavel .alto}
+programa dobros
+    inteiro L termo
+inicio
+    leia L
+    termo <- 2
+    enquanto termo < L faca
+        escreva termo
+        termo <- termo + 1
+    fimenquanto
+fimprograma
+```

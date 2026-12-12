@@ -1,0 +1,404 @@
+---
+title: "Vetores"
+subtitle: "Algoritmos · Aula 10"
+---
+
+## Objetivos da aula
+
+- Entender as variáveis compostas **homogêneas**
+- **Declarar** e **percorrer** vetores
+- Aplicar vetores em **estatística**: média e dispersão
+
+::: {.nota}
+Material completo: [Capítulo 10 do livro](https://luizedsilva.github.io/livro-alg/chapters/10-vetores.html)
+:::
+
+## Um problema
+
+Calcular a **média** das notas dos 10 alunos de uma turma e quantos alunos tiveram
+nota **maior que a média**.
+
+- A média é fácil: ler as notas numa repetição, somando num **acumulador**.
+- Mas só depois de ler **todas** as notas a média é conhecida...
+- ...e aí cada nota lida já **apagou** a anterior.
+
+. . .
+
+Precisamos **guardar** as notas lidas para **processá-las de novo**.
+
+## Dez variáveis?
+
+$\mathrm{NOTA1}$, $\mathrm{NOTA2}$, …, $\mathrm{NOTA10}$:
+
+- não serve para uma turma de 50 ou de 500 alunos;
+- não dá para percorrê-las numa repetição: cada uma tem um **nome diferente**.
+
+. . .
+
+A solução são as **variáveis compostas**, ou **estruturas de dados**: conjuntos de
+variáveis agrupadas sob **um único nome**.
+
+# Variáveis compostas homogêneas {background-color="#1e3a34"}
+
+## Conceito
+
+Uma **variável composta homogênea** é um conjunto de variáveis:
+
+- do **mesmo tipo** (daí *homogênea*);
+- com **um único nome** para o conjunto;
+- acessadas **individualmente** por um **índice**.
+
+|                   | 1 | 2 | 3 | 4 | 5   | 6   | 7 | 8 | 9 | 10  |
+|-------------------|:-:|:-:|:-:|:-:|:---:|:---:|:-:|:-:|:-:|:---:|
+| $\mathrm{NOTA}$   | 6 | 7 | 8 | 5 | 6,5 | 8,5 | 4 | 7 | 1 | 9,5 |
+
+## O índice
+
+- $\mathrm{NOTA}[3]$ é o **terceiro** elemento: contém 8.
+- O índice pode ser uma **variável inteira**: se $I$ vale 5, $\mathrm{NOTA}[I]$ é o
+  quinto elemento, que contém 6,5.
+- Numa repetição em que $I$ vale 1, 2, …, 10, $\mathrm{NOTA}[I]$ **percorre** todo o
+  conjunto.
+
+. . .
+
+Cada elemento é uma **variável como as outras**: recebe valor numa atribuição ou num
+**leia** e aparece em expressões.
+
+# Vetores {background-color="#1e3a34"}
+
+## Declaração
+
+Variáveis compostas com **um único índice**: **unidimensionais**, ou **vetores**.
+
+```pseudocodigo
+declare lista-de-identificadores [limite1:limite2] tipo
+```
+
+- **limite1** e **limite2**: limites inferior e superior dos índices;
+- **tipo**: o tipo de cada elemento.
+
+```pseudocodigo
+declare NOTA[1:10] numérico
+```
+
+::: {.nota}
+A declaração **reserva espaço** para os 10 elementos, mas não lhes dá valor.
+:::
+
+## Vetores na linguagem Simples
+
+Tipo, nome e, entre colchetes, o **tamanho** (uma constante inteira):
+
+```simples
+real nota[10]
+```
+
+Na Simples, como em C, os índices **começam em 0**: de `nota[0]` a `nota[9]`;
+**não existe** `nota[10]`.
+
+|         | 0 | 1 | 2 | 3 | 4   | 5   | 6 | 7 | 8 | 9   |
+|---------|:-:|:-:|:-:|:-:|:---:|:---:|:-:|:-:|:-:|:---:|
+| `nota`  | 6 | 7 | 8 | 5 | 6,5 | 8,5 | 4 | 7 | 1 | 9,5 |
+
+# Acesso aos elementos {background-color="#1e3a34"}
+
+## Lendo o vetor
+
+:::: {.columns}
+::: {.column width="45%"}
+```pseudocodigo
+I ← 1
+repita
+    se I > 10
+        então interrompa
+    fim-se
+    leia NOTA[I]
+    I ← I + 1
+fim-repita
+```
+:::
+::: {.column width="55%"}
+- Uma **variável inteira** como índice.
+- Começa no **primeiro** índice e aumenta de 1 a cada volta.
+- 1ª volta: o valor vai para $\mathrm{NOTA}[1]$; 2ª volta, para $\mathrm{NOTA}[2]$;
+  … até a décima.
+:::
+::::
+
+## Média e contagem
+
+:::: {.columns}
+::: {.column width="50%"}
+```pseudocodigo
+I ← 1
+SOMA ← 0
+repita
+    se I > 10
+        então interrompa
+    fim-se
+    leia NOTA[I]
+    SOMA ← SOMA + NOTA[I]
+    I ← I + 1
+fim-repita
+MEDIA ← SOMA / 10
+```
+:::
+::: {.column width="50%"}
+```pseudocodigo
+I ← 1
+QTDADE ← 0
+repita
+    se I > 10
+        então interrompa
+    fim-se
+    se NOTA[I] > MEDIA
+        então QTDADE ← QTDADE + 1
+    fim-se
+    I ← I + 1
+fim-repita
+escreva MEDIA, QTDADE
+```
+:::
+::::
+
+Com as notas **guardadas**, uma **segunda repetição** compara cada uma com a média.
+
+## Notas acima da média
+
+Na Simples, com índices de 0 a 9, a repetição continua **enquanto** $i < 10$.
+
+```{.simples .executavel entrada="6 7 8 5 6,5 8,5 4 7 1 9,5" .alto}
+programa notas
+    real nota[10]
+    real soma media
+    inteiro i quantidade
+inicio
+    soma <- 0
+    i <- 0
+    enquanto i < 10 faca
+        leia nota[i]
+        soma <- soma + nota[i]
+        i <- i + 1
+    fimenquanto
+    media <- soma / 10
+    quantidade <- 0
+    i <- 0
+    enquanto i < 10 faca
+        se nota[i] > media entao
+            quantidade <- quantidade + 1
+        senao
+        fimse
+        i <- i + 1
+    fimenquanto
+    escreva "Média da turma: " media
+    escreva "Alunos com nota acima da média: " quantidade
+fimprograma
+```
+
+## Cuidado com os limites
+
+Erro comum: um índice **fora dos limites**, como `nota[10]` num vetor de tamanho 10.
+
+- Índice **constante** fora do vetor: **erro de compilação**.
+- Índice **calculado**, como `nota[i]`: **não é conferido** na execução, como em C.
+- O programa acessa outra posição da memória, e os resultados ficam **errados sem
+  aviso**.
+
+. . .
+
+Com índices de 0 a $n - 1$, a repetição continua **enquanto** $i < n$.
+
+::: {.nota}
+No **🐞 Depurar**, clique no **+** ao lado do vetor para ver os elementos sendo preenchidos.
+:::
+
+## O vetor inteiro
+
+O `leia` e o `escreva` aceitam o vetor **sem índice**: todos os elementos, em ordem.
+
+```{.simples .executavel entrada="3 1 4 1 5"}
+programa vetorinteiro
+    inteiro v[5]
+inicio
+    leia v
+    escreva v
+    escreva "Primeiro: " v[0] ", último: " v[4]
+fimprograma
+```
+
+::: {.nota}
+Fora do `leia` e do `escreva`, o vetor é usado **elemento por elemento**: não entra em
+expressões, e dois vetores não se comparam com `=`.
+:::
+
+## Usando só uma parte do vetor
+
+O tamanho é fixado na **declaração**. E se a quantidade de dados só for conhecida
+durante a execução?
+
+- Declara-se o vetor com o tamanho **máximo** previsto.
+- Lê-se a quantidade $n$, que não pode passar do tamanho do vetor.
+- Usa-se só a parte necessária: as repetições vão de **0 a $n - 1$**.
+
+## Média de $n$ valores
+
+```{.simples .executavel entrada="5 2 4 5 6 18" .alto}
+programa media
+    real x[100]
+    real soma media
+    inteiro i n
+inicio
+    escreva "Quantidade de valores (até 100):"
+    leia n
+    i <- 0
+    enquanto i < n faca
+        leia x[i]
+        i <- i + 1
+    fimenquanto
+    soma <- 0
+    i <- 0
+    enquanto nao (i > n - 1) faca
+        soma <- soma + x[i]
+        i <- i + 1
+    fimenquanto
+    media <- soma / n
+    escreva "Média: " media
+fimprograma
+```
+
+# Aplicação: estatística com vetores {background-color="#1e3a34"}
+
+## Explorando os dados
+
+- **Ciência de dados**: reúne a ciência da computação, a estatística e outras áreas.
+- Uma das primeiras tarefas: **explorar os dados** em busca de padrões.
+- Uma forma simples dos dados: valores numéricos num **vetor**.
+- **Estimativas de localização**: um valor típico dos dados.
+- **Estimativas de dispersão**: quanto os dados se espalham.
+
+::: {.nota}
+Índices a partir de 0: $x_0, x_1, \ldots, x_{n-1}$. Exemplo: 2, 4, 5, 6 e 18, em ordem crescente.
+:::
+
+## A média
+
+$$
+\bar{x} = \frac{\displaystyle\sum_{i=0}^{n-1} x_i}{n}
+\qquad \bar{x} = \frac{2 + 4 + 5 + 6 + 18}{5} = 7
+$$
+
+:::: {.columns}
+::: {.column width="55%"}
+O somatório é uma **repetição com acumulador**:
+
+- $i = 0$: a **inicialização** $I \leftarrow 0$;
+- $n - 1$: a **interrupção**, quando $I = N$;
+- $x_i$: o termo somado, $\mathrm{SOMA} \leftarrow \mathrm{SOMA} + X[I]$.
+:::
+::: {.column width="45%"}
+```pseudocodigo
+I ← 0
+SOMA ← 0
+repita
+    se I = N
+        então interrompa
+    fim-se
+    SOMA ← SOMA + X[I]
+    I ← I + 1
+fim-repita
+```
+:::
+::::
+
+## A média aparada
+
+A média é muito afetada por **valores extremos**: o 18 puxa a média para 7, maior que
+quatro dos cinco valores.
+
+$$
+\bar{x}_a = \frac{\displaystyle\sum_{i=p}^{n-p-1} x_i}{n - 2p}
+$$
+
+- Com os valores em ordem, descarta os $p$ **menores** e os $p$ **maiores**.
+- A repetição vai de $i = p$ a $i = n - p - 1$; divide-se por $n - 2p$.
+- Com $p = 1$: $\bar{x}_a = (4 + 5 + 6) / 3 = 5$, um valor mais **típico**.
+
+## Desvio padrão
+
+Mesma média, notas muito diferentes? A **dispersão** diz se os dados estão
+concentrados ou espalhados.
+
+$$
+s = \sqrt{\frac{\displaystyle\sum_{i=0}^{n-1} (x_i - \bar{x})^2}{n - 1}}
+$$
+
+- $x_i - \bar{x}$ é o **desvio**; o quadrado evita que negativos cancelem positivos.
+- **Duas passagens** pelo vetor: primeiro a média, depois os desvios.
+- Exemplo: desvios −5, −3, −2, −1, 11; quadrados somam 160;
+  $s = \sqrt{160 / 4} \approx 6{,}32$.
+
+::: {.nota}
+A Simples não tem raiz quadrada nem potência: o quadrado é `d * d`, e a raiz sai de
+uma repetição (exercício 7).
+:::
+
+## Exercícios
+
+1. Leia um vetor de 100 números e escreva as **posições** dos elementos iguais a 30,
+   se existirem.
+2. Calcule o **somatório** dos 100 valores de um vetor $A$ lidos da entrada.
+3. Gere um vetor $A$ com a **ordem invertida** de 200 valores lidos.
+4. Lidas as temperaturas de 121 dias (entre 15 °C e 40 °C), escreva a **menor**, a
+   **maior**, a **média** e o número de dias **abaixo da média**.
+5. Lidos $n$ ($n \leq 1000$) valores em ordem crescente, conte as **repetições** de
+   cada número e escreva o conjunto **sem repetidos**.
+
+## Exercícios
+
+:::: {.columns}
+::: {.column width="50%"}
+6. Complete o algoritmo com as repetições da **média**, da **média aparada** e do
+   **desvio padrão**. Confira: para 2, 4, 5, 6, 18 e $P = 1$, dá 7, 5 e ≈ 6,32.
+7. **Método de Newton** para $\sqrt{v}$: comece com $r = v$ e repita 20 vezes
+   $r \leftarrow (r + v / r) / 2$. Use-o para fazer o exercício 6 em Simples.
+:::
+::: {.column width="50%"}
+```pseudocodigo
+algoritmo
+    declare X[0:99] numérico
+    declare I, N, P, MEDIA, MEDAPARA, DESVIO numérico
+    leia N
+    leia P
+    I ← 0
+    repita
+        se I = N
+            então interrompa
+        fim-se
+        leia X[I]
+        I ← I + 1
+    fim-repita
+    { complete aqui }
+fim-algoritmo
+```
+:::
+::::
+
+## Experimente aqui
+
+```{.simples .executavel .alto}
+programa estatistica
+    real x[100]
+    real media
+    inteiro i n p
+inicio
+    leia n
+    leia p
+    i <- 0
+    enquanto i < n faca
+        leia x[i]
+        i <- i + 1
+    fimenquanto
+    escreva "Complete o programa"
+fimprograma
+```

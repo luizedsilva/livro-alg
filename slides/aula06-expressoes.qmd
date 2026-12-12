@@ -1,0 +1,365 @@
+---
+title: "Expressões"
+subtitle: "Algoritmos · Aula 6"
+---
+
+## Objetivos da aula
+
+- Escrever expressões **aritméticas**, **lógicas** e **literais**
+- Conhecer a **prioridade** dos operadores
+- Usar a **tabela verdade** dos operadores lógicos
+
+::: {.nota}
+Material completo: [Capítulo 6 do livro](https://luizedsilva.github.io/livro-alg/chapters/6-expressoes.html)
+:::
+
+## O que é uma expressão
+
+Uma **expressão** é uma sequência de **operandos** e **operadores** que descreve um
+cálculo, uma condição ou a manipulação de literais.
+
+- **Operandos**: constantes, variáveis ou outras expressões.
+- **Operadores**: as operações feitas sobre eles.
+- Em `2 * nota`: operandos `2` e `nota`, operador `*`.
+
+. . .
+
+Conforme o resultado, as expressões são **aritméticas** (número), **lógicas**
+(verdadeiro ou falso) ou **literais** (literal).
+
+# Expressões aritméticas {background-color="#1e3a34"}
+
+## Operadores aritméticos
+
+Soma, subtração, multiplicação, divisão, potenciação e radiciação, sobre operandos
+**numéricos**:
+
+$X + Y$ · $X - Y$ · $2 * \mathrm{NOTA}$ · $\mathrm{TOTAL} / N$ · $\sqrt{P}$ ·
+$\mathrm{SOMA}^2$ · $A * B + C$
+
+- Multiplicação: **asterisco** (`*`); divisão: **barra** (`/`).
+- **Não** se omite o `*`: $\mathrm{AB} + C$ é a variável $\mathrm{AB}$ somada a $C$.
+  Escreva $A * B + C$.
+
+## Prioridade das operações aritméticas
+
+1. potenciação e radiciação;
+2. multiplicação e divisão;
+3. soma e subtração.
+
+Mesma prioridade: da **esquerda para a direita**. $2 + 3 * 4$ vale 14; $12 / 2 * 3$
+vale 18.
+
+. . .
+
+**Parênteses** alteram a ordem: $(2 + 3) * 4$ vale 20.
+
+- Média: $(\mathrm{N1} + \mathrm{N2}) / 2$; sem parênteses, somaria $\mathrm{N1}$ com
+  a metade de $\mathrm{N2}$.
+- **Na dúvida, use parênteses.**
+
+## Funções aritméticas
+
+Calculam um valor a partir de **argumentos** entre parênteses (EA: expressão aritmética).
+
+:::: {.columns}
+::: {.column width="50%"}
+| Função        | Resultado              |
+|---------------|------------------------|
+| `LOG(EA)`     | logaritmo na base 10   |
+| `LN(EA)`      | logaritmo neperiano    |
+| `EXP(EA)`     | $e$ elevado a EA       |
+| `ABS(EA)`     | valor absoluto         |
+| `TRUNCA(EA)`  | parte inteira          |
+:::
+::: {.column width="50%"}
+| Função           | Resultado                  |
+|------------------|----------------------------|
+| `ARREDONDA(EA)`  | inteiro mais próximo       |
+| `SINAL(EA)`      | +1, −1 ou 0                |
+| `QUOCIENTE(X,Y)` | quociente inteiro de X por Y |
+| `RESTO(X,Y)`     | resto da divisão inteira   |
+:::
+::::
+
+Também são comuns as trigonométricas, como SEN e COS.
+
+## Funções nas expressões
+
+Podem aparecer em qualquer ponto, com outras expressões como argumentos:
+$X + \mathrm{SEN}(A + B + C)$ · $X + \mathrm{LN}(Y) - \mathrm{ABS}(A - B)$
+
+O **argumento** é calculado **antes** da função. Com $A = 10$, $B = 3$, $X = 2{,}5$
+e $Y = 1{,}2$:
+
+- $\mathrm{QUOCIENTE}(A, B) = 3$ (e resto 1);
+- $\mathrm{SINAL}(A - B^2 + Y) = \mathrm{SINAL}(2{,}2) = +1$;
+- $\mathrm{ARREDONDA}(B + Y) = \mathrm{ARREDONDA}(4{,}2) = 4$;
+- $\mathrm{ABS}(A - B^3) = \mathrm{ABS}(-17) = 17$.
+
+## Aritmética na linguagem Simples
+
+Operadores `+`, `-`, `*`, `/` e **`div`**, com as prioridades usuais:
+
+- `/` é a **divisão real**, sempre com resultado real: `17 / 5` vale 3,4;
+- `div` é a **divisão inteira**, entre inteiros, dá o quociente: `17 div 5` vale 3;
+- inteiro com inteiro dá **inteiro**; se um operando for **real**, o resultado é real.
+
+. . .
+
+**Não há** potenciação, radiciação nem funções prontas: $\mathrm{SOMA}^2$ é
+`soma * soma`; o **resto** de `a` por `b` é `a - (a div b) * b`; −2,5 é `0 - 2,5`.
+
+## Operadores aritméticos em ação
+
+```{.simples .executavel}
+programa aritmetica
+    inteiro a b
+inicio
+    a <- 17
+    b <- 5
+    escreva "a + b = " (a + b)
+    escreva "a - b = " (a - b)
+    escreva "a * b = " (a * b)
+    escreva "a / b = " (a / b) "  (divisão real)"
+    escreva "a div b = " (a div b) "  (divisão inteira: o quociente)"
+    escreva "resto de a por b = " (a - (a div b) * b)
+    escreva "2 + 3 * 4 = " (2 + 3 * 4)
+    escreva "(2 + 3) * 4 = " ((2 + 3) * 4)
+fimprograma
+```
+
+::: {.nota}
+No `escreva`, cada expressão com operadores fica **entre parênteses**. Troque `a` e `b`.
+:::
+
+# Expressões lógicas {background-color="#1e3a34"}
+
+## Relações
+
+Uma **relação** compara valores do **mesmo tipo**; o resultado é um valor lógico.
+
+:::: {.columns}
+::: {.column width="45%"}
+| Operador | Significado      |
+|:--------:|------------------|
+| $=$      | igual a          |
+| $\neq$   | diferente de     |
+| $>$      | maior que        |
+| $<$      | menor que        |
+| $\geq$   | maior ou igual a |
+| $\leq$   | menor ou igual a |
+:::
+::: {.column width="55%"}
+- $X + Y = Z$
+- $A \neq B$
+- $\mathrm{NOME} = \text{"João"}$
+- $B^2 - 4 * A * C < 0$
+
+As expressões aritméticas são calculadas **primeiro**. Com $A = 1$, $B = 2$, $C = 5$:
+$4 - 20 = -16$, e a relação é **verdadeira**.
+:::
+::::
+
+## Operadores lógicos
+
+Os conectivos da álgebra das proposições:
+
+- **e** (**conjunção**): verdadeira só quando *P* e *Q* são **ambas** verdadeiras;
+- **ou** (**disjunção**): verdadeira quando **pelo menos uma** é verdadeira;
+- **não** (**negação**): inverte o valor de *P*.
+
+. . .
+
+Nota entre 0 e 10: $\mathrm{NOTA} \geq 0$ **e** $\mathrm{NOTA} \leq 10$
+
+Outros: $A + B = 0$ **ou** $C \neq 1$ · **não** $\mathrm{TESTE}$ **e** $\mathrm{COR} = \text{"AZUL"}$
+
+## Tabela verdade
+
+| *P* | *Q* | *P* **e** *Q* | *P* **ou** *Q* | **não** *P* |
+|:---:|:---:|:-------------:|:--------------:|:-----------:|
+| V   | V   | V             | V              | F           |
+| V   | F   | F             | V              | F           |
+| F   | V   | F             | V              | V           |
+| F   | F   | F             | F              | V           |
+
+. . .
+
+O **ou** dos algoritmos é **inclusivo**: é verdadeiro também quando *P* e *Q* são
+verdadeiras. No dia a dia, "café ou chá?" é um ou **exclusivo**.
+
+# Prioridade das operações {background-color="#1e3a34"}
+
+## Prioridade no pseudocódigo
+
+:::: {.columns}
+::: {.column width="40%"}
+| Prioridade | Operadores  |
+|:----------:|-------------|
+| 1ª         | aritméticos |
+| 2ª         | relacionais |
+| 3ª         | **não**     |
+| 4ª         | **e**       |
+| 5ª         | **ou**      |
+:::
+::: {.column width="60%"}
+- $A + B = 0$ **ou** $C \neq 1$: soma, depois as comparações, por fim o **ou**.
+- **não** $\mathrm{TESTE}$ **e** $\mathrm{COR} = \text{"AZUL"}$: comparação, negação,
+  por fim o **e**.
+- **Parênteses** alteram a ordem: **não** $(\mathrm{TESTE}$ **e**
+  $\mathrm{COR} = \text{"AZUL"})$ nega o resultado do **e**.
+:::
+::::
+
+## Lógicas na linguagem Simples
+
+Constantes `V` e `F`; operadores `e`, `ou` e `nao` (sem til).
+
+Relacionais: só **`=`**, **`>`** e **`<`**. Os outros, com a negação:
+
+| No pseudocódigo | Na linguagem Simples |
+|:---------------:|:--------------------:|
+| $A \neq B$      | `nao (a = b)`        |
+| $A \geq B$      | `nao (a < b)`        |
+| $A \leq B$      | `nao (a > b)`        |
+
+## Atenção às prioridades da Simples
+
+Duas diferenças em relação ao pseudocódigo:
+
+- o `nao` aplica-se só ao termo **logo depois** dele: `nao a = b` é `(nao a) = b`.
+  Para negar uma comparação: `nao (a = b)`;
+- `e` e `ou` têm a **mesma** prioridade, da esquerda para a direita:
+  `a ou b e c` é `(a ou b) e c`.
+
+. . .
+
+**Regra prática:** sempre que misturar `e` com `ou`, ou negar uma comparação,
+**use parênteses**.
+
+## Relações em Simples
+
+```{.simples .executavel .alto}
+programa relacoes
+    real a b c
+    literal nome
+inicio
+    a <- 1
+    b <- 2
+    c <- 5
+    nome <- "João"
+    escreva "b * b - 4 * a * c = " (b * b - 4 * a * c)
+    escreva "b * b - 4 * a * c < 0: " (b * b - 4 * a * c < 0)
+    escreva "a + b = c: " (a + b = c)
+    escreva "a é diferente de b: " (nao (a = b))
+    escreva "c é maior ou igual a 5: " (nao (c < 5))
+    escreva "o nome é João: " (nome = "João")
+fimprograma
+```
+
+## A tabela verdade em Simples
+
+```{.simples .executavel .alto}
+programa tabela_verdade
+    logico p q
+inicio
+    escreva "p q | e | ou | nao"
+    p <- V
+    q <- V
+    escreva p " " q " | " (p e q) " | " (p ou q) "  | " (nao p)
+    q <- F
+    escreva p " " q " | " (p e q) " | " (p ou q) "  | " (nao p)
+    p <- F
+    q <- V
+    escreva p " " q " | " (p e q) " | " (p ou q) "  | " (nao p)
+    q <- F
+    escreva p " " q " | " (p e q) " | " (p ou q) "  | " (nao p)
+fimprograma
+```
+
+## O efeito dos parênteses
+
+```{.simples .executavel}
+programa prioridades
+    logico a b c
+inicio
+    a <- V
+    b <- V
+    c <- F
+    escreva "a ou b e c        = " (a ou b e c)
+    escreva "a ou (b e c)      = " (a ou (b e c))
+    escreva "(a ou b) e c      = " ((a ou b) e c)
+    escreva "nao c e a         = " (nao c e a)
+    escreva "1 + 2 > 2 e 3 < 4 = " (1 + 2 > 2 e 3 < 4)
+fimprograma
+```
+
+::: {.nota}
+A 1ª linha dá `F`: a Simples calcula `(a ou b) e c`. No pseudocódigo, valeria verdadeiro.
+:::
+
+# Expressões literais {background-color="#1e3a34"}
+
+## Expressões literais
+
+Operadores e operandos **literais**; as operações dependem muito da linguagem.
+
+- O mais comum é a **concatenação**: "Maria" e "Silva" dão "MariaSilva".
+- Funções usuais: o **comprimento**, os $n$ **primeiros** e os $n$ **últimos**
+  caracteres.
+
+. . .
+
+Na linguagem Simples:
+
+- a concatenação é o operador **`+`**;
+- `=` verifica se dois literais são **iguais**; `<` e `>` comparam em **ordem
+  alfabética**, como num dicionário.
+
+## Literais em Simples
+
+```{.simples .executavel}
+programa literais
+    literal nome sobrenome completo
+inicio
+    nome <- "Maria"
+    sobrenome <- "Silva"
+    completo <- nome + " " + sobrenome
+    escreva completo
+    escreva ("Sra. " + completo)
+    escreva "Ana vem antes de Bruno: " ("Ana" < "Bruno")
+    escreva "os nomes são iguais: " (nome = sobrenome)
+fimprograma
+```
+
+::: {.nota}
+O espaço entre nome e sobrenome também precisa ser concatenado: `nome + " " + sobrenome`.
+:::
+
+## Exercícios
+
+1. Com `a = 5`, `b = 2` e `c = 4`, calcule `a + b * c`; `(a + b) * c`; `a / b`;
+   `a div b`; `a - (a div b) * b`; `a * b div c`. Confira em Simples.
+2. Com $A = 2$, $B = 7$, $\mathrm{NOME} = \text{"PEDRO"}$ e $\mathrm{TESTE}$ = falso:
+   $B = 7$ **e** $A = 2$ **ou** $\mathrm{TESTE}$; **não** $(A > B$ **ou** $\mathrm{TESTE})$.
+3. Expressão lógica verdadeira quando: $N$ é par; um ano é bissexto (divisível por 4
+   e não por 100, ou divisível por 400).
+4. Mostre com tabelas verdade que **não** $(P$ **e** $Q)$ equivale a **não** $P$
+   **ou não** $Q$ (De Morgan).
+
+## Experimente aqui
+
+```{.simples .executavel .alto}
+programa exercicio
+    inteiro a b c
+    logico teste
+inicio
+    a <- 5
+    b <- 2
+    c <- 4
+    teste <- F
+    escreva "a + b * c = " (a + b * c)
+    escreva "Complete com as outras expressões"
+fimprograma
+```

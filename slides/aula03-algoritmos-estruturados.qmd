@@ -1,0 +1,318 @@
+---
+title: "Algoritmos estruturados"
+subtitle: "Algoritmos · Aula 3"
+---
+
+## Objetivos da aula
+
+- **Classificar** os tipos de problemas
+- Conhecer os **objetivos** das técnicas de desenvolvimento estruturado
+- Dividir um problema em **módulos**
+
+::: {.nota}
+Material completo: [Capítulo 3 do livro](https://luizedsilva.github.io/livro-alg/chapters/3-algoritmos-estruturados.html)
+:::
+
+## Antes e hoje
+
+Nos primeiros tempos, o tempo de computador era **muito caro**: antes de usá-lo, era
+preciso
+
+- **planejar** a solução;
+- **desenvolver** o algoritmo;
+- **testar** o algoritmo, antecipando as situações da execução.
+
+. . .
+
+Hoje o computador é barato, mas o **tempo das pessoas** não é: programas com milhões
+de linhas, mantidos por **equipes** durante anos.
+
+As técnicas de **desenvolvimento estruturado** tornaram-se essenciais.
+
+# Tipos de problemas {background-color="#1e3a34"}
+
+## Simples ou complexos
+
+- **Problemas simples**: a solução é **evidente** e cabe em poucas linhas, como ler
+  dois números e escrever o maior.
+- **Problemas complexos**: a solução **não é evidente**, envolve muitos passos e
+  muitos casos; exigem técnicas como o **desenvolvimento estruturado**.
+
+. . .
+
+A fronteira depende da **experiência**: o que é complexo para um iniciante pode ser
+simples para um programador experiente.
+
+Mas todo programador, cedo ou tarde, encontra problemas complexos demais para serem
+resolvidos **de uma só vez**.
+
+# Objetivos das técnicas {background-color="#1e3a34"}
+
+## Para que servem as técnicas
+
+- facilitar o **desenvolvimento** dos algoritmos;
+- facilitar o seu **entendimento** pelas pessoas;
+- antecipar a comprovação da sua **correção**, antes de executá-lo;
+- facilitar a sua **manutenção** e **modificação**;
+- permitir o seu entendimento por uma **equipe**.
+
+. . .
+
+Quase todos falam de **pessoas**: para o computador, tanto faz. Um programa bem
+estruturado é escrito para ser **lido por pessoas**.
+
+# Desenvolvimento estruturado {background-color="#1e3a34"}
+
+## Quatro princípios
+
+1. Desenvolver por **refinamentos sucessivos**, do geral para o particular:
+   **_top-down_** (de cima para baixo).
+2. Os refinamentos devem ser **módulos independentes**, com pouco vínculo entre si.
+3. Em cada módulo, um **número limitado** de comandos e de estruturas de controle.
+4. Buscar a **simplicidade** e a **clareza**.
+
+::: {.nota}
+O primeiro princípio já foi usado nos termos de Fibonacci: de "escreva os termos
+inferiores a L" até comandos simples.
+:::
+
+## As três estruturas de controle
+
+- **Böhm e Jacopini** (1966): **qualquer algoritmo** pode ser escrito só com
+  **sequência**, **condição** e **repetição**.
+- No computador simplificado, os **desvios** levam a execução para qualquer escaninho.
+- Com desvios, é fácil escrever o **"código espaguete"**: a execução salta sem ordem
+  aparente.
+- **Dijkstra** (1968): carta famosa defendendo **abolir o desvio** das linguagens de
+  programação.
+
+## Desvios × estruturas
+
+:::: {.columns}
+::: {.column width="45%"}
+O Programa 2, com desvios:
+
+```
+E0: leia cartão e guarde em E13
+E1: se E13 igual a E15 vá para E4
+E2: se E13 igual a E14 vá para E4
+E3: vá para E0
+E4: pare
+```
+
+É preciso **seguir os desvios** para perceber a repetição.
+:::
+::: {.column width="55%"}
+Com as estruturas de controle:
+
+```pseudocodigo
+algoritmo "lê até 0 ou 1"
+    repita
+        leia um cartão e guarde em valor
+        se valor é igual a 0 ou
+           valor é igual a 1
+            então interrompa
+        fim-se
+    fim-repita
+fim-algoritmo
+```
+
+A repetição fica **evidente**.
+:::
+::::
+
+## Uma entrada, uma saída
+
+- Cada estrutura de controle tem **uma única entrada** e **uma única saída**.
+- Por isso, pode ser **lida sozinha** e pode ser colocada **dentro de outra**, como a
+  condição dentro da repetição.
+- Um algoritmo estruturado: estruturas **encaixadas**, como as peças de um **jogo de
+  montar**.
+
+. . .
+
+Linguagens modernas, como a **Simples**, oferecem diretamente as estruturas: o
+**tradutor** gera os desvios de máquina, e o programador não os escreve.
+
+## Módulos
+
+Um **módulo** resolve uma parte **bem definida** do problema: cada refinamento do
+*top-down* é um módulo.
+
+- Contorna a **limitação humana**: um módulo pequeno de cada vez.
+- Cada módulo pode ser desenvolvido de forma **independente**, sabendo o que recebe e
+  o que deve produzir.
+- Cada membro da **equipe** desenvolve um módulo, depois **integrado** aos outros.
+
+. . .
+
+Um módulo tem uma **tarefa clara**, descrita numa frase curta: o que "calcula a média
+de um aluno" não precisa saber como as notas foram lidas.
+
+# Um exemplo de desenvolvimento estruturado {background-color="#1e3a34"}
+
+## Problema: boletim da turma
+
+- Uma turma tem $N$ alunos; cada aluno fez **duas provas**.
+- A média é a **média aritmética** das duas notas.
+- O aluno é **aprovado** se a média for maior ou igual a 6.
+
+Escreva, para cada aluno, a **média** e a **situação** e, no fim, **quantos** foram
+aprovados.
+
+. . .
+
+```pseudocodigo
+algoritmo "boletim da turma"
+    1. receba o número de alunos N
+    2. processe os N alunos
+    3. escreva o número de aprovados
+fim-algoritmo
+```
+
+## Refinando
+
+:::: {.columns}
+::: {.column width="48%"}
+```pseudocodigo
+refinamento 2
+    atribua 1 ao número do aluno
+    repita
+        se o número do aluno é maior que N
+            então interrompa
+        fim-se
+        2.1. processe o aluno
+        some 1 ao número do aluno
+    fim-repita
+fim-refinamento
+```
+
+Para saber quando parar, **contamos** os alunos.
+:::
+::: {.column width="52%"}
+::: {.fragment}
+```pseudocodigo
+refinamento 2.1
+    receba a primeira e a segunda nota
+    calcule a média, somando as duas
+        notas e dividindo por 2
+    se a média é menor que 6
+        então escreva a média e "reprovado"
+        senão escreva a média e "aprovado"
+              some 1 ao número de aprovados
+    fim-se
+fim-refinamento
+```
+:::
+:::
+::::
+
+## Voltando ao principal
+
+O número de aprovados precisa **começar com zero**, antes de qualquer aluno:
+
+```pseudocodigo
+algoritmo "boletim da turma"
+    1. receba o número de alunos N
+    atribua 0 ao número de aprovados
+    2. processe os N alunos
+    3. escreva o número de aprovados
+fim-algoritmo
+```
+
+- O *top-down* **raramente é uma linha reta**: ao detalhar um módulo, voltamos para
+  corrigir outros.
+- Cada correção é feita num lugar **pequeno e bem identificado**.
+
+## A árvore dos módulos
+
+:::: {.columns}
+::: {.column width="45%"}
+- **boletim da turma**
+  - 1\. receba o número de alunos
+  - 2\. processe os N alunos
+    - 2.1. processe o aluno
+      - receba as notas
+      - calcule a média
+      - escreva a situação
+  - 3\. escreva o número de aprovados
+:::
+::: {.column width="55%"}
+Os módulos são **independentes**:
+
+- se a aprovação passar a média **7**, só o refinamento **2.1** muda;
+- com **três provas**, só a leitura e a média mudam;
+- uma pessoa escreve o refinamento 2, outra o 2.1, combinando só o que é "processar
+  um aluno".
+:::
+::::
+
+## O enquanto da Simples
+
+A Simples não tem o `repita … interrompa`: usa `enquanto … faca … fimenquanto`.
+
+- **Antes** de cada volta, a condição é testada;
+- **verdadeira**: executa os comandos e testa de novo;
+- **falsa**: a repetição termina.
+
+. . .
+
+`nao (i > n)` é o **contrário** da condição de interrupção do refinamento 2: processa
+enquanto o número do aluno **não** for maior que $N$.
+
+::: {.nota}
+Os detalhes do `enquanto`, das declarações, do `leia` e do `escreva` virão nos
+próximos capítulos.
+:::
+
+## O boletim em Simples
+
+```simples
+    enquanto nao (i > n) faca
+        leia nota1
+        leia nota2
+        media <- (nota1 + nota2) / 2
+        se media < 6 entao
+            escreva "Aluno " i ": média " media ", reprovado"
+        senao
+            escreva "Aluno " i ": média " media ", aprovado"
+            aprovados <- aprovados + 1
+        fimse
+        i <- i + 1
+    fimenquanto
+    escreva "Aprovados: " aprovados " de " n
+```
+
+Com a entrada `3  7 8  4 5,5  6 6`: médias 7,5, 4,75 e 6; **Aprovados: 2 de 3**.
+
+::: {.nota}
+Trecho principal (antes dele: `leia n`, `aprovados <- 0`, `i <- 1`); o programa completo está no livro.
+:::
+
+## Exercícios
+
+1. Dê um exemplo de problema **simples** e um de problema **complexo**. Por que o
+   segundo é complexo?
+2. Por que a maioria dos objetivos das técnicas se refere às **pessoas**, e não ao
+   computador?
+3. Reescreva o **Programa 3** do computador simplificado (soma até um 0) usando as
+   estruturas de controle em vez dos desvios.
+4. Altere os refinamentos do boletim para uma média **ponderada** (pesos 2 e 3).
+   Quais módulos mudam?
+5. Acrescente ao boletim a **média da turma**. O que precisa ser acumulado? Onde
+   começa com zero? Altere o programa em Simples.
+6. Desenvolva por refinamentos a **conta de luz** (taxa fixa, valor por kWh, 10% a
+   mais acima de 300 kWh) e desenhe a **árvore dos módulos**.
+
+## Experimente aqui
+
+```{.simples .executavel .alto}
+programa soma
+    inteiro valor soma
+inicio
+    soma <- 0
+    leia valor
+    escreva "Complete: some os valores até ler 0"
+    escreva "Soma: " soma
+fimprograma
+```

@@ -1,0 +1,328 @@
+---
+title: "Linguagens de programação"
+subtitle: "Algoritmos · Aula 4"
+---
+
+## Objetivos da aula
+
+- Conhecer a **história** das linguagens de programação
+- Entender o que faz um **compilador**
+- Conhecer a linguagem **Simples** e a máquina virtual **MVS**, usadas neste livro
+
+::: {.nota}
+Material completo: [Capítulo 4 do livro](https://luizedsilva.github.io/livro-alg/chapters/4-linguagens-programacao.html)
+:::
+
+## Por que linguagens de programação?
+
+- O processador só entende diretamente a **linguagem de máquina**: instruções e dados
+  em binário, **zeros e uns**.
+- Escrever nela é **lento**, **cansativo** e muito **sujeito a erros**.
+
+. . .
+
+Usamos **linguagens de programação**:
+
+- linguagens **artificiais**, com **regras precisas**;
+- mais próximas da forma como descrevemos os **algoritmos**;
+- **traduzidas** para a linguagem de máquina por outros programas.
+
+# Pequeno histórico {background-color="#1e3a34"}
+
+## Dos cabos à linguagem de montagem
+
+- **ENIAC** (1946, Universidade da Pensilvânia): programado **ligando cabos** e
+  posicionando chaves; mudar de programa podia levar **dias**.
+- **Linguagens de montagem** (*assembly*): cada instrução de máquina ganha um nome
+  curto, o **mnemônico** (`ADD`, `MOV`), e os endereços podem ter nomes.
+- O **montador** (*assembler*) traduz cada instrução simbólica na instrução de máquina.
+
+. . .
+
+Facilitaram muito, mas continuaram **presas ao processador**: um programa escrito
+para um não funciona em outro.
+
+## FORTRAN e o compilador
+
+- **1957**: a equipe de **John Backus**, na IBM, lança o **FORTRAN**
+  (*FORmula TRANslation*), para aplicações científicas.
+- Com ele surge o **compilador**: traduz um programa **inteiro**, escrito numa
+  linguagem próxima da notação matemática, para a linguagem de máquina.
+
+. . .
+
+Pela primeira vez:
+
+- um programa podia ser escrito **sem conhecer as instruções** do processador;
+- o mesmo programa podia ser compilado para **computadores diferentes**.
+
+## As primeiras programadoras
+
+- **ENIAC**: programado por seis matemáticas, Kathleen McNulty, Jean Jennings, Betty
+  Snyder, Marlyn Wescoff, Frances Bilas e Ruth Lichterman.
+- Sem manuais nem linguagens, criaram técnicas, como a **divisão do programa em
+  partes**; durante décadas, foram **pouco reconhecidas**.
+- **Ada Lovelace** (1843): algoritmo para a máquina analítica de Babbage; considerada
+  a **primeira programadora** da história.
+- **Grace Hopper** (anos 1950): um dos primeiros **compiladores**; influenciou o
+  **COBOL**.
+
+## Algumas linguagens (1957–1972) {.smaller}
+
+| Ano  | Linguagem  | Finalidade original                                 |
+|:----:|------------|-----------------------------------------------------|
+| 1957 | FORTRAN    | aplicações científicas                              |
+| 1958 | LISP       | processamento de listas e inteligência artificial   |
+| 1959 | COBOL      | aplicações comerciais                               |
+| 1960 | ALGOL      | descrição de algoritmos                             |
+| 1964 | PL/I       | uso geral, científico e comercial                   |
+| 1964 | BASIC      | ensino                                              |
+| 1966 | APL        | programação interativa, com notação matemática      |
+| 1967 | LOGO       | ensino de programação para crianças                 |
+| 1970 | Pascal     | ensino de programação estruturada                   |
+| 1972 | C          | programação de sistemas (o Unix)                    |
+| 1972 | Prolog     | programação em lógica e inteligência artificial     |
+
+## Algumas linguagens (1980–2015) {.smaller}
+
+| Ano  | Linguagem  | Finalidade original                                       |
+|:----:|------------|-----------------------------------------------------------|
+| 1980 | Smalltalk  | programação orientada a objetos                           |
+| 1983 | Ada        | uso geral, sistemas militares e de alta confiabilidade    |
+| 1985 | C++        | C com orientação a objetos                                |
+| 1991 | Python     | uso geral, com ênfase na clareza                          |
+| 1993 | Lua        | linguagem embutida em outros programas                    |
+| 1995 | Java       | uso geral, independente de plataforma, para a Internet    |
+| 1995 | JavaScript | programas que executam nas páginas da web                 |
+| 1995 | PHP        | páginas da web geradas pelo servidor                      |
+| 2000 | C#         | uso geral, na plataforma .NET                             |
+| 2015 | Rust       | programação de sistemas com segurança no uso da memória   |
+
+## Cada linguagem herda ideias
+
+- **ALGOL**: blocos e estruturas de controle; dele descendem quase todas as modernas.
+- **Pascal** (Niklaus Wirth, a partir do ALGOL): ensino de programação estruturada;
+  levou ao Modula-2 e ao Object Pascal.
+- **BCPL → B → C → C++**, que influenciou o **Java** e o **C#**.
+- **Ada**: encomendada pelo Departamento de Defesa dos EUA; homenagem a Ada Lovelace.
+- **Smalltalk**: consolidou a orientação a objetos (Objective-C, C++, Java, Python).
+- **Lua**: criada no Brasil, na **PUC-Rio**; usada em jogos e como linguagem de extensão.
+
+## Genealogia das linguagens
+
+![Cada seta liga uma linguagem a outra que ela influenciou; a altura indica o ano. Adaptado da Wikipédia.](images/genealogia.png){height="500px"}
+
+# Compilação {background-color="#1e3a34"}
+
+## O compilador
+
+Traduz o **programa-fonte** para um programa equivalente em linguagem de máquina, o
+**programa-objeto** ou **executável**, que pode ser executado muitas vezes.
+
+![Um programa em C que soma de 0 a 100: fonte, linguagem de montagem e binário.](images/compila.png){height="390px"}
+
+## Compilador × interpretador
+
+O **interpretador** traduz e executa **um comando de cada vez**.
+
+- **Compilado**: executa **mais rápido** (tradução feita uma vez), mas precisa ser
+  **compilado de novo** a cada alteração.
+- **Interpretado**: executa **logo depois de escrito**, erros aparecem na execução do
+  comando, mas é **mais lento**.
+
+. . .
+
+Muitas linguagens **combinam** as duas: em **Java**, o compilador gera instruções de
+uma **máquina virtual** (que só existe como programa), e um interpretador as executa
+em qualquer computador. A **Simples** funciona da mesma forma.
+
+# Qual linguagem escolher {background-color="#1e3a34"}
+
+## A escolha depende
+
+- da existência de um **compilador** ou **interpretador** para o computador;
+- do **problema**: cálculos científicos, páginas da web, sistemas embarcados…
+- da **habilidade** do programador ou da equipe;
+- antes de tudo, do desenvolvimento do **algoritmo** adequado.
+
+. . .
+
+A linguagem é só a **forma de escrever** o algoritmo: quem sabe construir algoritmos
+aprende uma nova linguagem com facilidade; quem só conhece uma linguagem não resolve
+problemas em nenhuma.
+
+## "Olá, mundo!" em montagem
+
+Processadores x86, Linux: argumentos em **registradores**, e o sistema operacional escreve.
+
+```nasm
+section .data
+    msg db "Olá, mundo!", 10     ; a mensagem e a quebra de linha
+    tam equ $ - msg               ; o tamanho da mensagem, em bytes
+section .text
+    global _start
+_start:
+    mov eax, 4                    ; chamada do sistema: escrever
+    mov ebx, 1                    ; na saída padrão (a tela)
+    mov ecx, msg                  ; o endereço da mensagem
+    mov edx, tam                  ; o seu tamanho
+    int 0x80                      ; chama o sistema operacional
+    mov eax, 1                    ; chamada do sistema: terminar
+    xor ebx, ebx                  ; com código 0 (sucesso)
+    int 0x80
+```
+
+## FORTRAN, COBOL e BASIC
+
+:::: {.columns}
+::: {.column width="50%"}
+**FORTRAN**
+
+```fortranfree
+program ola
+    ! Esta linha é um comentário
+    print *, 'Olá, mundo!'
+end program ola
+```
+
+**BASIC**, com as linhas numeradas
+
+```
+10 PRINT "Olá, mundo!"
+20 END
+```
+:::
+::: {.column width="50%"}
+**COBOL**, com as suas "divisões"
+
+```
+IDENTIFICATION DIVISION.
+PROGRAM-ID. OLA.
+PROCEDURE DIVISION.
+    DISPLAY 'Olá, mundo!'.
+    STOP RUN.
+```
+:::
+::::
+
+## Pascal, C e Prolog
+
+:::: {.columns}
+::: {.column width="50%"}
+**Pascal**
+
+```pascal
+program ola;
+begin
+    writeln('Olá, mundo!');
+end.
+```
+
+**Prolog**
+
+```prolog
+:- initialization(main).
+main :- writeln('Olá, mundo!').
+```
+:::
+::: {.column width="50%"}
+**C**
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    printf("Olá, mundo!\n");
+    return 0;
+}
+```
+:::
+::::
+
+## Java, Python e Lua
+
+:::: {.columns}
+::: {.column width="58%"}
+**Java**
+
+```java
+class Ola {
+    public static void main(String[] args) {
+        System.out.println("Olá, mundo!");
+    }
+}
+```
+
+**Python** e **Lua**, iguais neste caso
+
+```python
+print("Olá, mundo!")
+```
+:::
+::: {.column width="42%"}
+- Montagem: **oito instruções**, dependentes do processador e do sistema; Python:
+  **uma linha**.
+- Início e fim bem marcados: `program … end`, `begin … end.`, `{ … }`.
+- Um comando para escrever: `print`, `DISPLAY`, `writeln`, `printf`.
+:::
+::::
+
+# A linguagem Simples {background-color="#1e3a34"}
+
+## "Olá, mundo!" em Simples
+
+Linguagem **pequena**, criada para o **ensino**, com palavras-chave em **português**.
+
+```{.simples .executavel}
+programa ola
+inicio
+    escreva "Olá, mundo!"
+fimprograma
+```
+
+::: {.nota}
+`programa` + nome ... `fimprograma`; os comandos ficam entre `inicio` e `fimprograma`.
+Altere a mensagem, ou acrescente um segundo `escreva`, e execute de novo.
+:::
+
+## O jswi e a MVS
+
+O **jswi** executa os programas em Simples no navegador. Como o Java, tem duas partes:
+
+- um **compilador**, que traduz para as instruções da **MVS**, a máquina virtual da
+  Simples, parecida com o computador simplificado;
+- um **interpretador** da MVS, que executa essas instruções.
+
+```
+      INPP                   inicia o programa
+      CRCT  "Olá, mundo!"    carrega a constante (o texto)
+      ESCR                   escreve o valor carregado
+      FIMP                   termina o programa
+```
+
+Veja em **Código MVS**. Com um erro, como uma aspa sem par, o compilador indica a
+**linha** e a **coluna**.
+
+## Exercícios
+
+1. Qual é a diferença entre a **linguagem de máquina**, uma **linguagem de montagem**
+   e uma linguagem como o Pascal ou o C?
+2. Explique a diferença entre um **compilador** e um **interpretador**. Cite uma
+   vantagem de cada um.
+3. Pesquise sobre uma das **programadoras do ENIAC**, **Ada Lovelace** ou **Grace
+   Hopper**.
+4. Altere o programa em Simples para escrever o seu **nome** e, na linha seguinte, o
+   seu **curso**. Quantas instruções da MVS são geradas?
+5. Retire a **última aspa** e execute. Qual é o erro? Na compilação ou na execução?
+6. Por que a escolha do **algoritmo** é mais importante que a da linguagem?
+
+## Experimente aqui
+
+```{.simples .executavel .alto}
+programa ola
+inicio
+    escreva "Seu nome"
+    escreva "Seu curso"
+fimprograma
+```

@@ -1,0 +1,390 @@
+---
+title: "Ordenação"
+subtitle: "Algoritmos · Aula 14"
+---
+
+## Objetivos da aula
+
+- Entender o **problema da ordenação**
+- Implementar a ordenação **por troca**, **por seleção** e **por inserção**
+- **Comparar** os métodos
+
+::: {.nota}
+Material completo: [Capítulo 14 do livro](https://luizedsilva.github.io/livro-alg/chapters/14-ordenacao.html)
+:::
+
+## Por que ordenar?
+
+Entre as tarefas mais comuns dos sistemas computacionais estão a **classificação**
+(ou ordenação) e a **pesquisa** dos dados guardados.
+
+- Responder a perguntas como "qual foi o produto **mais vendido** no último mês?"
+- **Facilitar a pesquisa**: é muito mais fácil achar um nome numa lista telefônica,
+  ordenada alfabeticamente, do que numa lista sem ordem.
+
+::: {.nota}
+Usaremos os **vetores** e as **repetições encadeadas** para estudar três métodos clássicos.
+:::
+
+# O problema da ordenação {background-color="#1e3a34"}
+
+## Definição
+
+- **Entrada**: uma sequência de $n$ valores $\langle a_1, a_2, \ldots, a_n \rangle$.
+- **Saída**: uma **permutação** (reordenamento) $\langle a'_1, a'_2, \ldots, a'_n \rangle$
+  tal que $a'_1 \leq a'_2 \leq \cdots \leq a'_n$.
+- Exemplo: $\langle 29, 10, 14, 37, 13, 5 \rangle \;\to\; \langle 5, 10, 13, 14, 29, 37 \rangle$:
+  os **mesmos valores**, em outra ordem.
+
+. . .
+
+- Ordem **crescente** ou **decrescente**; números, literais (ordem alfabética) ou
+  registros, ordenados por um campo, a **chave**.
+- **Ordenação interna**: todos os dados na memória, num vetor, reorganizados
+  **dentro do próprio vetor**.
+
+# Métodos {background-color="#1e3a34"}
+
+## Três classes, com um baralho
+
+- **Por troca**: cartas espalhadas na mesa; troque de lugar as **vizinhas fora de
+  ordem**, até que todo o baralho esteja ordenado.
+- **Por seleção**: **selecione a menor** carta da mesa e segure-a na mão; repita com
+  as que sobraram, até que todas estejam na mão.
+- **Por inserção**: todas as cartas na mão; ponha uma de cada vez na mesa,
+  **inserindo-a na posição correta** em relação às que já estão lá.
+
+# A troca {background-color="#1e3a34"}
+
+## A operação básica: *swap*
+
+:::: {.columns}
+::: {.column width="62%"}
+Os três métodos **trocam** dois elementos do vetor, com uma variável auxiliar
+$\mathrm{TMP}$, como no procedimento $\mathrm{TROCA}$:
+
+1. $\mathrm{TMP} \leftarrow \mathrm{VETOR}[I]$
+2. $\mathrm{VETOR}[I] \leftarrow \mathrm{VETOR}[J]$
+3. $\mathrm{VETOR}[J] \leftarrow \mathrm{TMP}$
+
+Sem $\mathrm{TMP}$, a primeira atribuição **apagaria** o valor de
+$\mathrm{VETOR}[I]$, e os dois elementos ficariam com o **mesmo valor**.
+:::
+::: {.column width="38%"}
+![](images/troca.png){height="520px" fig-alt="Três desenhos de um vetor, um abaixo do outro. No passo 1, o valor 10, da posição i, é copiado para a variável tmp. No passo 2, o valor 20, da posição j, é copiado para a posição i. No passo 3, o valor 10, guardado em tmp, é copiado para a posição j."}
+:::
+::::
+
+# Ordenação por troca {background-color="#1e3a34"}
+
+## Método da bolha (*bubble sort*)
+
+Compara cada elemento com o **seguinte** e troca os dois se estiverem fora de ordem;
+repete as passagens até que **nenhuma troca** seja feita.
+
+:::: {.columns}
+::: {.column width="45%"}
+```pseudocodigo
+repita
+    TROCOU ← falso
+    I ← 1
+    repita
+        ... uma passagem (ao lado)
+    fim-repita
+    se não TROCOU
+        então interrompa
+    fim-se
+fim-repita
+```
+:::
+::: {.column width="55%"}
+```pseudocodigo
+se I = N
+    então interrompa
+fim-se
+se V[I] > V[I + 1]
+    então TMP ← V[I]
+          V[I] ← V[I + 1]
+          V[I + 1] ← TMP
+          TROCOU ← verdadeiro
+fim-se
+I ← I + 1
+```
+:::
+::::
+
+## A bolha em Simples
+
+```{.simples .executavel entrada="29 10 14 37 13 5" .alto}
+programa bolha
+    inteiro v[6]
+    inteiro i aux
+    logico trocou
+inicio
+    leia v
+    escreva "Antes:  " v
+    trocou <- V
+    enquanto trocou faca
+        trocou <- F
+        i <- 0
+        enquanto i < 5 faca
+            se v[i] > v[i + 1] entao
+                aux <- v[i]
+                v[i] <- v[i + 1]
+                v[i + 1] <- aux
+                trocou <- V
+            senao
+            fimse
+            i <- i + 1
+        fimenquanto
+        escreva "        " v
+    fimenquanto
+    escreva "Depois: " v
+fimprograma
+```
+
+## Observando a bolha
+
+- A cada passagem, o **maior** elemento ainda fora do lugar sobe até o fim, como uma
+  **bolha**: o 37 chega ao fim já na **primeira** passagem.
+- O 5, o menor, anda **uma posição** para a esquerda a cada passagem.
+- A **última** passagem não faz troca: só confirma que o vetor está ordenado.
+
+. . .
+
+- A repetição externa tem a condição **no fim**: cada passagem é executada pelo
+  menos uma vez.
+- Na Simples, ela usa a variável lógica `trocou`, que **começa verdadeira** para
+  garantir a primeira passagem.
+
+# Ordenação por seleção {background-color="#1e3a34"}
+
+## Seleção (*selection sort*)
+
+Procura o **menor** e o troca com o da **primeira** posição; depois, o menor dos
+restantes com o da **segunda**; e assim por diante, até a penúltima.
+
+:::: {.columns}
+::: {.column width="55%"}
+```pseudocodigo
+I ← 1
+repita
+    se I = N
+        então interrompa
+    fim-se
+    MENOR ← I
+    J ← I + 1
+    repita
+        ... procura o menor (ao lado)
+    fim-repita
+    TMP ← V[I]
+    V[I] ← V[MENOR]
+    V[MENOR] ← TMP
+    I ← I + 1
+fim-repita
+```
+:::
+::: {.column width="45%"}
+```pseudocodigo
+se J > N
+    então interrompa
+fim-se
+se V[J] < V[MENOR]
+    então MENOR ← J
+fim-se
+J ← J + 1
+```
+:::
+::::
+
+## A seleção em Simples
+
+```{.simples .executavel entrada="29 10 14 37 13 5" .alto}
+programa selecao
+    inteiro v[6]
+    inteiro i j menor aux
+inicio
+    leia v
+    escreva "Antes:  " v
+    i <- 0
+    enquanto i < 5 faca
+        menor <- i
+        j <- i + 1
+        enquanto j < 6 faca
+            se v[j] < v[menor] entao
+                menor <- j
+            senao
+            fimse
+            j <- j + 1
+        fimenquanto
+        aux <- v[i]
+        v[i] <- v[menor]
+        v[menor] <- aux
+        escreva "        " v
+        i <- i + 1
+    fimenquanto
+    escreva "Depois: " v
+fimprograma
+```
+
+## Observando a seleção
+
+- $\mathrm{MENOR}$ guarda a **posição** do menor, e não o seu valor: é a posição que
+  se usa na troca.
+- É a ideia do programa `maior`, aplicada à parte **ainda não ordenada**.
+- A cada passagem, a parte inicial **já ordenada** cresce de um elemento.
+
+. . .
+
+- Na segunda passagem, o 10 já está no lugar e é "trocado" **consigo mesmo**.
+- O método faz **sempre** $n - 1$ passagens, qualquer que seja a ordem inicial.
+
+# Ordenação por inserção {background-color="#1e3a34"}
+
+## Inserção (*insertion sort*)
+
+A cada passagem, o próximo elemento $X$ é **inserido** na parte já ordenada: os
+maiores que $X$ são **deslocados** para a direita, e $X$ ocupa o lugar que sobrou.
+
+:::: {.columns}
+::: {.column width="50%"}
+```pseudocodigo
+I ← 2
+repita
+    se I > N
+        então interrompa
+    fim-se
+    X ← V[I]
+    J ← I - 1
+    repita
+        ... desloca (ao lado)
+    fim-repita
+    V[J + 1] ← X
+    I ← I + 1
+fim-repita
+```
+:::
+::: {.column width="50%"}
+```pseudocodigo
+se J = 0
+    então interrompa
+fim-se
+se X < V[J]
+    então V[J + 1] ← V[J]
+          J ← J - 1
+    senão interrompa
+fim-se
+```
+:::
+::::
+
+## Os dois testes da repetição interna
+
+A repetição interna para:
+
+- no **início do vetor** ($J = 0$): $X$ é menor que todos os da parte ordenada;
+- num elemento **menor ou igual** a $X$: o lugar de $X$ é logo depois dele.
+
+O teste $J = 0$ vem **antes**: com $J = 0$, $V[0]$ não existe.
+
+. . .
+
+Na Simples, os dois testes são **condicionais encadeadas**, numa repetição
+controlada pela lógica `procura`. Não seria seguro escrever
+`nao (j < 0) e (x < v[j])`: a Simples avalia **os dois lados** do `e`, e, com
+`j` = −1, `v[j]` sairia do vetor.
+
+## A inserção em Simples
+
+Na 3ª passagem, o 37 não muda nada; na última, o 5 vai até o início.
+
+```{.simples .executavel entrada="29 10 14 37 13 5" .alto}
+programa insercao
+    inteiro v[6]
+    inteiro i j x
+    logico procura
+inicio
+    leia v
+    escreva "Antes:  " v
+    i <- 1
+    enquanto i < 6 faca
+        x <- v[i]
+        j <- i - 1
+        procura <- V
+        enquanto procura faca
+            se j < 0 entao
+                procura <- F
+            senao
+                se x < v[j] entao
+                    v[j + 1] <- v[j]
+                    j <- j - 1
+                senao
+                    procura <- F
+                fimse
+            fimse
+        fimenquanto
+        v[j + 1] <- x
+        escreva "        " v
+        i <- i + 1
+    fimenquanto
+    escreva "Depois: " v
+fimprograma
+```
+
+# Comparação dos métodos {background-color="#1e3a34"}
+
+## Contando comparações
+
+Uma forma simples de comparar: contar as **comparações** entre elementos do vetor.
+
+- **Seleção**: sempre $(n - 1) + (n - 2) + \cdots + 1 = n(n - 1)/2$, mesmo com o vetor
+  já ordenado; em compensação, no máximo $n - 1$ **trocas**.
+- **Bolha**: $n - 1$ comparações por passagem; vetor já ordenado: **uma passagem**,
+  sem trocas; pior caso (ordem decrescente): $n$ passagens e muitas trocas.
+- **Inserção**: **poucas** comparações com o vetor quase ordenado; no pior caso,
+  cerca de $n(n - 1)/2$.
+
+## E para muitos dados?
+
+| $n$       | $n(n - 1)/2$         |
+|----------:|---------------------:|
+| 6         | 15                   |
+| 1000      | 499500               |
+| 1 milhão  | perto de 500 bilhões |
+
+- Os três métodos são **simples**, mas **lentos** para grandes volumes.
+- Métodos muito mais rápidos, como o ***quicksort*** e o ***mergesort***, estudados em
+  estruturas de dados, ordenam um milhão de elementos com algumas **dezenas de
+  milhões** de comparações.
+
+## Exercícios
+
+1. Simule à mão os três métodos para $\langle 8, 3, 6, 1 \rangle$, escrevendo o vetor
+   depois de cada passagem; confira executando os programas com `8 3 6 1`.
+2. Modifique os três programas para a ordem **decrescente**. Qual a menor mudança?
+3. Acrescente um **contador de comparações** e execute com vetores já ordenado, em
+   ordem decrescente e em ordem qualquer.
+4. Na bolha, não compare os elementos que **já estão no lugar** no fim do vetor.
+5. Escreva o procedimento `ordena(ref inteiro v[6])` e um programa que o use.
+6. Escreva a **pesquisa binária** num vetor ordenado: compare com o elemento do
+   **meio** e continue na metade da esquerda ou da direita.
+
+::: {.nota}
+No livro: também a ordenação de um vetor de **registros** (nome e nota) por nota.
+:::
+
+## Experimente aqui
+
+```{.simples .executavel entrada="8 3 6 1" .alto}
+programa exercicio
+    inteiro v[4]
+    inteiro i j aux comparacoes
+inicio
+    leia v
+    escreva "Antes:  " v
+    comparacoes <- 0
+    escreva "Complete com o método de sua preferência"
+    escreva "Depois: " v
+    escreva "Comparações: " comparacoes
+fimprograma
+```
