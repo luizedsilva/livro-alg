@@ -8,48 +8,383 @@
 
 <!-- Base: slides de Algoritmos — Aula2-computador-simplificado (computador-simplificado.tex, Um Computador Simplificado.pdf). -->
 
-<!-- A escrever. -->
+No @sec-algoritmos, os algoritmos eram obedecidos por uma pessoa, que entende português
+e preenche com bom senso o que não está escrito. Um computador não entende português
+nem tem bom senso: ele só sabe executar, uma depois da outra, instruções muito simples.
+Para escrever algoritmos que um computador possa executar, precisamos saber, pelo menos
+em linhas gerais, como ele funciona.
+
+Um computador real tem milhões de componentes e envolve muitos conceitos. Para
+apresentar os mais importantes, usaremos um modelo: o **computador simplificado**, em
+que cada componente do computador é representado por um objeto do dia a dia.
 
 ## O computador simplificado
 
-<!-- A escrever. -->
+Imagine uma sala fechada, com uma pessoa sentada no centro, que só pode ser usada por
+quem tiver autorização. Em volta da pessoa estão os seguintes objetos:
+
+1. **Um quadro-negro dividido em espaços**, chamados **escaninhos**. Cada escaninho tem
+   uma identificação: E0, E1, E2, …, E15. Num escaninho pode estar escrita uma
+   instrução ou um valor numérico.
+2. **A pessoa**, cujo trabalho é pegar as instruções escritas nos escaninhos e
+   executá-las, seguindo um procedimento fixo, que veremos adiante.
+3. **Um giz e um apagador**, usados para apagar e escrever valores nos escaninhos.
+4. **Uma bandeja de cartões**, cada um com um valor escrito. A pessoa pode ler um cartão
+   de cada vez, na ordem em que estão na bandeja.
+5. **Uma calculadora**, para fazer somas, subtrações, multiplicações e divisões.
+6. **Uma máquina de escrever**, para imprimir valores numa folha que sai da sala.
+
+A pessoa também tem uma **folha de papel**, onde anota qual é o escaninho com a próxima
+instrução a ser executada.
+
+Cada objeto da sala corresponde a um componente de um computador real
+(@tbl-componentes).
+
+| Computador simplificado     | Computador real                                    |
+|-----------------------------|----------------------------------------------------|
+| quadro-negro (escaninhos)   | memória principal (posições de memória)            |
+| pessoa                      | processador ou unidade central de processamento (UCP) |
+| folha de papel              | contador de programa, um registrador do processador |
+| calculadora                 | unidade lógica e aritmética (ULA)                  |
+| giz e apagador              | circuitos que leem e escrevem na memória           |
+| bandeja de cartões          | dispositivo de entrada (teclado, por exemplo)      |
+| máquina de escrever         | dispositivo de saída (tela, impressora)            |
+
+: Os componentes do computador simplificado e os de um computador real. {#tbl-componentes}
+
+Há duas maneiras de fornecer valores à pessoa: escrevê-los nos escaninhos antes de ela
+começar o trabalho ou colocá-los nos cartões da bandeja. Os valores lidos dos cartões
+são a **entrada** do programa; os valores impressos pela máquina de escrever são a sua
+**saída**.
+
+Antes de a pessoa começar, alguém escreve o programa nos escaninhos. No computador
+simplificado, não nos preocupamos com o modo como o programa chega ao quadro-negro:
+ele simplesmente aparece lá. Num computador real, os programas ficam guardados num
+dispositivo de armazenamento, como um disco, e são **carregados**, isto é, copiados
+para a memória antes de serem executados. O processador só executa instruções que
+estejam na memória.
 
 ## Passos fundamentais
 
-<!-- A escrever. -->
-
 ### O ciclo de máquina
 
-<!-- A escrever. -->
+Quando inicia o trabalho, a pessoa segue sempre o mesmo procedimento:
+
+::: {.callout-tip title="Ciclo de máquina"}
+- **Passo 0**: escreva na folha de papel a identificação do primeiro escaninho (E0).
+- **Passo 1**: pegue a instrução que está no escaninho indicado na folha de papel.
+- **Passo 2**: escreva na folha de papel a identificação do escaninho seguinte.
+- **Passo 3**: faça o que manda a instrução.
+- **Passo 4**: volte para o passo 1.
+:::
+
+Os passos de 1 a 4 se repetem até que a instrução mande parar. Esse procedimento é
+chamado **ciclo de máquina**, e é exatamente o que faz o processador de um computador
+real, bilhões de vezes por segundo: busca a instrução indicada pelo contador de
+programa, avança o contador para a instrução seguinte e executa a instrução buscada.
+
+Repare na ordem dos passos 2 e 3. A folha de papel é atualizada **antes** de a
+instrução ser executada. Assim, se a instrução não disser nada sobre a folha, a
+próxima instrução será a do escaninho seguinte; mas uma instrução pode escrever outro
+escaninho na folha, e então a execução continua a partir dele. É assim que o
+computador consegue tomar decisões e repetir instruções.
 
 ## Ações do computador simplificado
 
-<!-- A escrever. -->
+Um processador é caracterizado pelo seu **conjunto de instruções**: as ações que ele é
+capaz de executar. Cada instrução diz **o que** deve ser feito (a operação) e **sobre
+quais** objetos (os operandos). No computador simplificado, os operandos são
+escaninhos, indicados por Ei, Ej e Ek. As instruções são as seguintes:
+
+**leia cartão e guarde em Ei**
+: O conteúdo do escaninho Ei passa a ser o valor do cartão disponível na bandeja. O
+  cartão é descartado, de forma que a próxima leitura usará o cartão seguinte.
+
+**copie Ei em Ej**
+: O conteúdo do escaninho Ej passa a ser o mesmo do escaninho Ei. O valor anterior de
+  Ej é apagado; o de Ei não muda.
+
+**some Ei e Ej e guarde em Ek**
+: O conteúdo do escaninho Ek passa a ser a soma dos conteúdos de Ei e Ej. Da mesma
+  forma, há instruções para **subtrair**, **multiplicar** e **dividir**.
+
+**vá para Ei**
+: A folha de papel passa a indicar Ei. A próxima instrução executada será a do
+  escaninho Ei.
+
+**se Ei maior que Ej vá para Ek**
+: Se o conteúdo de Ei for maior que o de Ej, a folha de papel passa a indicar Ek; caso
+  contrário, a folha fica como está. Da mesma forma, há instruções para as comparações
+  **menor**, **igual**, **diferente**, **maior ou igual** e **menor ou igual**.
+
+**imprima Ei**
+: Datilografe, na máquina de escrever, o conteúdo de Ei.
+
+**pare**
+: Encerre o ciclo de máquina.
+
+As instruções têm números diferentes de operandos. *Pare* não tem nenhum; *imprima*,
+*vá para* e *leia* têm um; *copie* tem dois, um de origem e um de destino; as
+operações aritméticas e as comparações têm três. Nas comparações, os dois primeiros
+operandos são comparados e o terceiro indica o escaninho onde a execução continua,
+caso a comparação seja verdadeira. As instruções *vá para* e *se … vá para* são
+chamadas **desvios**: a primeira é um desvio **incondicional**, e a segunda, um desvio
+**condicional**.
 
 ## Exemplos de programas
 
-<!-- A escrever. -->
+Um **programa** é uma sequência de instruções e de valores guardados na memória para
+atingir um determinado fim. Um programa tem um aspecto **estático**, o texto das
+instruções escritas nos escaninhos, e um aspecto **dinâmico**, a execução dessas
+instruções pelo ciclo de máquina. A sequência das instruções efetivamente executadas é
+chamada **fluxo de controle**, e ela depende dos valores de entrada.
 
 ### Programa 1
 
-<!-- A escrever. -->
+O programa a seguir lê dois valores e imprime o maior deles.
+
+```
+E0: leia cartão e guarde em E15
+E1: leia cartão e guarde em E14
+E2: se E15 maior que E14 vá para E5
+E3: imprima E14
+E4: vá para E6
+E5: imprima E15
+E6: pare
+```
+
+No quadro-negro, o programa ocupa os escaninhos de E0 a E6. Os escaninhos E14 e E15
+receberão os valores lidos, e os demais não são usados.
+
+| **E0**                      | **E1**                      | **E2**                             | **E3**      |
+|-----------------------------|-----------------------------|------------------------------------|-------------|
+| leia cartão e guarde em E15 | leia cartão e guarde em E14 | se E15 maior que E14 vá para E5    | imprima E14 |
+| **E4**                      | **E5**                      | **E6**                             | **E7**      |
+| vá para E6                  | imprima E15                 | pare                               |             |
+| **E8**                      | **E9**                      | **E10**                            | **E11**     |
+|                             |                             |                                    |             |
+| **E12**                     | **E13**                     | **E14**                            | **E15**     |
+|                             |                             |                                    |             |
+
+: O Programa 1 na memória do computador simplificado. {#tbl-programa1}
+
+Vamos executar o programa seguindo o ciclo de máquina, com os cartões 4 e 3 na
+bandeja. A @tbl-execucao1 mostra, para cada volta do ciclo, o escaninho anotado na
+folha, a instrução buscada nesse escaninho (passo 1), o que a folha passa a indicar
+(passo 2) e o efeito da instrução (passo 3).
+
+| Folha           | Instrução (passo 1)             | Passo 2         | Efeito (passo 3)                     |
+|:---------------:|---------------------------------|:---------------:|--------------------------------------|
+| E0              | leia cartão e guarde em E15     | E1              | E15 ← 4                              |
+| E1              | leia cartão e guarde em E14     | E2              | E14 ← 3                              |
+| E2              | se E15 maior que E14 vá para E5 | E3              | 4 > 3 é verdade: folha ← E5          |
+| E5              | imprima E15                     | E6              | imprime 4                            |
+| E6              | pare                            | E7              | fim                                  |
+
+: Execução do Programa 1 com os cartões 4 e 3. {#tbl-execucao1}
+
+O fluxo de controle foi E0, E1, E2, E5, E6. Com os cartões 3 e 4, a comparação em E2
+é falsa, a folha continua indicando E3, e o fluxo de controle passa a ser E0, E1, E2,
+E3, E4, E6: o programa imprime o conteúdo de E14, que é 4. Nos dois casos, o maior
+valor é impresso, mas por caminhos diferentes. A instrução *vá para E6*, em E4, é
+necessária para que, depois de imprimir E14, a execução não continue em E5, o que
+imprimiria também E15.
 
 ### Programa 2
 
-<!-- A escrever. -->
+Os escaninhos podem guardar valores, além de instruções. O programa a seguir lê
+cartões até encontrar um cartão com o valor 0 ou 1. Os valores 0 e 1, usados nas
+comparações, estão guardados em E14 e E15 desde o início.
+
+```
+E0:  leia cartão e guarde em E13
+E1:  se E13 igual a E15 vá para E4
+E2:  se E13 igual a E14 vá para E4
+E3:  vá para E0
+E4:  pare
+E14: 0
+E15: 1
+```
+
+Este é o primeiro programa que **repete** instruções. A instrução *vá para E0*, em E3,
+faz a execução voltar ao início, e as instruções de E0 a E3 são executadas de novo, a
+cada cartão. A repetição termina quando uma das comparações, em E1 ou em E2, é
+verdadeira: a folha passa a indicar E4, e o programa para. Se nenhum cartão tiver o
+valor 0 ou 1, o programa nunca termina (ou termina com erro, quando a bandeja
+esvaziar). Lembre-se do @sec-algoritmos: um algoritmo precisa terminar num tempo
+finito.
 
 ### Programa 3
 
-<!-- A escrever. -->
+O programa a seguir soma os valores dos cartões até encontrar um cartão com o valor 0,
+e então imprime a soma.
+
+```
+E0:  leia cartão e guarde em E13
+E1:  se E13 igual a E15 vá para E4
+E2:  some E13 e E14 e guarde em E14
+E3:  vá para E0
+E4:  imprima E14
+E5:  pare
+E14: 0
+E15: 0
+```
+
+O escaninho E15 guarda o valor 0, usado para reconhecer o último cartão. O escaninho
+E14 acumula a soma: começa com 0 e, a cada cartão lido, recebe o seu valor anterior
+mais o valor do cartão. Um escaninho usado dessa forma é chamado **acumulador**.
+
+Para acompanhar a execução, anote numa tabela os valores de E13 e E14 a cada volta
+do ciclo. Com os cartões 10, 8, 20, 15, 0, 13 e 102, nessa ordem, o programa lê os
+cinco primeiros cartões, imprime a soma dos quatro primeiros e para: os cartões 13 e
+102 nunca são lidos. Qual é o valor impresso? Faça o acompanhamento no Exercício 2.
 
 ## Linguagem de máquina
 
-<!-- A escrever. -->
-
 ### Instruções de máquina
 
-<!-- A escrever. -->
+Até aqui escrevemos as instruções em português, para facilitar a leitura. O que fica
+armazenado na memória de um computador real, porém, são sequências de **zeros** e
+**uns**, os **bits**, que representam as instruções e os dados dos programas. A forma
+das instruções em binário é a **linguagem de máquina** do processador.
+
+Vamos criar uma codificação binária para as instruções do computador simplificado.
+
+- São 7 instruções, mas algumas delas se desdobram em várias: as operações
+  aritméticas (soma, subtração, multiplicação e divisão) e as comparações (igual,
+  diferente, maior, menor, maior ou igual e menor ou igual). No total, são
+  **15 instruções diferentes**. Com um código para "nenhuma instrução", são 16 códigos,
+  e 16 códigos cabem em **4 bits**, pois $2^4 = 16$.
+- Cada operando indica um escaninho. Como são **16 escaninhos**, de E0 a E15, cada
+  operando também ocupa **4 bits**.
+- A maior instrução tem 3 operandos. Logo, cada instrução ocupa
+  $4 + 3 \times 4 = 16$ **bits**: 4 para o código da instrução e 4 para cada operando.
+  Nas instruções com menos operandos, os bits que sobram ficam com zero.
+
+![Formato de uma instrução de 16 bits do computador simplificado.](images/instrucao.png){#fig-instrucao width=75%}
+
+A @tbl-codigos mostra o código de cada instrução.
+
+| Instrução    | Código | Instrução         | Código |
+|--------------|:------:|-------------------|:------:|
+| nenhuma      | 0000   | se maior          | 1000   |
+| leia         | 0001   | se menor          | 1001   |
+| copie        | 0010   | se igual          | 1010   |
+| some         | 0011   | se diferente      | 1011   |
+| subtraia     | 0100   | se maior ou igual | 1100   |
+| multiplique  | 0101   | se menor ou igual | 1101   |
+| divida       | 0110   | imprima           | 1110   |
+| vá para      | 0111   | pare              | 1111   |
+
+: Códigos das instruções do computador simplificado. {#tbl-codigos}
 
 ### Exemplo de codificação
 
-<!-- A escrever. -->
+Codificando o Programa 3, cada escaninho passa a conter 16 bits
+(@tbl-codificacao). Na instrução de E1, por exemplo, o código 1010 é *se igual*, 1101
+é o escaninho E13 (13 em binário), 1111 é E15 e 0100 é E4.
+
+| Esc.      | Código    | Op. 1      | Op. 2      | Op. 3      | Significado                         |
+|:---------:|:---------:|:----------:|:----------:|:----------:|-------------------------------------|
+| E0        | 0001      | 1101       | 0000       | 0000       | leia cartão e guarde em E13         |
+| E1        | 1010      | 1101       | 1111       | 0100       | se E13 igual a E15 vá para E4       |
+| E2        | 0011      | 1101       | 1110       | 1110       | some E13 e E14 e guarde em E14      |
+| E3        | 0111      | 0000       | 0000       | 0000       | vá para E0                          |
+| E4        | 1110      | 1110       | 0000       | 0000       | imprima E14                         |
+| E5        | 1111      | 0000       | 0000       | 0000       | pare                                |
+| …         |           |            |            |            |                                     |
+| E14       | 0000      | 0000       | 0000       | 0000       | o valor 0                           |
+| E15       | 0000      | 0000       | 0000       | 0000       | o valor 0                           |
+
+: O Programa 3 em linguagem de máquina. {#tbl-codificacao}
+
+Observe os escaninhos E14 e E15: os 16 bits iguais a zero tanto podem ser o valor 0
+quanto a instrução "nenhuma". A memória não distingue instruções de dados; o que
+decide como os bits são interpretados é o uso que o programa faz deles. Se, por um
+erro no programa, a folha de papel chegar a indicar E14, a pessoa tentará executar o
+valor como se fosse uma instrução.
+
+Escrever programas diretamente em binário é lento e muito sujeito a erros: basta
+trocar um bit para mudar completamente o significado de uma instrução. Por isso foram
+criadas as linguagens de programação, assunto do @sec-linguagens, em que os programas
+são escritos numa forma próxima da que usamos para os algoritmos, e um programa
+tradutor gera as instruções de máquina.
+
+## O computador simplificado e o jswi
+
+Os programas deste livro, escritos na linguagem Simples, são traduzidos para as
+instruções de uma máquina chamada **MVS**, que funciona de modo muito parecido com o
+computador simplificado. O programa abaixo resolve o mesmo problema do Programa 1: lê
+dois valores e escreve o maior.
+
+```{.simples .executavel entrada="4 3"}
+programa maior
+    inteiro a b
+inicio
+    leia a
+    leia b
+    se a > b entao
+        escreva a
+    senao
+        escreva b
+    fimse
+fimprograma
+```
+
+::: {.content-visible when-format="html"}
+Clique em **Código MVS** para ver as instruções geradas para esse programa e em
+**Depuração MVS** para executá-las uma a uma.
+:::
+
+Nas instruções da MVS, é fácil reconhecer o Programa 1:
+
+- `LEIA` lê um valor da entrada, como *leia cartão*, e `ESCR` escreve um valor na
+  saída, como *imprima*;
+- `CMMA` compara se um valor é maior que outro, e `DSVF L1` desvia para a instrução
+  marcada com `L1` se a comparação for falsa: juntas, fazem o papel de
+  *se … vá para*;
+- `DSVS L2` desvia sempre, como *vá para*, e impede que, depois de escrever `a`, o
+  programa escreva também `b`, exatamente como a instrução em E4 do Programa 1;
+- na depuração, o registrador **I** indica a próxima instrução a ser executada: é a
+  folha de papel da pessoa.
+
+A MVS tem outras características, como a **Pilha M**, onde ficam os valores das
+variáveis e os resultados intermediários das contas, que veremos ao longo do livro.
+
+## Exercícios
+
+1. Descreva, com as suas palavras, o que acontece em cada passo do ciclo de máquina.
+   O que aconteceria se os passos 2 e 3 fossem trocados de ordem?
+2. Faça o acompanhamento do Programa 3, com os cartões 10, 8, 20, 15, 0, 13 e 102.
+   Para cada volta do ciclo de máquina, anote o escaninho indicado na folha e os
+   conteúdos de E13 e E14. Qual é o valor impresso?
+3. Escreva o fluxo de controle do Programa 2 com os cartões 5, 7, 1 e 9.
+4. Uma outra solução para o Programa 1 copia o maior valor para E13 e depois o imprime.
+   Complete o programa e faça o seu acompanhamento com os cartões 3 e 4.
+
+   ```
+   E0: leia cartão e guarde em E15
+   E1: leia cartão e guarde em E14
+   E2: se E15 maior que E14 vá para E5
+   E3: copie E14 em E13
+   E4: vá para E6
+   E5: ...
+   E6: ...
+   E7: pare
+   ```
+
+5. Escreva um programa para o computador simplificado que leia dois valores e imprima
+   a sua diferença, o maior menos o menor.
+6. Escreva um programa para o computador simplificado que leia um valor $N$ e imprima
+   os números de 1 a $N$. Dica: guarde as constantes de que precisar em escaninhos
+   livres, como em E14 e E15 no Programa 2.
+7. Codifique o Programa 1 em linguagem de máquina, usando a @tbl-codigos.
+8. Decodifique o programa a seguir e diga o que ele faz.
+
+   ```
+   E0: 0001 1100 0000 0000
+   E1: 0001 1101 0000 0000
+   E2: 0101 1100 1101 1110
+   E3: 1110 1110 0000 0000
+   E4: 1111 0000 0000 0000
+   ```
