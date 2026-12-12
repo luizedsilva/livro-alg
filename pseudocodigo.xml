@@ -3,7 +3,8 @@
 <!--
   Realce do pseudocódigo do livro para o Pandoc/Quarto (formato KDE).
   Usado nos blocos ```pseudocodigo```: destaca as palavras das estruturas de controle
-  (algoritmo, se, então, senão, repita, interrompa…), deixando o resto em texto normal.
+  (algoritmo, se, então, senão, repita, interrompa…) e de declaração (declare,
+  numérico, lógico, literal), os comandos leia e escreva e os comentários entre chaves.
   O hífen faz parte das palavras, para que fim-se e fim-repita sejam reconhecidas inteiras.
 -->
 <language name="Pseudocodigo" section="Other" version="1" kateversion="5.0" extensions="*.pseudo" casesensitive="0" license="MIT">
@@ -27,12 +28,24 @@
       <item>enquanto</item>
       <item>faça</item>
       <item>fim-enquanto</item>
+      <item>declare</item>
+      <item>numérico</item>
+      <item>numerico</item>
+      <item>lógico</item>
+      <item>logico</item>
+      <item>literal</item>
+      <item>leia</item>
+      <item>escreva</item>
     </list>
     <contexts>
       <context attribute="Normal Text" lineEndContext="#stay" name="Normal">
         <keyword attribute="Keyword" context="#stay" String="keywords"/>
         <DetectChar attribute="String" context="String" char="&quot;"/>
         <Detect2Chars attribute="Comment" context="Comment" char="/" char1="/"/>
+        <DetectChar attribute="Comment" context="BraceComment" char="{"/>
+      </context>
+      <context attribute="Comment" lineEndContext="#stay" name="BraceComment">
+        <DetectChar attribute="Comment" context="#pop" char="}"/>
       </context>
       <context attribute="String" lineEndContext="#pop" name="String">
         <DetectChar attribute="String" context="#pop" char="&quot;"/>

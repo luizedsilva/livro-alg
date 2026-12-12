@@ -8,35 +8,193 @@
 
 <!-- Base: slides de Algoritmos — Aula5-constantes-variaveis (constantes-variaveis.tex). -->
 
-<!-- A escrever. -->
+Todo algoritmo trabalha com **dados**: os termos da sequência de Fibonacci, as notas
+dos alunos, o raio de um círculo, o nome de uma pessoa. Alguns desses dados são fixos,
+como o número 2 que divide a soma das notas no cálculo da média; outros mudam durante
+a execução, como a soma que vai sendo acumulada a cada nota lida. Os primeiros são as
+**constantes**, e os segundos são guardados em **variáveis**.
+
+Constantes e variáveis são os primeiros **itens fundamentais** de uma linguagem de
+programação, que estudaremos nesta parte do livro. Os outros são as expressões
+(@sec-expressoes), a atribuição, a entrada e a saída (@sec-atribuicao) e as
+estruturas de condição (@sec-condicao) e de repetição (@sec-repeticao).
 
 ## Constantes
 
-<!-- A escrever. -->
+Uma **constante** é um valor fixo, que não muda ao longo da execução do algoritmo.
+Conforme o tipo do valor, as constantes podem ser:
+
+- **numéricas**, como 25 e 3,14;
+- **lógicas**, como verdadeiro e falso;
+- **literais**, como "José da Silva".
 
 ### Constantes numéricas
 
-<!-- A escrever. -->
+Uma constante numérica é um número, com ou sem parte fracionária. São exemplos de
+constantes numéricas:
+
+- 25;
+- 3,14;
+- 7,8 × 10³, isto é, 7800, escrito em notação científica;
+- −123.
+
+Na linguagem Simples, as constantes numéricas são de dois tipos:
+
+- **inteiras**, sem parte fracionária: `25`, `0`, `1000`;
+- **reais**, com parte fracionária, escrita depois de uma vírgula: `3,14`, `0,5`,
+  `1,75`. Os dois lados da vírgula precisam ter dígitos: `3,` e `,5` não são
+  constantes válidas, e devem ser escritas `3,0` e `0,5`.
+
+Na linguagem Simples não há notação científica, e não há constantes negativas: o
+número −123 é obtido com uma subtração, `0 - 123`, como veremos no @sec-expressoes.
+Os números também não têm separador de milhar: mil é `1000`, e não `1.000`.
 
 ### Constantes lógicas
 
-<!-- A escrever. -->
+Uma constante lógica é um dos dois valores lógicos, **verdadeiro** ou **falso**. Só
+existem essas duas constantes lógicas. Elas são usadas nas proposições lógicas e
+relacionais, como "a média é maior ou igual a 6", que é verdadeira para alguns alunos
+e falsa para outros.
+
+Na linguagem Simples, as constantes lógicas são escritas `V` (verdadeiro) e `F`
+(falso), em letra maiúscula.
 
 ### Constantes literais
 
-<!-- A escrever. -->
+Uma constante literal é uma sequência de caracteres quaisquer: letras, dígitos,
+espaços ou símbolos especiais. Nos algoritmos, as constantes literais aparecem entre
+aspas. São exemplos de constantes literais:
+
+- "José da Silva";
+- "123";
+- "23/09/55".
+
+Repare que "123" não é um número, mas uma sequência de três caracteres, que por acaso
+são dígitos: não se pode fazer contas com ela. Da mesma forma, "23/09/55" não é uma
+divisão, mas o texto de uma data, e "verdadeiro", entre aspas, é um texto, e não uma
+constante lógica. As aspas não fazem parte da constante: elas apenas indicam onde o
+texto começa e onde termina.
+
+Na linguagem Simples, as constantes literais são escritas entre aspas duplas, numa
+única linha: `"Olá, mundo!"`, `"23/09/55"`. Uma constante literal não pode conter
+aspas duplas.
+
+A @tbl-constantes resume os tipos de constantes.
+
+| Tipo     | No pseudocódigo            | Na linguagem Simples        |
+|----------|----------------------------|-----------------------------|
+| numérica | 25, 3,14, 7,8 × 10³, −123  | `25`, `3,14`, `7800`, `0 - 123` |
+| lógica   | verdadeiro, falso          | `V`, `F`                    |
+| literal  | "José da Silva", "123"     | `"José da Silva"`, `"123"`  |
+
+: As constantes no pseudocódigo e na linguagem Simples. {#tbl-constantes}
 
 ## Variáveis
 
-<!-- A escrever. -->
+Uma **variável** corresponde a uma posição da memória, que tem um nome associado e
+cujo valor pode ser modificado ao longo do tempo, durante a execução do programa.
+
+Lembre-se do computador simplificado do @sec-computador: no Programa 3, o escaninho
+E14 acumulava a soma dos valores lidos. A cada cartão, o valor de E14 era apagado e
+substituído por um novo. E14 era uma variável, só que identificada por um endereço,
+e não por um nome. Nas linguagens de programação, damos nomes às variáveis, como
+`soma`, e o tradutor da linguagem se encarrega de escolher a posição de memória de
+cada uma. Fica muito mais fácil entender `soma <- soma + valor` do que "some E13 e E14
+e guarde em E14".
+
+Uma variável tem, portanto, três características:
+
+- um **nome**, também chamado **identificador**, pelo qual ela é referida no
+  algoritmo;
+- um **tipo**, que define que valores ela pode guardar: números, valores lógicos ou
+  literais;
+- um **valor**, o conteúdo atual da posição de memória, que pode mudar durante a
+  execução.
+
+Uma variável guarda **um único valor** de cada vez. Quando um novo valor é guardado
+nela, o anterior é perdido, como o conteúdo de um escaninho que é apagado antes de ser
+reescrito.
 
 ### Regras para os nomes
 
-<!-- A escrever. -->
+O nome de uma variável segue algumas regras:
+
+- é formado por uma sequência de caracteres;
+- o primeiro caractere tem que ser, obrigatoriamente, uma letra;
+- não é permitido o uso de símbolos especiais, entre eles o espaço.
+
+Com essas regras, são exemplos de nomes válidos e inválidos:
+
+| Nome      | Válido? | Motivo                                      |
+|-----------|:-------:|---------------------------------------------|
+| `A`       | sim     |                                             |
+| `Nota`    | sim     |                                             |
+| `A5`      | sim     | depois da primeira letra, pode haver dígitos |
+| `B32C2`   | sim     |                                             |
+| `5B`      | não     | começa com um dígito                        |
+| `E(13)`   | não     | contém os símbolos `(` e `)`                |
+| `A:B`     | não     | contém o símbolo `:`                        |
+| `X-Y`     | não     | contém o símbolo `-`, que seria lido como subtração |
+| `B*D`     | não     | contém o símbolo `*`, que seria lido como multiplicação |
+| `Um nome` | não     | contém um espaço: seriam dois nomes          |
+
+: Exemplos de nomes de variáveis. {#tbl-nomes}
+
+Os motivos mostram por que as regras existem: se `X-Y` pudesse ser um nome, não
+haveria como saber se ele se refere a uma variável ou à subtração de `Y` de `X`.
+
+Além disso, o nome não pode ser uma **palavra reservada** (ou palavra-chave): uma
+palavra com um significado especial na linguagem, como `se`, `enquanto` ou `leia`.
+Uma variável chamada `se` confundiria o tradutor, que não saberia se começa ali uma
+estrutura condicional.
+
+Na linguagem Simples, as regras são as mesmas, com três detalhes:
+
+- além das letras e dos dígitos, o nome pode ter o caractere `_` (sublinhado), que
+  substitui o espaço em nomes compostos: `nota_final`, `media_turma`;
+- as letras **não podem ter acentos** nem cedilha: `Matrícula` e `preço` são
+  inválidos; escreva `matricula` e `preco`;
+- letras maiúsculas e minúsculas são **diferentes**: `Nota`, `nota` e `NOTA` são
+  três variáveis distintas.
+
+As palavras reservadas da linguagem Simples estão no @sec-linguagem-simples. Todas
+são escritas em letras minúsculas, exceto as constantes lógicas `V` e `F`.
+
+Escolha nomes que descrevam o conteúdo da variável. `media` diz muito mais do que `m`
+ou `x5`; `total_aprovados` diz mais do que `t`. Um programa com bons nomes de
+variáveis é mais fácil de entender, o que, como vimos no @sec-estruturados, é um dos
+objetivos do desenvolvimento estruturado.
 
 ### Declaração de variáveis
 
-<!-- A escrever. -->
+Toda variável deve ser **declarada** antes de ser usada. Na declaração, são definidos
+o nome da variável e o tipo de valor que ela pode guardar. Depois de declarada, toda
+referência ao nome da variável significa o valor guardado nela.
+
+No pseudocódigo, a forma geral da declaração é
+
+```pseudocodigo
+declare lista-de-identificadores tipo
+```
+
+em que a lista de identificadores tem um ou mais nomes, separados por vírgulas, e o
+tipo é **numérico**, **lógico** ou **literal**. Por exemplo:
+
+```pseudocodigo
+declare NOTA, COD, X5 numérico
+declare TESTE, SIM lógico
+declare NOME, END1 literal
+```
+
+Para facilitar a leitura dos algoritmos em pseudocódigo, usaremos letras maiúsculas
+para as variáveis e letras minúsculas para as palavras-chave, que aparecem em
+destaque.
+
+Na linguagem Simples, a declaração começa pelo tipo, seguido dos nomes das variáveis,
+separados por espaços, sem vírgulas. O tipo numérico do pseudocódigo se divide em
+dois: **inteiro**, para números sem parte fracionária, e **real**, para números com
+parte fracionária. Os outros tipos são **logico** e **literal**, sem acento. As
+declarações ficam entre o nome do programa e o `inicio`:
 
 ```{.simples .executavel}
 programa declaracoes
@@ -54,10 +212,97 @@ inicio
 fimprograma
 ```
 
+O programa declara quatro variáveis, uma de cada tipo, guarda um valor em cada uma
+com o comando de atribuição `<-` e escreve os valores. A atribuição e o `escreva`
+serão estudados no @sec-atribuicao. Na linguagem Simples, ao contrário do
+pseudocódigo, usaremos letras minúsculas também nos nomes das variáveis.
+
+Por que declarar as variáveis? A declaração permite que o tradutor da linguagem:
+
+- reserve, na memória, o espaço para cada variável;
+- verifique se cada nome usado no programa foi declarado: um nome digitado errado,
+  como `idadde` no lugar de `idade`, é apontado como erro, e não vira, sem aviso, uma
+  variável nova;
+- verifique se os valores guardados são compatíveis com o tipo: guardar o texto
+  `"dezenove"` numa variável inteira também é um erro.
+
+::: {.content-visible when-format="html"}
+Experimente provocar esses erros no programa acima: troque `idade <- 19` por
+`idadde <- 19`, ou por `idade <- "dezenove"`, e execute de novo. Depois, tente
+acrescentar uma variável `real matrícula`, com acento.
+:::
+
+Quando o programa começa, as variáveis declaradas já têm um valor inicial: zero para
+os números, `F` para os lógicos e o literal vazio, sem nenhum caractere, para os
+literais. O programa a seguir escreve esses valores, entre colchetes, para que o
+literal vazio fique visível.
+
+```{.simples .executavel}
+programa iniciais
+    inteiro i
+    real r
+    logico l
+    literal s
+inicio
+    escreva "[" i "] [" r "] [" l "] [" s "]"
+fimprograma
+```
+
+Mesmo assim, é uma boa prática guardar um valor numa variável antes de usá-la, em vez
+de contar com o valor inicial. Muitas linguagens não dão valor inicial às variáveis, e
+um programa que usa uma variável sem valor produz resultados imprevisíveis.
+
 ## Comentários
 
-<!-- A escrever. -->
+Um **comentário** é um texto usado para dar mais clareza aos algoritmos, explicando o
+significado das variáveis e de algumas partes do algoritmo. O comentário é escrito
+para as pessoas que vão ler o algoritmo: ele é ignorado na execução.
+
+No pseudocódigo, os comentários são escritos entre chaves:
+
+```pseudocodigo
+declare MAT  {número de matrícula do aluno}
+        NOTA {nota do aluno} numérico
+```
+
+Na linguagem Simples, um comentário começa com `//` e vai até o fim da linha. Ele pode
+ocupar uma linha inteira ou vir depois de uma declaração ou de um comando:
+
+```{.simples .executavel}
+programa circulo
+    // Calcula a área e o perímetro de um círculo de raio conhecido.
+    real raio            // raio do círculo, em metros
+    real area perimetro  // resultados do cálculo
+inicio
+    raio <- 2,5
+    area <- 3,14159 * raio * raio
+    perimetro <- 2 * 3,14159 * raio
+    escreva "Área: " area " metros quadrados"
+    escreva "Perímetro: " perimetro " metros"
+fimprograma
+```
+
+Bons comentários explicam o que não é evidente no programa: o objetivo de um trecho,
+o significado ou a unidade de medida de uma variável, o motivo de uma decisão. Um
+comentário que apenas repete o comando, como `i <- i + 1  // soma 1 a i`, não ajuda
+o leitor. Lembre-se também de atualizar os comentários quando o programa for
+alterado: um comentário que contradiz o programa é pior do que nenhum comentário.
 
 ## Exercícios
 
-<!-- A escrever. -->
+1. Identifique o tipo de cada constante: `21`; `"Bola"`; `"verdadeiro"`; falso;
+   0,21 × 10²; `"21"`; `0,5`.
+2. Como as constantes do exercício anterior seriam escritas na linguagem Simples?
+3. Quais dos nomes abaixo são válidos para variáveis no pseudocódigo? E na linguagem
+   Simples? Justifique os inválidos.
+   `nota1`; `1nota`; `nota 1`; `nota_1`; `média`; `MEDIA`; `fim`; `se`; `x+y`;
+   `ValorTotal`.
+4. Escreva, em pseudocódigo e na linguagem Simples, as declarações das variáveis
+   necessárias para guardar o nome, a idade, o peso, a altura e se uma pessoa é ou não
+   doadora de sangue.
+5. O que acontece se o programa `declaracoes` guardar o valor `19,5` na variável
+   `idade`? E se guardar `19` na variável `altura`? Experimente e explique.
+6. Acrescente comentários ao programa `declaracoes` explicando o significado de cada
+   variável.
+7. Por que `"123"` e `123` são constantes diferentes? Dê um exemplo de dado que deve
+   ser guardado como literal, mesmo sendo formado só por dígitos.
