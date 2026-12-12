@@ -261,9 +261,11 @@ necessária.
    lados de um triângulo (cada lado deve ser menor que a soma dos outros dois) e, se
    puderem, verifique se o triângulo é equilátero (três lados iguais), isósceles (dois
    lados iguais) ou escaleno (três lados diferentes).
-3. Faça um algoritmo que leia a nota de um aluno e, em função dessa nota, escreva se
-   ele está aprovado, reprovado ou de prova final. Defina você os limites de nota de
-   cada situação e teste o algoritmo com os valores dos limites.
+3. Na UNIFAL, as notas vão de 0 a 10, e o aluno é aprovado com nota maior ou igual
+   a 6. Faça um algoritmo que leia a nota de um aluno e escreva se ele está aprovado
+   ou reprovado; se a nota estiver fora do intervalo de 0 a 10, o algoritmo deve
+   escrever que a nota é inválida. Teste o algoritmo com os valores dos limites:
+   0, 6 e 10, e os valores logo fora deles.
 4. Desenvolva um algoritmo que leia os coeficientes $A$, $B$ e $C$ de uma equação do
    segundo grau e determine se a equação tem ou não raízes reais. Dica: a equação tem
    raízes reais quando $B^2 - 4AC \geq 0$.
