@@ -23,7 +23,10 @@ do material de Rodolfo F. Resende, do Departamento de Ciência da Computação d
 ## O computador simplificado
 
 Imagine uma sala fechada, com uma pessoa sentada no centro, que só pode ser usada por
-quem tiver autorização. Em volta da pessoa estão os seguintes objetos:
+quem tiver autorização (@fig-computador). Em volta da pessoa estão os seguintes
+objetos:
+
+![O computador simplificado. Ilustração gerada por inteligência artificial.](images/computador-simplificado.png){#fig-computador width=90% fig-alt="Uma bancada circular com uma cadeira no centro, ocupada pelo operador humano (o processador). Sobre a bancada estão a pilha de cartões (entrada de dados), um quadro-negro com 16 posições (a memória), giz e apagador, uma máquina de somar (a unidade lógica e aritmética) e uma máquina de escrever (a saída de dados)."}
 
 1. **Um quadro-negro dividido em espaços**, chamados **escaninhos**. Cada escaninho tem
    uma identificação: E0, E1, E2, …, E15. Num escaninho pode estar escrita uma
