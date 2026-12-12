@@ -7,15 +7,148 @@
 
 <!-- Base: slides de Algoritmos — Aula11-matrizes (matrizes.tex). -->
 
-<!-- A escrever. -->
+Os vetores do @sec-vetores organizam os dados numa sequência, como uma fila de
+escaninhos: cada elemento é identificado por um único número. Muitos dados, porém,
+têm uma organização em **tabela**, com linhas e colunas: as notas de uma turma, com
+um aluno em cada linha e uma prova em cada coluna; a temperatura de cada dia, em cada
+semana do ano; as matrizes da matemática. Para esses dados, usamos as variáveis
+compostas com mais de um índice. Como nos capítulos anteriores, as definições e a
+notação seguem @farrer1999.
 
 ## Conceito
 
-<!-- A escrever. -->
+As **variáveis compostas multidimensionais**, também chamadas de **matrizes**, são
+conjuntos de variáveis do mesmo tipo, referenciadas por um mesmo nome, cujos elementos
+são acessados individualmente pela especificação de **dois ou mais índices**, de
+acordo com a **dimensão** da matriz. Os vetores são o caso particular de uma única
+dimensão.
+
+A matriz mais comum tem duas dimensões, as **linhas** e as **colunas**. Cada elemento
+é acessado por dois índices: o primeiro indica a linha, e o segundo, a coluna. Na
+matriz da @tbl-matriz, $\mathrm{MATRIZ}[2, 3]$ é o elemento da linha 2 e da coluna 3,
+que contém o valor 25.
+
+|       | 1  | 2  | 3  |
+|:-----:|:--:|:--:|:--:|
+| **1** | 12 | 19 | 40 |
+| **2** | 51 | 22 | 25 |
+| **3** | 33 | 56 | 72 |
+
+: A variável composta $\mathrm{MATRIZ}$, com 3 linhas e 3 colunas; os índices das
+linhas estão na primeira coluna, e os das colunas, na primeira linha. {#tbl-matriz}
+
+A ordem dos índices importa: $\mathrm{MATRIZ}[3, 2]$, o elemento da linha 3 e da
+coluna 2, vale 56, e não 25. Como nos vetores, os índices podem ser variáveis
+inteiras: se $I$ vale 1 e $J$ vale 3, $\mathrm{MATRIZ}[I, J]$ é o elemento da linha 1
+e da coluna 3, que vale 40.
 
 ## Declaração
 
-<!-- A escrever. -->
+No pseudocódigo, a forma geral da declaração de uma variável composta
+multidimensional é
+
+$$
+\textbf{declare}\ \textit{lista-de-identificadores}\
+[\,li_1 : ls_1,\ li_2 : ls_2,\ \ldots,\ li_n : ls_n\,]\ \textit{tipo}
+$$
+
+em que:
+
+- a **lista de identificadores** tem os nomes das variáveis declaradas;
+- cada par $li_k : ls_k$ dá o limite inferior e o limite superior do intervalo dos
+  índices da dimensão $k$;
+- $n$ é o número de dimensões da matriz;
+- **tipo** é o tipo de cada elemento do conjunto.
+
+Por exemplo, a variável $\mathrm{ESCANINHO}$, de quatro linhas e três colunas, com
+elementos numéricos, é declarada com
+
+```pseudocodigo
+declare ESCANINHO[1:4,1:3] numérico
+```
+
+e a variável $\mathrm{LIVRO}$, de quatro linhas, três colunas e duas páginas, com
+elementos numéricos, com
+
+```pseudocodigo
+declare LIVRO[1:4,1:3,1:2] numérico
+```
+
+O número de elementos de uma matriz é o produto dos tamanhos das dimensões:
+$\mathrm{ESCANINHO}$ tem $4 \times 3 = 12$ elementos, e $\mathrm{LIVRO}$ tem
+$4 \times 3 \times 2 = 24$. O elemento $\mathrm{LIVRO}[4, 3, 2]$ é o da linha 4 e da
+coluna 3 da página 2.
+
+### Matrizes na linguagem Simples
+
+Na linguagem Simples, uma matriz é declarada com o tamanho de cada dimensão entre
+colchetes, e cada elemento é acessado com um par de colchetes para cada índice. Como
+nos vetores, os índices de cada dimensão começam em 0:
+
+```simples
+inteiro matriz[3][3]
+real livro[4][3][2]
+```
+
+O elemento da linha 2 e da coluna 3 da @tbl-matriz é, na Simples, `matriz[1][2]`.
+O último elemento de `livro` é `livro[3][2][1]`.
+
+A escrita `matriz[3][3]` mostra como a linguagem enxerga uma matriz: `matriz` é um
+vetor de 3 elementos, e cada elemento, como `matriz[1]`, é por sua vez um vetor de 3
+inteiros, a linha 1. Por isso, `matriz[1]` é a linha inteira, e `matriz[1][2]` é o
+elemento 2 dessa linha. Como os vetores, uma matriz ou uma linha pode ser lida ou
+escrita de uma vez com o `leia` e o `escreva`: os elementos são percorridos linha
+por linha.
+
+```{.simples .executavel entrada="12 19 40 51 22 25 33 56 72"}
+programa exemplo
+    inteiro matriz[3][3]
+inicio
+    leia matriz
+    escreva matriz
+    escreva "matriz[1][2] = " matriz[1][2]
+    escreva "Linha 1: " matriz[1]
+fimprograma
+```
+
+## Percorrendo uma matriz
+
+Para percorrer um vetor, usamos uma repetição com um índice. Para percorrer uma
+matriz de duas dimensões, usamos **duas repetições, uma dentro da outra**: a
+repetição externa percorre as linhas, e, para cada linha, a repetição interna percorre
+as colunas. São as chamadas **repetições encadeadas**, ou aninhadas.
+
+O trecho de algoritmo a seguir lê os elementos da matriz $\mathrm{ESCANINHO}$, linha
+por linha:
+
+```pseudocodigo
+I ← 1
+repita
+    se I > 4
+        então interrompa
+    fim-se
+    J ← 1
+    repita
+        se J > 3
+            então interrompa
+        fim-se
+        leia ESCANINHO[I, J]
+        J ← J + 1
+    fim-repita
+    I ← I + 1
+fim-repita
+```
+
+Para cada valor de $I$, a repetição interna faz $J$ variar de 1 a 3; só quando a
+repetição interna termina é que $I$ é aumentado. Os elementos são lidos na ordem
+$[1,1]$, $[1,2]$, $[1,3]$, $[2,1]$, $[2,2]$, …, $[4,3]$: ao todo, $4 \times 3 = 12$
+leituras. Repare que $J$ volta a valer 1 **dentro** da repetição externa, antes de
+cada linha. Se a atribuição $J \leftarrow 1$ ficasse antes da repetição externa, $J$
+já valeria 4 a partir da segunda linha, e só a primeira linha seria lida.
+
+O programa a seguir preenche uma matriz $3 \times 3$ com a tabuada: o elemento da
+linha $i$ e da coluna $j$ recebe $(i + 1) \times (j + 1)$, porque os índices começam
+em 0. Depois, escreve a matriz, uma linha de cada vez.
 
 ```{.simples .executavel}
 programa matriz
@@ -39,6 +172,91 @@ inicio
 fimprograma
 ```
 
+::: {.content-visible when-format="html"}
+Execute com o **🐞 Depurar** e abra a matriz `m` no painel das variáveis, com o
+botão **+**: os elementos são preenchidos linha por linha.
+:::
+
+Como exemplo de aplicação, considere as notas de 3 alunos em 4 provas, guardadas numa
+matriz com um aluno em cada linha e uma prova em cada coluna. O programa lê as notas
+e, para cada aluno, soma as notas da sua linha e calcula a média.
+
+```{.simples .executavel entrada="7 8 6 9 5 4,5 6 6,5 10 9 9,5 8,5"}
+programa boletim
+    real nota[3][4]
+    real soma
+    inteiro aluno prova
+inicio
+    aluno <- 0
+    enquanto aluno < 3 faca
+        prova <- 0
+        enquanto prova < 4 faca
+            leia nota[aluno][prova]
+            prova <- prova + 1
+        fimenquanto
+        aluno <- aluno + 1
+    fimenquanto
+    aluno <- 0
+    enquanto aluno < 3 faca
+        soma <- 0
+        prova <- 0
+        enquanto prova < 4 faca
+            soma <- soma + nota[aluno][prova]
+            prova <- prova + 1
+        fimenquanto
+        escreva nota[aluno] " - média " (soma / 4)
+        aluno <- aluno + 1
+    fimenquanto
+fimprograma
+```
+
+Os nomes `aluno` e `prova`, no lugar de `i` e `j`, deixam claro o que cada índice
+representa. Repare também que o acumulador `soma` volta a zero **antes de cada
+aluno**, dentro da repetição externa, pela mesma razão que o índice da repetição
+interna.
+
+Para somar uma **coluna**, em vez de uma linha, fixa-se o índice da coluna e
+varia-se o da linha. Para percorrer só a **diagonal principal** de uma matriz
+quadrada, formada pelos elementos em que o índice da linha é igual ao da coluna,
+basta uma repetição: os elementos são $A[1, 1]$, $A[2, 2]$, $A[3, 3]$, …
+
 ## Exercícios
 
-<!-- A escrever. -->
+1. Dada uma matriz $4 \times 4$, desenvolva um algoritmo que leia a matriz e a
+   escreva depois de multiplicar os valores da diagonal principal por uma constante
+   $K$, também lida.
+2. Dada uma tabela de $4 \times 5$ elementos, calcule a soma de cada linha e a soma de
+   todos os elementos da tabela. Por exemplo, para a tabela abaixo, as somas das
+   linhas são 8, 10, 15 e 6, e a soma de todos os elementos é 39.
+
+   |       | 1 | 2 | 3  | 4  | 5 |
+   |:-----:|:-:|:-:|:--:|:--:|:-:|
+   | **1** | 1 | 0 | −1 | 3  | 5 |
+   | **2** | 2 | 4 | 5  | −2 | 1 |
+   | **3** | 1 | 2 | 5  | 7  | 0 |
+   | **4** | 0 | 0 | 1  | 2  | 3 |
+
+3. A multiplicação de duas matrizes $A$ e $B$ só é possível se o número de colunas de
+   $A$ for igual ao número de linhas de $B$. Se $A$ é uma matriz $m \times n$ e $B$ é
+   uma matriz $n \times p$, o produto é uma matriz $C$, $m \times p$, e cada elemento de
+   $C$ é dado por
+   $$
+   C_{ij} = \sum_{k=1}^{n} A_{ik} \times B_{kj}
+   $$
+   Faça um algoritmo que leia duas matrizes, multiplique-as e apresente o resultado.
+   Dica: são necessárias três repetições encadeadas.
+4. Dada a variável bidimensional $B$, de 100 linhas e 200 colunas, escreva o trecho de
+   algoritmo que calcula a soma dos elementos da quadragésima coluna. Depois, escreva o
+   trecho que calcula a soma dos elementos da trigésima linha.
+5. Faça um algoritmo que leia duas matrizes de dimensão $m \times n$ ($m \leq 20$,
+   $n \leq 30$), sendo os valores de $m$ e $n$ lidos inicialmente. Calcule e escreva
+   a soma das duas matrizes, isto é, a matriz em que cada elemento é a soma dos
+   elementos correspondentes das duas.
+6. Faça um algoritmo que leia uma matriz quadrada $A$, de dimensão $n \times n$
+   ($n \leq 20$), sendo o valor de $n$ lido inicialmente. Verifique se a matriz é
+   simétrica, ou seja, se $A[I, J] = A[J, I]$ para todos os $I$ e $J$ de 1 a $n$. O
+   algoritmo deve escrever "simétrica", se a matriz $A$ for simétrica, e "não
+   simétrica", caso contrário.
+7. Escreva na linguagem Simples os algoritmos dos exercícios 1, 2 e 6 e execute-os.
+   No exercício 2, use os valores da tabela, que têm números negativos: lembre-se de
+   que, na Simples, eles podem ser digitados normalmente na entrada, como `-1`.
