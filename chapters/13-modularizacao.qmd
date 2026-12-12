@@ -8,30 +8,260 @@
 
 <!-- Base: slides de Algoritmos — Aula13-modularizacao (modularizacao.tex) e AulaExtra-ponteiro (ponteiro.tex). -->
 
-<!-- A escrever. -->
+À medida que os problemas crescem, os algoritmos também crescem, e fica difícil
+entendê-los de uma vez. No @sec-algoritmos, vimos que um problema complexo pode ser
+dividido em partes menores, resolvidas uma de cada vez, pelos refinamentos
+sucessivos. Neste capítulo, vemos como escrever cada parte como um **módulo**
+separado, com o seu próprio nome. Como nos capítulos anteriores, as definições e a
+notação seguem @farrer1999.
 
 ## Módulos
 
-<!-- A escrever. -->
+Os **módulos**, ou **sub-rotinas**, são trechos de algoritmos que executam uma
+sequência de instruções predeterminada. Em vez de escrever um algoritmo grande,
+escrevem-se vários algoritmos menores, que, não isoladamente, mas em conjunto,
+resolvem o problema proposto.
+
+Os módulos são especialmente convenientes quando uma mesma tarefa é feita em vários
+lugares do algoritmo. Em vez de escrever o mesmo trecho diversas vezes, escreve-se um
+módulo, que é **chamado** diversas vezes. Assim, os módulos:
+
+- **reduzem o tamanho** do algoritmo, porque cada trecho é escrito uma só vez;
+- **facilitam a compreensão** do algoritmo, porque cada módulo tem um nome que diz o
+  que ele faz, e pode ser entendido sem os detalhes dos outros;
+- **facilitam as correções**: um erro num módulo é corrigido num só lugar, e a
+  correção vale para todas as chamadas.
+
+Os módulos são declarados no início do algoritmo e podem ser chamados em qualquer
+ponto depois da sua declaração. Quando um módulo é chamado, a execução do algoritmo
+que o chamou é suspensa, os comandos do módulo são executados e, ao fim do módulo, a
+execução continua no ponto seguinte à chamada.
 
 ### Funções e procedimentos
 
-<!-- A escrever. -->
+Há duas espécies de módulos:
+
+- a **função** é um módulo que **devolve um valor**, como as funções da matemática e
+  as funções predefinidas do @sec-expressoes, como $\mathrm{ABS}(X)$. Ela é chamada
+  dentro de uma expressão, e o valor devolvido ocupa o lugar da chamada;
+- o **procedimento** (ou sub-rotina, no sentido estrito) **não devolve um valor**
+  diretamente sobre o seu nome. Ele é chamado como um comando, e o seu efeito está no
+  que ele faz: escrever algo, ou modificar as variáveis que recebe.
 
 ## Parâmetros
 
-<!-- A escrever. -->
+Um módulo pode receber valores de quem o chama, e devolver valores, por meio dos seus
+**parâmetros**, que são variáveis declaradas na própria definição do módulo. Para cada
+parâmetro deve existir um **argumento** correspondente na **chamada** do módulo, na
+mesma ordem. Por exemplo, se a função $\mathrm{HIPOTENUSA}$ tem os parâmetros $A$ e $B$,
+na chamada $\mathrm{HIPOTENUSA}(3, 4)$ o parâmetro $A$ recebe o argumento 3, e $B$
+recebe 4.
 
-### Passagem por valor
+Os parâmetros podem ser passados de duas maneiras:
 
-<!-- A escrever. -->
+- **por valor**, quando o parâmetro recebe uma **cópia** do valor do argumento.
+  Mudar o parâmetro dentro do módulo **não modifica** o argumento correspondente;
+- **por referência**, quando o parâmetro passa a ser **outro nome** para a própria
+  variável usada como argumento. Mudar o parâmetro dentro do módulo **modifica** o
+  argumento correspondente.
 
-### Passagem por referência
+No pseudocódigo, adotaremos, por definição, somente a passagem por referência. Na
+linguagem Simples, como veremos, há as duas formas.
 
-<!-- A escrever. -->
+### Declaração
+
+No pseudocódigo, a forma geral da declaração de um procedimento (sub-rotina) é
+
+```pseudocodigo
+subrotina NOME (lista-de-parâmetros)
+    declarações-das-variáveis-da-rotina
+    comandos-da-rotina
+fim-subrotina
+```
+
+e ele é chamado como um comando:
+
+```pseudocodigo
+NOME(lista-de-argumentos)
+```
+
+A forma geral da declaração de uma função é
+
+```pseudocodigo
+função tipo NOME (lista-de-parâmetros)
+    declarações-das-variáveis-da-rotina
+    comandos-da-rotina
+fim-função
+```
+
+em que **tipo** é o tipo do valor devolvido. O valor é devolvido por uma atribuição ao
+próprio nome da função, e a função é chamada dentro de uma expressão, por exemplo
+numa atribuição:
+
+```pseudocodigo
+identificador ← NOME(lista-de-argumentos)
+```
+
+O procedimento a seguir troca os valores de duas variáveis. Como os parâmetros são
+passados por referência, a troca feita em $A$ e $B$ vale para as variáveis usadas
+como argumentos na chamada. A variável $\mathrm{TMP}$ guarda temporariamente o valor
+de $A$, que seria perdido na primeira atribuição.
+
+```pseudocodigo
+subrotina TROCA (A, B)
+    declare A, B, TMP numérico
+    TMP ← A
+    A ← B
+    B ← TMP
+fim-subrotina
+```
+
+A função a seguir calcula a hipotenusa de um triângulo retângulo, a partir dos
+catetos:
+
+| **função numérico** $\mathrm{HIPOTENUSA}(A, B)$
+|     **declare** $A, B$ **numérico**
+|     $\mathrm{HIPOTENUSA} \leftarrow \sqrt{A^2 + B^2}$
+| **fim-função**
+
+## Módulos na linguagem Simples
+
+Na linguagem Simples, os procedimentos e as funções são declarados depois das
+variáveis globais e antes do `inicio` do programa principal:
+
+```simples
+proc nome(parâmetros)
+    variáveis locais
+inicio
+    comandos
+fimproc
+
+func tipo nome(parâmetros)
+    variáveis locais
+inicio
+    comandos
+fimfunc
+```
+
+Os parâmetros são declarados com o tipo e o nome, separados por espaços, como em
+`func real media(real x real y)`. Na chamada, os argumentos também são separados por
+espaços: `media(a b)`. Um procedimento sem parâmetros é declarado e chamado com os
+parênteses vazios. O programa a seguir usa um procedimento para escrever uma linha
+separadora em três pontos diferentes.
 
 ```{.simples .executavel}
-programa modulos
+programa linha
+    proc separador()
+    inicio
+        escreva "------------------------------"
+    fimproc
+inicio
+    separador()
+    escreva "Relatório de vendas"
+    separador()
+    escreva "Total: R$ 1500"
+    separador()
+fimprograma
+```
+
+Para mudar o separador, por exemplo para uma linha de `=`, basta alterar o
+procedimento, e a mudança vale para as três chamadas.
+
+Numa função, o valor devolvido é o último valor atribuído ao nome da função. O
+programa a seguir traduz a função $\mathrm{HIPOTENUSA}$. Como a linguagem Simples não
+tem a raiz quadrada, o programa define também a função `raiz`, que a calcula pelo
+método de Newton, visto no exercício 7 do @sec-vetores. A função `hipotenusa` chama a
+função `raiz`: um módulo pode chamar outro, declarado antes dele.
+
+```{.simples .executavel entrada="3 4"}
+programa triangulo
+    real cateto1 cateto2
+    func real raiz(real v)
+        real r
+        inteiro i
+    inicio
+        r <- v
+        i <- 0
+        enquanto (v > 0) e (i < 20) faca
+            r <- (r + v / r) / 2
+            i <- i + 1
+        fimenquanto
+        raiz <- r
+    fimfunc
+    func real hipotenusa(real a real b)
+    inicio
+        hipotenusa <- raiz(a * a + b * b)
+    fimfunc
+inicio
+    escreva "Catetos:"
+    leia cateto1
+    leia cateto2
+    escreva "Hipotenusa: " hipotenusa(cateto1 cateto2)
+fimprograma
+```
+
+O teste `v > 0` na condição da repetição evita a divisão por zero quando `v` vale 0:
+nesse caso, a repetição não é executada, e a raiz devolvida é 0.
+
+::: {.content-visible when-format="html"}
+No **🐞 Depurar**, o botão **Entrar ↘** entra na função chamada, e o painel mostra as
+variáveis da função ao lado das variáveis globais; **Sair ↗** termina a função e volta
+para quem a chamou.
+:::
+
+### Variáveis locais e globais
+
+As variáveis declaradas dentro de um módulo, como `r` e `i` na função `raiz`, e os
+seus parâmetros são **locais**: só existem enquanto o módulo é executado e só podem
+ser usadas dentro dele. As variáveis declaradas no início do programa, como `cateto1`
+e `cateto2`, são **globais**: existem durante toda a execução e podem ser usadas pelo
+programa principal e pelos módulos.
+
+Dois módulos podem ter variáveis locais com o mesmo nome, sem conflito: cada uma
+pertence ao seu módulo. E, se um módulo tiver uma variável local com o mesmo nome de
+uma global, dentro do módulo o nome se refere à local. Um bom módulo usa apenas os
+seus parâmetros e as suas variáveis locais: tudo o que ele precisa recebe pelos
+parâmetros, e tudo o que produz devolve pelo valor da função ou pelos parâmetros por
+referência. Assim, ele pode ser entendido, e reaproveitado, sem conhecer o resto do
+programa.
+
+### Passagem por valor e por referência
+
+Na linguagem Simples, um parâmetro é passado **por valor**, a menos que a sua
+declaração comece com a palavra `ref`, que indica a passagem **por referência**. O
+programa a seguir mostra a diferença: os dois procedimentos dobram o valor do
+parâmetro, mas só o segundo muda a variável `x` do programa principal.
+
+```{.simples .executavel}
+programa passagem
+    inteiro x
+    proc dobravalor(inteiro n)
+    inicio
+        n <- n * 2
+        escreva "  dentro de dobravalor: n = " n
+    fimproc
+    proc dobraref(ref inteiro n)
+    inicio
+        n <- n * 2
+        escreva "  dentro de dobraref: n = " n
+    fimproc
+inicio
+    x <- 5
+    dobravalor(x)
+    escreva "depois de dobravalor: x = " x
+    dobraref(x)
+    escreva "depois de dobraref: x = " x
+fimprograma
+```
+
+Em `dobravalor`, o parâmetro `n` é uma variável nova, que recebe uma cópia do valor
+de `x`; dobrar `n` não afeta `x`. Em `dobraref`, `n` é outro nome para a própria
+variável `x`, e dobrar `n` é dobrar `x`.
+
+O procedimento `troca`, que só funciona com a passagem por referência, fica assim:
+
+```{.simples .executavel}
+programa trocar
     inteiro a b
     proc troca(ref inteiro x ref inteiro y)
         inteiro aux
@@ -40,23 +270,159 @@ programa modulos
         x <- y
         y <- aux
     fimproc
-    func inteiro fatorial(inteiro n)
-    inicio
-        se n = 0 entao
-            fatorial <- 1
-        senao
-            fatorial <- n * fatorial(n - 1)
-        fimse
-    fimfunc
 inicio
     a <- 3
     b <- 5
     troca(a b)
     escreva "a = " a ", b = " b
-    escreva "5! = " fatorial(5)
 fimprograma
 ```
 
+Experimente retirar as duas palavras `ref`: o programa continua correto para o
+compilador, mas a troca é feita apenas nas cópias, e `a` e `b` não mudam.
+
+Como o argumento de um parâmetro por referência precisa ser uma variável, para que o
+módulo possa modificá-la, a chamada `troca(a (b + 1))` é um erro. Já um parâmetro por
+valor aceita qualquer expressão do tipo certo: `hipotenusa(3 (cateto2 * 2))`.
+
+Os vetores e os registros só podem ser passados por referência, com o mesmo tipo e as
+mesmas dimensões. Assim, o módulo trabalha diretamente sobre o vetor do programa, sem
+copiar todos os seus elementos.
+
+```{.simples .executavel entrada="7 8 6,5 9 4,5"}
+programa vetores
+    real notas[5]
+    func real media(ref real v[5])
+        real soma
+        inteiro i
+    inicio
+        soma <- 0
+        i <- 0
+        enquanto i < 5 faca
+            soma <- soma + v[i]
+            i <- i + 1
+        fimenquanto
+        media <- soma / 5
+    fimfunc
+inicio
+    leia notas
+    escreva "Média: " media(notas)
+fimprograma
+```
+
+### Referências e ponteiros
+
+Como a passagem por referência funciona? A memória do computador é formada por
+posições, cada uma com o seu **endereço**, como os escaninhos do computador
+simplificado do @sec-computador. Uma variável ocupa uma posição da memória. Na
+passagem por valor, o módulo recebe o **conteúdo** da posição; na passagem por
+referência, recebe o seu **endereço**, e todas as operações com o parâmetro são
+feitas na posição original. No código MVS do programa `trocar`, gerado pelo
+compilador, a chamada `troca(a b)` empilha os endereços de `a` e de `b` (instrução
+`CREG`, carrega endereço), e o procedimento lê e escreve por meio desses endereços
+(instruções `CRVI` e `ARMI`, de acesso indireto).
+
+Algumas linguagens, como a linguagem C, deixam esse mecanismo explícito, com as
+variáveis do tipo **ponteiro**, que guardam endereços de memória. Em C, o operador `&`
+devolve o endereço de uma variável, e o operador `*`, aplicado a um ponteiro, devolve
+o conteúdo da posição para a qual ele aponta. A troca, em C, é escrita assim:
+
+```c
+void troca(int *x, int *y) {
+    int aux = *x;   /* aux recebe o conteúdo apontado por x */
+    *x = *y;
+    *y = aux;
+}
+/* ... */
+troca(&a, &b);      /* passa os endereços de a e de b */
+```
+
+Além da passagem por referência, os ponteiros servem para a **alocação dinâmica** de
+memória, isto é, para reservar espaço durante a execução do programa, quando o tamanho
+de um vetor só é conhecido depois de lidos os dados. A linguagem Simples não tem
+ponteiros, e os seus vetores têm o tamanho fixado na declaração; os ponteiros são
+estudados nas disciplinas que usam a linguagem C.
+
+## Recursão
+
+Um módulo pode chamar outros módulos, e pode também chamar **a si mesmo**. Um módulo
+que chama a si mesmo é **recursivo**. A recursão é natural quando a definição do
+próprio problema é recursiva, como a do fatorial:
+
+$$
+n! =
+\begin{cases}
+1 & \text{se } n = 0 \\
+n \times (n - 1)! & \text{se } n > 0
+\end{cases}
+$$
+
+O fatorial de $n$ é definido em termos do fatorial de $n - 1$, um problema
+**menor**, até chegar ao **caso base**, $0! = 1$, que é resolvido diretamente. A
+função recursiva segue a definição:
+
+```{.simples .executavel entrada="5"}
+programa recursao
+    inteiro n
+    func inteiro fatorial(inteiro k)
+    inicio
+        se k = 0 entao
+            fatorial <- 1
+        senao
+            fatorial <- k * fatorial(k - 1)
+        fimse
+    fimfunc
+inicio
+    escreva "Valor de n:"
+    leia n
+    escreva n "! = " fatorial(n)
+fimprograma
+```
+
+A chamada `fatorial(5)` chama `fatorial(4)`, que chama `fatorial(3)`, e assim por
+diante, até `fatorial(0)`, que devolve 1 sem nova chamada. A partir daí, cada chamada
+termina e devolve o seu resultado para a anterior: `fatorial(1)` devolve
+$1 \times 1 = 1$, `fatorial(2)` devolve $2 \times 1 = 2$, …, `fatorial(5)` devolve
+$5 \times 24 = 120$. Cada chamada tem a sua própria cópia do parâmetro `k`, guardada
+na memória até a chamada terminar.
+
+Toda função recursiva precisa de um **caso base**, sem chamada recursiva, e cada
+chamada recursiva precisa se aproximar dele. Sem isso, a recursão não termina, como
+uma repetição infinita.
+
+::: {.content-visible when-format="html"}
+Use o **🐞 Depurar** com o botão **Entrar ↘** para acompanhar as chamadas: o painel
+mostra a lista das chamadas de `fatorial` em andamento e o valor de `k` na chamada
+atual.
+:::
+
 ## Exercícios
 
-<!-- A escrever. -->
+1. Escreva uma função lógica que receba um vetor $M$, o número $N$ de elementos de $M$
+   e um valor $X$, e devolva verdadeiro, se $X$ for igual a algum elemento de $M$, ou
+   falso, caso contrário.
+2. Desenvolva uma função que receba como parâmetros quatro notas, calcule a média das
+   notas e devolva o conceito final, dado pela tabela: de 90 a 100, conceito A; de 70
+   a 89, conceito B; de 60 a 69, conceito C; de 0 a 59, conceito D.
+3. Desenvolva uma função que receba como parâmetro um vetor com os 11 dígitos de um
+   CPF e devolva o valor lógico verdadeiro, se o CPF for válido, e falso, caso
+   contrário. Os dois últimos dígitos são dígitos verificadores, calculados a partir
+   dos anteriores: para o primeiro, multiplique os 9 primeiros dígitos por 10, 9, 8,
+   …, 2, respectivamente, e some os produtos; se o resto da divisão da soma por 11 for
+   menor que 2, o dígito é 0; senão, é 11 menos o resto. O segundo é calculado da
+   mesma forma com os 10 primeiros dígitos, multiplicados por 11, 10, …, 2.
+4. Escreva uma função que calcule o valor do número de Euler $e$ pela série
+   $$
+   e = 1 + \frac{1}{1!} + \frac{1}{2!} + \frac{1}{3!} + \cdots
+   $$
+   O número de termos da série deve ser passado como parâmetro à função. Escreva
+   também o algoritmo que usa a função.
+5. Reescreva o algoritmo de troca de valores do exercício 7 do @sec-atribuicao usando
+   o procedimento `troca`. Depois, use-o para escrever um procedimento que receba três
+   variáveis por referência e as coloque em ordem crescente.
+6. A sequência de Fibonacci, do @sec-algoritmos, pode ser definida recursivamente:
+   $F_1 = F_2 = 1$ e $F_n = F_{n-1} + F_{n-2}$, para $n > 2$. Escreva uma função
+   recursiva que calcule $F_n$. Calcule à mão quantas chamadas são feitas para $F_5$.
+   Por que a versão com repetição, do @sec-algoritmos, é muito mais eficiente?
+7. Escreva na linguagem Simples os módulos dos exercícios 1, 2 e 4, com programas que
+   os usem.
