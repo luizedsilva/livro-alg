@@ -1,0 +1,43 @@
+# Prefácio {.unnumbered}
+
+<!-- Rascunho: ajustar o texto final. -->
+
+Este livro é uma introdução à construção de **algoritmos** e à programação de computadores. Ele parte da ideia de algoritmo e de um modelo simplificado de computador, apresenta os itens fundamentais de uma linguagem de programação (constantes, variáveis, expressões, entrada e saída, estruturas de condição e de repetição), as estruturas de dados básicas (vetores, matrizes e registros) e termina com modularização, ordenação e arquivos.
+
+Os materiais reunidos aqui foram desenvolvidos e utilizados pelo autor ao longo de vários anos na disciplina de **Algoritmos**, na Universidade Federal de Alfenas (UNIFAL-MG). As apresentações usadas em aula foram reorganizadas e ampliadas para compor este livro.
+
+## Como usar os exemplos {.unnumbered}
+
+Os algoritmos do livro são escritos na linguagem **Simples**, uma linguagem de programação didática, em português, criada para o ensino de algoritmos e de compiladores. Um programa em Simples é compilado para a **MVS**, uma máquina virtual de pilha, que o executa.
+
+```{.simples .executavel}
+programa ola
+inicio
+    escreva "Olá, mundo!"
+fimprograma
+```
+
+::: {.content-visible when-format="html:js"}
+Nesta versão online, os programas podem ser executados diretamente na página, sem instalar nada. Os exemplos usam o [jswi](https://luizedsilva.github.io/jswi/) (*jsimples web interpreter*), que compila e executa os programas Simples no próprio navegador.
+
+Em cada bloco executável:
+
+- altere o programa à vontade e pressione **▶ Executar** (ou Ctrl+Enter);
+- quando o programa ler um valor (`leia`), digite-o no terminal e tecle Enter;
+- use **🐞 Depurar** para executar o programa comando a comando, vendo o valor das variáveis;
+- use **⚙ Depuração MVS** e **Código MVS** para ver como o programa é executado pela máquina virtual.
+:::
+
+::: {.content-hidden when-format="html:js"}
+Para executar um exemplo, copie o programa para o editor do [jswi](https://luizedsilva.github.io/jswi/), que roda no navegador, e pressione **Executar**. O uso do jswi é descrito no @sec-jswi.
+
+Este livro também está disponível online, em <https://luizedsilva.github.io/livro-alg/>. Lá, os exemplos podem ser executados, depurados e modificados diretamente na página.
+:::
+
+O livro foi produzido com o [Quarto](https://quarto.org/docs/books). Ferramentas de inteligência artificial foram usadas como apoio na organização, na redação e na revisão do material, a partir das apresentações de aula do autor, que conferiu e validou todo o conteúdo.
+
+::: {.license}
+![](/cc-by-nc-sa.png)
+
+Este trabalho está licenciado sob a Licença Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0). É permitido copiar, distribuir e adaptar o material, desde que seja atribuído o devido crédito ao autor, que o uso não tenha fins comerciais e que as obras derivadas sejam distribuídas sob a mesma licença. A venda deste livro por terceiros, impressa ou digital, não é permitida sem autorização do autor.
+:::

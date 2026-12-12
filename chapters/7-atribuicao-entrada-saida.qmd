@@ -1,0 +1,45 @@
+# Atribuição, entrada e saída {#sec-atribuicao}
+
+::: {.callout-note title="Objetivos do capítulo"}
+- Usar o comando de atribuição
+- Ler dados com leia e mostrar resultados com escreva
+- Construir algoritmos com estrutura sequencial
+:::
+
+<!-- Base: slides de Algoritmos — Aula7-atribuicao-es (atribuicao-es.tex). -->
+
+<!-- A escrever. -->
+
+## Comando de atribuição
+
+<!-- A escrever. -->
+
+## Comandos de entrada e saída
+
+<!-- A escrever. -->
+
+### Comando de leitura
+
+<!-- A escrever. -->
+
+### Comando de saída
+
+<!-- A escrever. -->
+
+## Estrutura sequencial
+
+<!-- A escrever. -->
+
+```{.simples .executavel entrada="12 30"}
+programa soma
+    inteiro x y
+inicio
+    leia x
+    leia y
+    escreva "Soma: " (x + y)
+fimprograma
+```
+
+## Exercícios
+
+<!-- A escrever. -->

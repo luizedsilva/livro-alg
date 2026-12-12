@@ -1,0 +1,55 @@
+# Um computador simplificado {#sec-computador}
+
+::: {.callout-note title="Objetivos do capítulo"}
+- Conhecer um modelo simplificado de computador
+- Entender o ciclo de máquina
+- Executar à mão pequenos programas do computador simplificado
+:::
+
+<!-- Base: slides de Algoritmos — Aula2-computador-simplificado (computador-simplificado.tex, Um Computador Simplificado.pdf). -->
+
+<!-- A escrever. -->
+
+## O computador simplificado
+
+<!-- A escrever. -->
+
+## Passos fundamentais
+
+<!-- A escrever. -->
+
+### O ciclo de máquina
+
+<!-- A escrever. -->
+
+## Ações do computador simplificado
+
+<!-- A escrever. -->
+
+## Exemplos de programas
+
+<!-- A escrever. -->
+
+### Programa 1
+
+<!-- A escrever. -->
+
+### Programa 2
+
+<!-- A escrever. -->
+
+### Programa 3
+
+<!-- A escrever. -->
+
+## Linguagem de máquina
+
+<!-- A escrever. -->
+
+### Instruções de máquina
+
+<!-- A escrever. -->
+
+### Exemplo de codificação
+
+<!-- A escrever. -->

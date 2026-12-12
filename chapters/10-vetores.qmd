@@ -1,0 +1,69 @@
+# Vetores {#sec-vetores}
+
+::: {.callout-note title="Objetivos do capítulo"}
+- Entender as variáveis compostas homogêneas
+- Declarar e percorrer vetores
+- Aplicar vetores em estatística: média e dispersão
+:::
+
+<!-- Base: slides de Algoritmos — Aula10-vetor (vetor.tex) e Aula-EXTRA(vetor) (vetor.tex). -->
+
+<!-- A escrever. -->
+
+## Variáveis compostas homogêneas
+
+<!-- A escrever. -->
+
+## Vetores
+
+<!-- A escrever. -->
+
+### Declaração
+
+<!-- A escrever. -->
+
+### Acesso aos elementos
+
+<!-- A escrever. -->
+
+```{.simples .executavel entrada="7 4.5 9 6"}
+programa notas
+    real nota[4]
+    real soma media
+    inteiro i
+inicio
+    soma <- 0
+    i <- 0
+    enquanto i < 4 faca
+        leia nota[i]
+        soma <- soma + nota[i]
+        i <- i + 1
+    fimenquanto
+    media <- soma / 4
+    escreva "Média da turma: " media
+    i <- 0
+    enquanto i < 4 faca
+        se nota[i] > media entao
+            escreva "Nota acima da média: " nota[i]
+        senao
+        fimse
+        i <- i + 1
+    fimenquanto
+fimprograma
+```
+
+## Aplicação: estatística com vetores
+
+<!-- A escrever. -->
+
+### Média e média aparada
+
+<!-- A escrever. -->
+
+### Desvio padrão
+
+<!-- A escrever. -->
+
+## Exercícios
+
+<!-- A escrever. -->

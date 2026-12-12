@@ -1,0 +1,40 @@
+# Estrutura de repetição {#sec-repeticao}
+
+::: {.callout-note title="Objetivos do capítulo"}
+- Usar a estrutura de repetição com a condição no início
+- Simular a repetição com a condição no meio e no fim
+- Usar contadores e acumuladores
+:::
+
+<!-- Base: slides de Algoritmos — Aula9-repeticao (repeticao.tex). -->
+
+<!-- A escrever. -->
+
+## Condição no início
+
+<!-- A escrever. -->
+
+```{.simples .executavel entrada="7"}
+programa tabuada
+    inteiro n i
+inicio
+    leia n
+    i <- 1
+    enquanto nao (i > 10) faca
+        escreva n " x " i " = " (n * i)
+        i <- i + 1
+    fimenquanto
+fimprograma
+```
+
+## Condição no meio
+
+<!-- A escrever. -->
+
+## Condição no fim
+
+<!-- A escrever. -->
+
+## Exercícios
+
+<!-- A escrever. -->

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<!--
+  Realce de sintaxe da linguagem Simples (jswi) para o Pandoc/Quarto (formato KDE).
+  Usado nos blocos ```simples``` do PDF, do EPUB e do HTML.
+-->
+<language name="Simples" section="Sources" version="1" kateversion="5.0" extensions="*.simples" casesensitive="1" license="MIT">
+  <highlighting>
+    <list name="keywords">
+      <item>programa</item>
+      <item>inicio</item>
+      <item>fimprograma</item>
+      <item>leia</item>
+      <item>escreva</item>
+      <item>se</item>
+      <item>entao</item>
+      <item>senao</item>
+      <item>fimse</item>
+      <item>enquanto</item>
+      <item>faca</item>
+      <item>fimenquanto</item>
+      <item>proc</item>
+      <item>fimproc</item>
+      <item>func</item>
+      <item>fimfunc</item>
+      <item>ref</item>
+      <item>def</item>
+      <item>fimdef</item>
+      <item>div</item>
+      <item>e</item>
+      <item>ou</item>
+      <item>nao</item>
+    </list>
+    <list name="types">
+      <item>inteiro</item>
+      <item>real</item>
+      <item>logico</item>
+      <item>literal</item>
+      <item>registro</item>
+    </list>
+    <list name="constants">
+      <item>V</item>
+      <item>F</item>
+    </list>
+    <contexts>
+      <context attribute="Normal Text" lineEndContext="#stay" name="Normal">
+        <keyword attribute="Keyword" context="#stay" String="keywords"/>
+        <keyword attribute="Data Type" context="#stay" String="types"/>
+        <keyword attribute="Constant" context="#stay" String="constants"/>
+        <Float attribute="Float" context="#stay"/>
+        <Int attribute="Decimal" context="#stay"/>
+        <DetectChar attribute="String" context="String" char="&quot;"/>
+        <Detect2Chars attribute="Comment" context="Comment" char="/" char1="/"/>
+        <Detect2Chars attribute="Operator" context="#stay" char="&lt;" char1="-"/>
+        <AnyChar attribute="Operator" context="#stay" String="+-*/&lt;&gt;="/>
+      </context>
+      <context attribute="String" lineEndContext="#pop" name="String">
+        <DetectChar attribute="String" context="#pop" char="&quot;"/>
+      </context>
+      <context attribute="Comment" lineEndContext="#pop" name="Comment"/>
+    </contexts>
+    <itemDatas>
+      <itemData name="Normal Text" defStyleNum="dsNormal"/>
+      <itemData name="Keyword" defStyleNum="dsKeyword"/>
+      <itemData name="Data Type" defStyleNum="dsDataType"/>
+      <itemData name="Constant" defStyleNum="dsConstant"/>
+      <itemData name="Decimal" defStyleNum="dsDecVal"/>
+      <itemData name="Float" defStyleNum="dsFloat"/>
+      <itemData name="String" defStyleNum="dsString"/>
+      <itemData name="Comment" defStyleNum="dsComment"/>
+      <itemData name="Operator" defStyleNum="dsOperator"/>
+    </itemDatas>
+  </highlighting>
+  <general>
+    <comments>
+      <comment name="singleLine" start="//"/>
+    </comments>
+    <keywords casesensitive="1"/>
+  </general>
+</language>

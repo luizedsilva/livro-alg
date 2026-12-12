@@ -1,0 +1,67 @@
+# Ordenação {#sec-ordenacao}
+
+::: {.callout-note title="Objetivos do capítulo"}
+- Entender o problema da ordenação
+- Implementar a ordenação por troca, por seleção e por inserção
+- Comparar os métodos
+:::
+
+<!-- Base: slides de Algoritmos — Aula14-ordenacao (ordenacao.tex). -->
+
+<!-- A escrever. -->
+
+## O problema da ordenação
+
+<!-- A escrever. -->
+
+## A troca
+
+<!-- A escrever. -->
+
+## Ordenação por troca
+
+<!-- A escrever. -->
+
+## Ordenação por seleção
+
+<!-- A escrever. -->
+
+```{.simples .executavel}
+programa selecao
+    inteiro v[6]
+    inteiro i j menor aux
+inicio
+    v[0] <- 29
+    v[1] <- 10
+    v[2] <- 14
+    v[3] <- 37
+    v[4] <- 13
+    v[5] <- 5
+    escreva "Antes:  " v
+    i <- 0
+    enquanto i < 5 faca
+        menor <- i
+        j <- i + 1
+        enquanto j < 6 faca
+            se v[j] < v[menor] entao
+                menor <- j
+            senao
+            fimse
+            j <- j + 1
+        fimenquanto
+        aux <- v[i]
+        v[i] <- v[menor]
+        v[menor] <- aux
+        i <- i + 1
+    fimenquanto
+    escreva "Depois: " v
+fimprograma
+```
+
+## Ordenação por inserção
+
+<!-- A escrever. -->
+
+## Exercícios
+
+<!-- A escrever. -->

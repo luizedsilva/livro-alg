@@ -1,0 +1,37 @@
+# Estrutura condicional {#sec-condicao}
+
+::: {.callout-note title="Objetivos do capítulo"}
+- Usar a estrutura condicional simples e a composta
+- Construir condições com relações e operadores lógicos
+- Encadear estruturas condicionais
+:::
+
+<!-- Base: slides de Algoritmos — Aula8-condicao (condicao.tex). -->
+
+<!-- A escrever. -->
+
+## Estrutura condicional simples
+
+<!-- A escrever. -->
+
+## Estrutura condicional composta
+
+<!-- A escrever. -->
+
+```{.simples .executavel entrada="7 12"}
+programa maior
+    inteiro a b
+inicio
+    leia a
+    leia b
+    se a > b entao
+        escreva "O maior é " a
+    senao
+        escreva "O maior é " b
+    fimse
+fimprograma
+```
+
+## Exercícios
+
+<!-- A escrever. -->

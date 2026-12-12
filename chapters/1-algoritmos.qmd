@@ -1,0 +1,47 @@
+# Algoritmos {#sec-algoritmos}
+
+::: {.callout-note title="Objetivos do capítulo"}
+- Entender o que é um algoritmo
+- Reconhecer algoritmos do dia a dia
+- Escrever algoritmos em pseudocódigo por refinamentos sucessivos
+:::
+
+<!-- Base: slides de Algoritmos — Aula1-apresentacao (Apresentacao.tex). -->
+
+<!-- A escrever. -->
+
+## O que é um algoritmo
+
+<!-- A escrever. -->
+
+### Definição
+
+<!-- A escrever. -->
+
+### Algoritmos do dia a dia
+
+<!-- A escrever. -->
+
+## Pseudocódigo
+
+<!-- A escrever. -->
+
+### Refinamentos sucessivos
+
+<!-- A escrever. -->
+
+### Estrutura sequencial
+
+<!-- A escrever. -->
+
+### Estrutura condicional
+
+<!-- A escrever. -->
+
+### Estrutura de repetição
+
+<!-- A escrever. -->
+
+### Juntando tudo
+
+<!-- A escrever. -->

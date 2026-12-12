@@ -1,0 +1,46 @@
+# Linguagens de programação {#sec-linguagens}
+
+::: {.callout-note title="Objetivos do capítulo"}
+- Conhecer a história das linguagens de programação
+- Entender o que faz um compilador
+- Conhecer a linguagem Simples e a máquina virtual MVS, usadas neste livro
+:::
+
+<!-- Base: slides de Algoritmos — Aula4-Linguagens-programação (linguagens-programacao.tex). -->
+
+<!-- A escrever. -->
+
+## Pequeno histórico
+
+<!-- A escrever. -->
+
+### As primeiras programadoras
+
+<!-- A escrever. -->
+
+### Genealogia das linguagens
+
+<!-- A escrever. -->
+
+## Compilação
+
+<!-- A escrever. -->
+
+## Qual linguagem escolher
+
+<!-- A escrever. -->
+
+### Exemplos de código
+
+<!-- A escrever. -->
+
+## A linguagem Simples
+
+<!-- A escrever. -->
+
+```{.simples .executavel}
+programa ola
+inicio
+    escreva "Olá, mundo!"
+fimprograma
+```

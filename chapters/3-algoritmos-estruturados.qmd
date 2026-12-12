@@ -1,0 +1,27 @@
+# Algoritmos estruturados {#sec-estruturados}
+
+::: {.callout-note title="Objetivos do capítulo"}
+- Classificar os tipos de problemas
+- Conhecer os objetivos das técnicas de desenvolvimento estruturado
+- Dividir um problema em módulos
+:::
+
+<!-- Base: slides de Algoritmos — Aula3-algoritmos-estruturados (algoritmos-estruturados.tex). -->
+
+<!-- A escrever. -->
+
+## Tipos de problemas
+
+<!-- A escrever. -->
+
+## Objetivos das técnicas
+
+<!-- A escrever. -->
+
+## Desenvolvimento estruturado
+
+<!-- A escrever. -->
+
+### Módulos
+
+<!-- A escrever. -->

@@ -1,0 +1,5 @@
+# Sobre o autor {.unnumbered}
+
+<!-- Rascunho: ajustar o texto final. -->
+
+Luiz Eduardo da Silva é professor da Universidade Federal de Alfenas (UNIFAL-MG), onde leciona há vários anos a disciplina de **Algoritmos**, que deu origem a este livro.

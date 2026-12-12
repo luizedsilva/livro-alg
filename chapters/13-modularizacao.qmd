@@ -1,0 +1,62 @@
+# Modularização {#sec-modularizacao}
+
+::: {.callout-note title="Objetivos do capítulo"}
+- Dividir um algoritmo em módulos: procedimentos e funções
+- Distinguir parâmetros passados por valor e por referência
+- Escrever funções recursivas
+:::
+
+<!-- Base: slides de Algoritmos — Aula13-modularizacao (modularizacao.tex) e AulaExtra-ponteiro (ponteiro.tex). -->
+
+<!-- A escrever. -->
+
+## Módulos
+
+<!-- A escrever. -->
+
+### Funções e procedimentos
+
+<!-- A escrever. -->
+
+## Parâmetros
+
+<!-- A escrever. -->
+
+### Passagem por valor
+
+<!-- A escrever. -->
+
+### Passagem por referência
+
+<!-- A escrever. -->
+
+```{.simples .executavel}
+programa modulos
+    inteiro a b
+    proc troca(ref inteiro x ref inteiro y)
+        inteiro aux
+    inicio
+        aux <- x
+        x <- y
+        y <- aux
+    fimproc
+    func inteiro fatorial(inteiro n)
+    inicio
+        se n = 0 entao
+            fatorial <- 1
+        senao
+            fatorial <- n * fatorial(n - 1)
+        fimse
+    fimfunc
+inicio
+    a <- 3
+    b <- 5
+    troca(a b)
+    escreva "a = " a ", b = " b
+    escreva "5! = " fatorial(5)
+fimprograma
+```
+
+## Exercícios
+
+<!-- A escrever. -->

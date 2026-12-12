@@ -1,0 +1,44 @@
+# Matrizes {#sec-matrizes}
+
+::: {.callout-note title="Objetivos do capítulo"}
+- Entender as variáveis compostas multidimensionais
+- Declarar e percorrer matrizes
+:::
+
+<!-- Base: slides de Algoritmos — Aula11-matrizes (matrizes.tex). -->
+
+<!-- A escrever. -->
+
+## Conceito
+
+<!-- A escrever. -->
+
+## Declaração
+
+<!-- A escrever. -->
+
+```{.simples .executavel}
+programa matriz
+    inteiro m[3][3]
+    inteiro i j
+inicio
+    i <- 0
+    enquanto i < 3 faca
+        j <- 0
+        enquanto j < 3 faca
+            m[i][j] <- (i + 1) * (j + 1)
+            j <- j + 1
+        fimenquanto
+        i <- i + 1
+    fimenquanto
+    i <- 0
+    enquanto i < 3 faca
+        escreva m[i]
+        i <- i + 1
+    fimenquanto
+fimprograma
+```
+
+## Exercícios
+
+<!-- A escrever. -->

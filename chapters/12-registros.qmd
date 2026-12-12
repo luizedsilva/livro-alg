@@ -1,0 +1,55 @@
+# Registros {#sec-registros}
+
+::: {.callout-note title="Objetivos do capítulo"}
+- Entender as variáveis compostas heterogêneas
+- Definir registros e acessar seus campos
+- Trabalhar com conjuntos (vetores) de registros
+:::
+
+<!-- Base: slides de Algoritmos — Aula12-registro (registro.tex). -->
+
+<!-- A escrever. -->
+
+## Variáveis compostas heterogêneas
+
+<!-- A escrever. -->
+
+## Registros
+
+<!-- A escrever. -->
+
+### Campos
+
+<!-- A escrever. -->
+
+### Acesso
+
+<!-- A escrever. -->
+
+### Declaração
+
+<!-- A escrever. -->
+
+```{.simples .executavel}
+programa cadastro
+    def
+        literal nome
+        inteiro idade
+        real salario
+    fimdef Pessoa
+    registro Pessoa p
+inicio
+    p.nome <- "Maria"
+    p.idade <- 30
+    p.salario <- 3500.5
+    escreva p.nome " (" p.idade " anos): R$ " p.salario
+fimprograma
+```
+
+## Conjunto de registros
+
+<!-- A escrever. -->
+
+## Exercícios
+
+<!-- A escrever. -->

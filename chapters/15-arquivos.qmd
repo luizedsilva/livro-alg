@@ -1,0 +1,35 @@
+# Arquivos {#sec-arquivos}
+
+::: {.callout-note title="Objetivos do capítulo"}
+- Entender o que é um arquivo
+- Distinguir arquivos de texto e binários
+- Ler e gravar arquivos
+:::
+
+<!-- Base: slides de Algoritmos — Aula15-arquivos (arquivos.tex). -->
+
+<!-- A escrever. -->
+
+::: {.callout-warning}
+A linguagem Simples ainda não tem comandos para arquivos. Este capítulo depende dessa extensão do jswi, ou pode apresentar os arquivos em C, como nos slides.
+:::
+
+## Conceito
+
+<!-- A escrever. -->
+
+## Arquivos de texto
+
+<!-- A escrever. -->
+
+## Arquivos binários
+
+<!-- A escrever. -->
+
+## Leitura e escrita
+
+<!-- A escrever. -->
+
+## Exercícios
+
+<!-- A escrever. -->

@@ -1,0 +1,26 @@
+# O jswi {#sec-jswi}
+
+<!-- A escrever: revisar com as telas finais do jswi. -->
+
+O **jswi** (*jsimples web interpreter*) reúne o compilador da linguagem Simples e a máquina virtual MVS, que rodam no navegador, sem instalar nada. Ele está disponível em <https://luizedsilva.github.io/jswi/>, e o código-fonte, em <https://github.com/luizedsilva/jswi>.
+
+## A página do jswi
+
+A página tem o editor à esquerda e, à direita, as abas **Terminal**, **Depuração MVS**, **Código MVS** e **Símbolos**. O seletor **Exemplos…** carrega programas prontos.
+
+## Executar um programa
+
+**▶ Executar** (ou Ctrl+Enter) compila e executa o programa. Os erros de compilação aparecem no terminal, com a linha e a coluna, e a linha fica marcada no editor. Quando o programa executa um `leia`, o terminal espera um valor: digite-o e tecle Enter. Uma mesma linha pode trazer vários valores, separados por espaço.
+
+## Depurar um programa
+
+**🐞 Depurar** executa o programa comando a comando. Um painel ao lado do editor mostra as variáveis em contexto e a pilha de chamadas, e a linha que vai ser executada fica destacada.
+
+- **Próxima ⤵** (F10) executa o comando, sem entrar nas rotinas chamadas;
+- **Entrar ↘** (F11) entra na rotina chamada;
+- **Sair ↗** (Shift+F11) termina a rotina atual;
+- **Continuar ⏵** (F8) segue até o próximo ponto de parada, marcado com um clique na margem do editor.
+
+## A máquina virtual MVS
+
+**Código MVS** mostra as instruções geradas pelo compilador, e **⚙ Depuração MVS** executa o programa instrução a instrução, mostrando os registradores e o conteúdo da Pilha M. A aba **Símbolos** mostra a tabela de símbolos do programa.

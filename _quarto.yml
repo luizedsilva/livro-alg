@@ -1,0 +1,86 @@
+project:
+  type: book
+
+lang: pt-BR
+
+# Na folha de rosto e no site aparece só o ano da publicação.
+date-format: "YYYY"
+
+# O Quarto escreve "Appendix A" no título dos apêndices (HTML e DOCX)
+# mesmo com lang: pt-BR.
+crossref:
+  appendix-title: "Apêndice"
+
+licence: "CC BY-NC-SA 4.0"
+
+number-depth: 2
+
+filters:
+  - simples.lua
+
+# Endereço do jswi (compilador Simples + MVS) carregado pelos blocos executáveis.
+# Para fixar uma versão, use um commit pelo jsDelivr, por exemplo:
+#   jswi-url: "https://cdn.jsdelivr.net/gh/luizedsilva/jswi@<commit>/"
+jswi-url: "https://luizedsilva.github.io/jswi/"
+
+# Realce de sintaxe da linguagem Simples (blocos ```simples```).
+syntax-definitions:
+  - simples.xml
+
+syntax-highlighting: github
+
+book:
+  title: "Algoritmos"
+  subtitle: "Uma abordagem interativa com a linguagem Simples"
+  site-url: https://luizedsilva.github.io/livro-alg/
+  repo-url: https://github.com/luizedsilva/livro-alg
+  repo-actions: [source, issue]
+  author: "Luiz Eduardo da Silva"
+  date: today
+  chapters:
+    - index.qmd               # prefácio (página inicial do site)
+    - part: "Fundamentos"
+      chapters:
+        - chapters/1-algoritmos.qmd
+        - chapters/2-computador-simplificado.qmd
+        - chapters/3-algoritmos-estruturados.qmd
+        - chapters/4-linguagens-programacao.qmd
+    - part: "Itens fundamentais"
+      chapters:
+        - chapters/5-constantes-variaveis.qmd
+        - chapters/6-expressoes.qmd
+        - chapters/7-atribuicao-entrada-saida.qmd
+        - chapters/8-condicao.qmd
+        - chapters/9-repeticao.qmd
+    - part: "Estruturas de dados"
+      chapters:
+        - chapters/10-vetores.qmd
+        - chapters/11-matrizes.qmd
+        - chapters/12-registros.qmd
+    - part: "Modularização e aplicações"
+      chapters:
+        - chapters/13-modularizacao.qmd
+        - chapters/14-ordenacao.qmd
+        - chapters/15-arquivos.qmd
+    - chapters/referencias.qmd
+  appendices:
+    - chapters/a-linguagem-simples.qmd
+    - chapters/b-jswi.qmd
+    - chapters/sobre-o-autor.qmd
+
+bibliography: chapters/referencias.bib
+csl: abnt.csl
+
+format:
+  html:
+    theme:
+      - cosmo
+    css: styles.css
+
+  pdf:
+    documentclass: book
+    geometry: "paperwidth=17cm,paperheight=24cm,margin=2cm"
+    include-in-header: include-in-header.tex
+
+  epub:
+    css: styles.css

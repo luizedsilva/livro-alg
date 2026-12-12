@@ -1,0 +1,61 @@
+# Expressões {#sec-expressoes}
+
+::: {.callout-note title="Objetivos do capítulo"}
+- Escrever expressões aritméticas, lógicas e literais
+- Conhecer a prioridade dos operadores
+- Usar a tabela verdade dos operadores lógicos
+:::
+
+<!-- Base: slides de Algoritmos — Aula6-expressões (expressoes.tex). -->
+
+<!-- A escrever. -->
+
+## Expressões aritméticas
+
+<!-- A escrever. -->
+
+### Funções aritméticas
+
+<!-- A escrever. -->
+
+```{.simples .executavel}
+programa expressoes
+    inteiro a b
+inicio
+    a <- 17
+    b <- 5
+    escreva "a + b = " (a + b)
+    escreva "a div b = " (a div b) "  (divisão inteira)"
+    escreva "a / b = " (a / b) "  (divisão real)"
+    escreva "resto de a por b = " (a - (a div b) * b)
+    escreva "a > b e b > 0: " (a > b e b > 0)
+fimprograma
+```
+
+## Expressões lógicas
+
+<!-- A escrever. -->
+
+### Relações
+
+<!-- A escrever. -->
+
+### Operadores lógicos
+
+<!-- A escrever. -->
+
+### Tabela verdade do e, ou e não
+
+<!-- A escrever. -->
+
+## Prioridade das operações
+
+<!-- A escrever. -->
+
+## Expressões literais
+
+<!-- A escrever. -->
+
+## Exercícios
+
+<!-- A escrever. -->

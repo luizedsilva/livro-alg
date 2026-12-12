@@ -1,0 +1,63 @@
+# Constantes e variáveis {#sec-constantes-variaveis}
+
+::: {.callout-note title="Objetivos do capítulo"}
+- Distinguir constantes numéricas, lógicas e literais
+- Nomear e declarar variáveis
+- Documentar programas com comentários
+:::
+
+<!-- Base: slides de Algoritmos — Aula5-constantes-variaveis (constantes-variaveis.tex). -->
+
+<!-- A escrever. -->
+
+## Constantes
+
+<!-- A escrever. -->
+
+### Constantes numéricas
+
+<!-- A escrever. -->
+
+### Constantes lógicas
+
+<!-- A escrever. -->
+
+### Constantes literais
+
+<!-- A escrever. -->
+
+## Variáveis
+
+<!-- A escrever. -->
+
+### Regras para os nomes
+
+<!-- A escrever. -->
+
+### Declaração de variáveis
+
+<!-- A escrever. -->
+
+```{.simples .executavel}
+programa declaracoes
+    inteiro idade
+    real altura
+    logico aprovado
+    literal nome
+inicio
+    idade <- 19
+    altura <- 1.75
+    aprovado <- V
+    nome <- "Ana"
+    escreva nome " tem " idade " anos e " altura " m de altura."
+    escreva "Aprovada? " aprovado
+fimprograma
+```
+
+## Comentários
+
+<!-- A escrever. -->
+
+## Exercícios
+
+<!-- A escrever. -->
