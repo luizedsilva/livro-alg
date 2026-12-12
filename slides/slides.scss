@@ -1,0 +1,103 @@
+/*-- scss:defaults --*/
+// Cores da capa do livro
+$verde: #1e3a34;
+$verde-2: #284a42;
+$creme: #f3eee3;
+$ouro: #b8924a;
+$ouro-escuro: #8f6b2c;
+
+$body-bg: #ffffff;
+$body-color: #22302c;
+$link-color: #2f6b5c;
+$presentation-heading-color: $verde;
+$presentation-heading-font: "EB Garamond", Georgia, "Times New Roman", serif;
+$presentation-heading-font-weight: 500;
+$presentation-font-size-root: 32px;
+$presentation-h2-font-size: 1.55em;
+$code-block-font-size: 0.72em;
+$code-color: #7a3e10;
+
+/*-- scss:rules --*/
+// Título das aulas: faixa verde, como o painel da capa
+.reveal .quarto-title-block,
+.reveal section#title-slide {
+  text-align: left;
+}
+.reveal #title-slide {
+  background: $verde;
+  color: $creme;
+  padding: 1.2em 1.4em;
+  border-radius: 6px;
+}
+.reveal #title-slide .title {
+  color: $creme;
+  font-size: 2.3em;
+}
+.reveal #title-slide .subtitle {
+  color: $ouro;
+  font-style: italic;
+}
+.reveal #title-slide .quarto-title-author-name,
+.reveal #title-slide .quarto-title-authors {
+  color: $creme;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+}
+
+// fio dourado abaixo do título de cada slide
+.reveal h2 {
+  padding-bottom: 0.15em;
+  border-bottom: 3px solid $ouro;
+  width: fit-content;
+}
+
+// slides de seção (# Título): fundo verde da capa, dado no .qmd com
+// {background-color="#1e3a34"}; o reveal.js marca-os com has-dark-background
+.reveal section.has-dark-background h1 {
+  color: $creme;
+  padding-bottom: 0.2em;
+  border-bottom: 4px solid $ouro;
+  width: fit-content;
+}
+
+.reveal .callout {
+  font-size: 0.85em;
+}
+
+// Editores do jswi: altura fixa, para caber no slide
+.reveal .jsimples {
+  font-size: 18px;
+  margin: 0.4em 0 0.2em;
+  text-align: left;
+}
+.reveal .jsimples-page {
+  height: 430px;
+}
+.reveal .jsimples-page.alto {
+  height: 520px;
+}
+.reveal .jsimples .CodeMirror {
+  font-size: 18px;
+  line-height: 1.35;
+}
+.reveal .jsimples-entrada {
+  font-size: 0.6em;
+  margin: 0.2em 0 0;
+  color: #5c6b66;
+}
+.reveal .jsimples pre {
+  box-shadow: none;
+  width: 100%;
+  margin: 0;
+}
+
+// texto menor para notas de rodapé dentro do slide
+.reveal .nota {
+  font-size: 0.65em;
+  color: #5c6b66;
+}
+
+// rodapé
+.reveal .footer {
+  color: #7a8a85;
+}

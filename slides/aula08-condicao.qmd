@@ -1,0 +1,323 @@
+---
+title: "Estrutura condicional"
+subtitle: "Algoritmos · Aula 8"
+---
+
+## Objetivos da aula
+
+- Usar a estrutura condicional **simples** e a **composta**
+- Construir condições com relações e operadores lógicos
+- **Encadear** estruturas condicionais
+- Testar os programas em **todos os caminhos** e nos **limites**
+
+::: {.nota}
+Material completo: [Capítulo 8 do livro](https://luizedsilva.github.io/livro-alg/chapters/8-condicao.html)
+:::
+
+## Por que decidir?
+
+Até agora, os algoritmos executavam **sempre os mesmos comandos, na mesma ordem**.
+
+Muitos problemas pedem **decisões**:
+
+- se a nota for suficiente, o aluno está **aprovado**;
+- se não for, está **reprovado**.
+
+A **estrutura condicional** escolhe o grupo de ações a executar conforme uma
+**condição**, isto é, uma **expressão lógica**, seja ou não satisfeita.
+
+. . .
+
+É uma das três estruturas básicas da programação estruturada:
+
+**sequência** · **condição** · **repetição**
+
+# Estrutura condicional simples {background-color="#1e3a34"}
+
+## Forma geral
+
+:::: {.columns}
+::: {.column width="45%"}
+```pseudocodigo
+se condição
+    então sequência-de-comandos
+fim-se
+```
+:::
+::: {.column width="55%"}
+- A condição é avaliada:
+  - **verdadeira**: a sequência é executada;
+  - **falsa**: a sequência é ignorada.
+- Nos dois casos, a execução continua depois do **fim-se**.
+:::
+::::
+
+. . .
+
+```pseudocodigo
+algoritmo
+    declare A, B, C numérico
+    leia A, B, C
+    se A + B < C
+        então escreva "Mensagem"
+    fim-se
+fim-algoritmo
+```
+
+::: {.nota}
+O **recuo** não muda o significado, mas mostra o que está dentro da estrutura.
+:::
+
+## Na linguagem Simples
+
+`se` ... `entao` ... `senao` ... `fimse`: o `senao` é **obrigatório**, mas pode ficar **vazio**.
+
+```{.simples .executavel entrada="2 3 10"}
+programa mensagem
+    inteiro a b c
+inicio
+    leia a
+    leia b
+    leia c
+    se a + b < c entao
+        escreva "A soma de a e b é menor que c"
+    senao
+    fimse
+    escreva "Fim do programa"
+fimprograma
+```
+
+::: {.nota}
+Execute com `2 3 10` e com `5 6 10`: nos dois casos o programa continua depois do `fimse`.
+:::
+
+# Estrutura condicional composta {background-color="#1e3a34"}
+
+## Forma geral
+
+:::: {.columns}
+::: {.column width="48%"}
+```pseudocodigo
+se condição
+    então sequência-de-comandos-A
+    senão sequência-de-comandos-B
+fim-se
+```
+
+- **verdadeira**: executa a sequência **A**
+- **falsa**: executa a sequência **B**
+- **Exatamente uma** das duas é executada, nunca as duas.
+:::
+::: {.column width="52%"}
+::: {.fragment}
+```pseudocodigo
+algoritmo
+    declare A, B, X, Y numérico
+    leia A, B
+    se A = B
+        então X ← 1,5
+              Y ← 2,5
+        senão X ← -1,5
+              Y ← -2,5
+    fim-se
+    escreva X, Y
+fim-algoritmo
+```
+:::
+:::
+::::
+
+## Composta em Simples
+
+A Simples não tem o menos unário: os negativos são escritos como `0 - 1,5`.
+
+```{.simples .executavel entrada="4 4"}
+programa composta
+    real a b x y
+inicio
+    leia a
+    leia b
+    se a = b entao
+        x <- 1,5
+        y <- 2,5
+    senao
+        x <- 0 - 1,5
+        y <- 0 - 2,5
+    fimse
+    escreva x " " y
+fimprograma
+```
+
+## O maior de dois
+
+```{.simples .executavel entrada="7 12"}
+programa maior
+    inteiro a b
+inicio
+    leia a
+    leia b
+    se a > b entao
+        escreva "O maior é " a
+    senao
+        escreva "O maior é " b
+    fimse
+fimprograma
+```
+
+::: {.nota}
+Use **🐞 Depurar** e avance com **Próxima**: a linha destacada mostra qual sequência é executada.
+:::
+
+## Par ou ímpar
+
+Um número é **par** quando o resto da divisão por 2, `n - (n div 2) * 2`, é zero.
+
+```{.simples .executavel entrada="7"}
+programa parimpar
+    inteiro n
+inicio
+    escreva "Digite um número inteiro:"
+    leia n
+    se n - (n div 2) * 2 = 0 entao
+        escreva n " é par"
+    senao
+        escreva n " é ímpar"
+    fimse
+fimprograma
+```
+
+# Condições compostas {background-color="#1e3a34"}
+
+## Operadores lógicos na condição
+
+A condição pode usar **e**, **ou** e **não**. Para $N$ entre 1 e 10, inclusive:
+
+| **se** $N \geq 1$ **e** $N \leq 10$
+|     **então** **escreva** "Obrigado"
+|     **senão** **escreva** "Valor inválido"
+| **fim-se**
+
+. . .
+
+A Simples não tem $\geq$ nem $\leq$: use `nao` com parênteses.
+
+| Pseudocódigo | Simples        |
+|:------------:|:--------------:|
+| $N \geq 1$   | `nao (n < 1)`  |
+| $N \leq 10$  | `nao (n > 10)` |
+| $N \neq 0$   | `nao (n = 0)`  |
+
+## Entre 1 e 10
+
+```{.simples .executavel entrada="5"}
+programa intervalo
+    inteiro n
+inicio
+    escreva "Digite um número de 1 a 10:"
+    leia n
+    se nao (n < 1) e nao (n > 10) entao
+        escreva "Obrigado, " n " está no intervalo"
+    senao
+        escreva "Valor inválido: " n " não está entre 1 e 10"
+    fimse
+fimprograma
+```
+
+::: {.callout-tip title="Teste os limites"}
+Experimente **1** e **10** e os valores logo fora, **0** e **11**: os erros nas
+condições costumam aparecer justamente nos limites.
+:::
+
+# Estruturas encadeadas {background-color="#1e3a34"}
+
+## Mais de duas possibilidades
+
+Dentro de uma estrutura condicional pode haver **outra** estrutura condicional.
+
+:::: {.columns}
+::: {.column width="55%"}
+```pseudocodigo
+algoritmo
+    declare X numérico
+    leia X
+    se X > 0
+        então escreva "positivo"
+        senão se X < 0
+                  então escreva "negativo"
+                  senão escreva "zero"
+              fim-se
+    fim-se
+fim-algoritmo
+```
+:::
+::: {.column width="45%"}
+- A segunda estrutura só é executada quando $X$ **não** é positivo.
+- Cada **se** tem o seu **fim-se**.
+- Três possibilidades, **duas** condições: a terceira é o que sobra.
+:::
+::::
+
+## Positivo, negativo ou zero
+
+```{.simples .executavel entrada="-2" .alto}
+programa sinal
+    real x
+inicio
+    escreva "Digite um número:"
+    leia x
+    se x > 0 entao
+        escreva x " é positivo"
+    senao
+        se x < 0 entao
+            escreva x " é negativo"
+        senao
+            escreva "o número é zero"
+        fimse
+    fimse
+fimprograma
+```
+
+::: {.nota}
+Teste **todos os caminhos**: um positivo, um negativo e o zero.
+:::
+
+## Encadeadas ou três simples?
+
+Também daria para escrever **três** estruturas simples, uma depois da outra:
+
+$X > 0$  ·  $X < 0$  ·  $X = 0$
+
+- O resultado seria o mesmo...
+- ...mas as três condições seriam **sempre** avaliadas.
+
+. . .
+
+Com as estruturas **encadeadas**, cada condição só é avaliada **quando é necessária**.
+
+## Exercícios
+
+1. Leia três valores inteiros e escreva o **menor** deles.
+2. Dados $X$, $Y$ e $Z$, verifique se podem ser os lados de um **triângulo** (cada lado
+   menor que a soma dos outros dois) e, se puderem, se ele é equilátero, isósceles ou
+   escaleno.
+3. Leia a nota de um aluno (0 a 10) e escreva **aprovado** (nota ≥ 6), **reprovado**
+   ou **nota inválida**. Teste 0, 6 e 10 e os valores logo fora deles.
+4. Leia os coeficientes $A$, $B$ e $C$ de uma equação do 2º grau e diga se ela tem
+   **raízes reais** ($B^2 - 4AC \geq 0$).
+
+::: {.nota}
+Escreva os algoritmos em Simples e execute-os com dados que passem por todos os caminhos.
+:::
+
+## Experimente aqui
+
+```{.simples .executavel .alto}
+programa exercicio
+    inteiro a b c
+inicio
+    leia a
+    leia b
+    leia c
+    escreva "Complete o programa"
+fimprograma
+```

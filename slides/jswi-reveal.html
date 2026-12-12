@@ -1,0 +1,23 @@
+<script>
+// O CodeMirror não se desenha num slide escondido: ao mostrar um slide, os
+// editores do jswi que ele contém são redesenhados.
+(function () {
+  function atualiza(slide) {
+    if (!slide) return;
+    setTimeout(function () {
+      slide.querySelectorAll(".CodeMirror").forEach(function (e) {
+        if (e.CodeMirror) e.CodeMirror.refresh();
+      });
+    }, 0);
+  }
+  // espera o reveal.js ficar pronto (ele é iniciado depois deste script)
+  function liga() {
+    if (!window.Reveal || !Reveal.isReady || !Reveal.isReady()) return setTimeout(liga, 100);
+    Reveal.on("slidechanged", function (ev) { atualiza(ev.currentSlide); });
+    Reveal.on("fragmentshown", function () { atualiza(Reveal.getCurrentSlide()); });
+    Reveal.on("resize", function () { atualiza(Reveal.getCurrentSlide()); });
+    atualiza(Reveal.getCurrentSlide());
+  }
+  document.addEventListener("DOMContentLoaded", liga);
+})();
+</script>

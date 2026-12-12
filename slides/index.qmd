@@ -1,0 +1,20 @@
+---
+title: "Algoritmos: slides das aulas"
+subtitle: "Uma abordagem interativa com a linguagem Simples"
+format:
+  html:
+    theme: cosmo
+    toc: false
+---
+
+Slides das aulas de **Algoritmos**, feitos a partir do
+[livro](https://luizedsilva.github.io/livro-alg/). Os programas em Simples podem ser
+executados e depurados nos próprios slides, com o
+[jswi](https://luizedsilva.github.io/jswi/).
+
+Nos slides, tecle **F** para tela cheia, **S** para as notas do apresentador e
+**Esc** para a visão geral.
+
+| Aula | Tema | Capítulo do livro |
+|:----:|------|-------------------|
+| 8 | [Estrutura condicional](aula08-condicao.html) | [Capítulo 8](https://luizedsilva.github.io/livro-alg/chapters/8-condicao.html) |

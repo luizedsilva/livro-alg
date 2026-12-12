@@ -1,0 +1,42 @@
+# Slides das aulas de Algoritmos (Quarto + reveal.js), feitos a partir do livro.
+#
+# Gerar:      quarto render slides         (saída em slides/_site)
+# Publicar:   o workflow do livro copia slides/_site para _book/slides
+project:
+  type: default
+  output-dir: _site
+
+lang: pt-BR
+
+# Os mesmos filtro e definições de sintaxe do livro: os blocos
+# {.simples .executavel} viram editores do jswi.
+filters:
+  - ../simples.lua
+
+jswi-url: "https://luizedsilva.github.io/jswi/"
+# Nos slides, editor e terminal ficam lado a lado.
+jswi-layout: page
+
+syntax-definitions:
+  - ../simples.xml
+  - ../pseudocodigo.xml
+
+syntax-highlighting: github
+
+author: "Luiz Eduardo da Silva"
+
+format:
+  revealjs:
+    theme: [default, slides.scss]
+    width: 1280
+    height: 720
+    margin: 0.06
+    slide-number: c/t
+    hash: true
+    footer: "Algoritmos · Luiz Eduardo da Silva"
+    menu: true
+    transition: none
+    code-overflow: wrap
+    code-line-numbers: false
+    link-external-newwindow: true
+    include-after-body: jswi-reveal.html
