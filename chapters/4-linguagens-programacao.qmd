@@ -8,35 +8,267 @@
 
 <!-- Base: slides de Algoritmos — Aula4-Linguagens-programação (linguagens-programacao.tex). -->
 
-<!-- A escrever. -->
+Para que o computador execute um algoritmo, é preciso transcrever, isto é, traduzir,
+os seus comandos para uma linguagem que o computador entenda. Como vimos no
+@sec-computador, a única linguagem que o processador entende diretamente é a
+**linguagem de máquina**, formada por instruções e dados em código binário, zeros e
+uns.
+
+Escrever programas em linguagem de máquina é lento, cansativo e muito sujeito a
+erros. Por isso, em vez de usar a linguagem de máquina diretamente, usamos
+**linguagens de programação**: linguagens artificiais, com regras precisas, mais
+próximas da forma como descrevemos os algoritmos, que são traduzidas para a linguagem
+de máquina por outros programas.
 
 ## Pequeno histórico
 
-<!-- A escrever. -->
+No início, os computadores eram programados diretamente em linguagem de máquina, ou
+nem isso. No ENIAC, um dos primeiros computadores eletrônicos, terminado em 1946 na
+Universidade da Pensilvânia, nos Estados Unidos, a programação era feita ligando cabos
+em painéis e posicionando chaves: mudar de programa significava refazer as ligações,
+um trabalho que podia levar dias.
+
+Depois surgiram as **linguagens simbólicas**, ou **linguagens de montagem**
+(*assembly*). Nelas, cada instrução de máquina é escrita com um nome curto, chamado
+**mnemônico**, como `ADD` para somar ou `MOV` para mover um valor, e os endereços de
+memória podem ter nomes. Um programa chamado **montador** (*assembler*) traduz cada
+instrução simbólica na instrução de máquina correspondente. As linguagens de montagem
+facilitaram muito a programação, mas continuaram presas ao processador: cada tipo de
+processador tem as suas instruções, e um programa escrito para um não funciona em
+outro.
+
+Em 1957, uma equipe da IBM liderada por John Backus lançou a linguagem **FORTRAN**
+(*FORmula TRANslation*), voltada para aplicações científicas. Com ela surgiu o
+**compilador**: um programa que traduz um programa inteiro, escrito numa linguagem
+próxima da notação matemática, para a linguagem de máquina. Pela primeira vez, um
+programa podia ser escrito sem conhecer as instruções do processador, e o mesmo
+programa podia ser compilado para computadores diferentes.
 
 ### As primeiras programadoras
 
-<!-- A escrever. -->
+A programação do ENIAC foi feita por seis matemáticas: Kathleen McNulty, Jean
+Jennings, Betty Snyder, Marlyn Wescoff, Frances Bilas e Ruth Lichterman. Sem manuais
+nem linguagens de programação, elas estudaram os diagramas da máquina para descobrir
+como programá-la, e desenvolveram técnicas, como a divisão do programa em partes, que
+ainda hoje fazem parte do trabalho de quem programa. Durante décadas, o seu trabalho
+foi pouco reconhecido: nas fotografias da época, muitas vezes elas apareciam sem os
+seus nomes.
+
+Outras mulheres também estão na origem da programação. A matemática inglesa **Ada
+Lovelace** escreveu, em 1843, um algoritmo para a máquina analítica de Charles
+Babbage, um computador mecânico que nunca chegou a ser construído; ela é considerada
+a primeira programadora da história. E a almirante americana **Grace Hopper** criou,
+na década de 1950, um dos primeiros compiladores e influenciou a criação da linguagem
+COBOL.
 
 ### Genealogia das linguagens
 
-<!-- A escrever. -->
+A partir do FORTRAN, surgiram centenas de linguagens de programação. A
+@tbl-linguagens mostra algumas das mais importantes.
+
+| Ano  | Linguagem  | Finalidade original                                          |
+|:----:|------------|--------------------------------------------------------------|
+| 1957 | FORTRAN    | aplicações científicas                                       |
+| 1958 | LISP       | processamento de listas e inteligência artificial            |
+| 1959 | COBOL      | aplicações comerciais (*COmmon Business Oriented Language*)  |
+| 1960 | ALGOL      | descrição de algoritmos (*ALGOrithmic Language*)             |
+| 1964 | PL/I       | uso geral, científico e comercial (*Programming Language One*) |
+| 1964 | BASIC      | ensino (*Beginner's All-purpose Symbolic Instruction Code*)  |
+| 1966 | APL        | programação interativa, com notação matemática               |
+| 1967 | LOGO       | ensino de programação para crianças                          |
+| 1970 | Pascal     | ensino de programação estruturada                            |
+| 1972 | C          | programação de sistemas (o sistema operacional Unix)         |
+| 1972 | Prolog     | programação em lógica e inteligência artificial              |
+| 1980 | Smalltalk  | programação orientada a objetos                              |
+| 1983 | Ada        | uso geral, em sistemas militares e de alta confiabilidade    |
+| 1985 | C++        | C com orientação a objetos                                   |
+| 1991 | Python     | uso geral, com ênfase na clareza                             |
+| 1993 | Lua        | linguagem embutida em outros programas                       |
+| 1995 | Java       | uso geral, independente de plataforma, para a Internet       |
+| 1995 | JavaScript | programas que executam nas páginas da web                    |
+| 1995 | PHP        | páginas da web geradas pelo servidor                         |
+| 2000 | C#         | uso geral, na plataforma .NET                                |
+| 2015 | Rust       | programação de sistemas com segurança no uso da memória      |
+
+: Algumas linguagens de programação, com o ano em que surgiram. {#tbl-linguagens}
+
+As linguagens não surgem do nada: cada uma herda ideias das anteriores, formando uma
+espécie de árvore genealógica. Alguns exemplos:
+
+- O ALGOL introduziu a organização do programa em blocos e as estruturas de controle
+  do @sec-estruturados. Dele descendem, direta ou indiretamente, quase todas as
+  linguagens modernas.
+- O **Pascal**, criado pelo suíço Niklaus Wirth a partir do ALGOL e batizado em
+  homenagem ao matemático francês Blaise Pascal, foi feito para ensinar programação
+  estruturada. Dele vieram o Modula-2 e o Object Pascal.
+- A linha BCPL, B, **C** levou ao C++, que acrescentou ao C a orientação a objetos e
+  influenciou, por sua vez, o **Java** e o **C#**.
+- A linguagem **Ada**, encomendada pelo Departamento de Defesa dos Estados Unidos,
+  recebeu esse nome em homenagem a Ada Lovelace.
+- O **Smalltalk** consolidou a programação orientada a objetos, que influenciou
+  linguagens como Objective-C, C++, Java e Python.
+- O **Lua** foi criado no Brasil, na PUC-Rio, e é usado no mundo todo, principalmente
+  em jogos e como linguagem de extensão de outros programas.
 
 ## Compilação
 
-<!-- A escrever. -->
+Um **compilador** traduz um programa escrito numa linguagem de programação, o
+**programa-fonte**, para um programa equivalente em linguagem de máquina, o
+**programa-objeto** ou **executável**. Depois de compilado, o programa pode ser
+executado muitas vezes, sem precisar ser traduzido de novo.
+
+A @fig-compila mostra as etapas da compilação de um pequeno programa na linguagem C,
+que soma os números de 0 a 100. À esquerda está o programa-fonte; no meio, o mesmo
+programa traduzido para a linguagem de montagem do processador; à direita, o
+programa em binário, pronto para ser executado. Repare como as poucas linhas do
+programa em C se transformam em dezenas de instruções de montagem e em milhares de
+bits.
+
+![A compilação de um programa em C: o programa-fonte, o programa em linguagem de montagem e o programa em binário.](images/compila.png){#fig-compila width=100%}
+
+Há outra forma de executar um programa escrito numa linguagem de programação: o
+**interpretador**. Em vez de traduzir o programa inteiro antes de executá-lo, o
+interpretador traduz e executa um comando de cada vez. Comparando:
+
+- o programa **compilado** executa mais rápido, porque a tradução é feita uma única
+  vez, antes da execução; mas, a cada alteração, o programa precisa ser compilado de
+  novo;
+- o programa **interpretado** pode ser executado logo depois de escrito, e os erros
+  aparecem no momento em que o comando é executado; mas a execução é mais lenta,
+  porque a tradução é feita durante a execução.
+
+Muitas linguagens combinam as duas técnicas. Em Java, por exemplo, o compilador traduz
+o programa para as instruções de uma **máquina virtual**, que não existe como
+circuito, apenas como programa; um interpretador executa essas instruções em qualquer
+computador. Como veremos adiante, a linguagem Simples, usada neste livro, funciona da
+mesma forma.
 
 ## Qual linguagem escolher
 
-<!-- A escrever. -->
+Com tantas linguagens, qual escolher para resolver um problema? A escolha:
+
+- depende da existência de um **compilador** ou de um **interpretador** da linguagem
+  para o computador em que o programa vai executar;
+- depende do **problema** a ser resolvido: algumas linguagens são mais adequadas para
+  cálculos científicos, outras para páginas da web, outras para sistemas embarcados;
+- depende da **habilidade** do programador, ou da equipe, com a linguagem;
+- antes de tudo, depende do desenvolvimento do **algoritmo** adequado.
+
+O último item é o mais importante. A linguagem é apenas a forma de escrever o
+algoritmo para o computador; quem sabe construir algoritmos aprende uma nova
+linguagem com facilidade, mas quem só conhece uma linguagem, sem saber construir
+algoritmos, não consegue resolver problemas em nenhuma.
 
 ### Exemplos de código
 
-<!-- A escrever. -->
+O primeiro programa que se escreve numa linguagem nova costuma ser o que escreve a
+mensagem "Olá, mundo!" (*Hello, world!*). Ele é pequeno, mas mostra a estrutura mínima
+de um programa na linguagem e como se produz uma saída. A seguir, o mesmo programa em
+algumas das linguagens da @tbl-linguagens.
+
+**Linguagem de montagem** (processadores x86, sistema Linux). Cada linha é uma
+instrução do processador. Para escrever a mensagem, o programa coloca os argumentos
+em registradores do processador e pede ao sistema operacional que escreva:
+
+```nasm
+section .data
+    msg db "Olá, mundo!", 10     ; a mensagem, seguida de uma quebra de linha
+    tam equ $ - msg               ; o tamanho da mensagem, em bytes
+section .text
+    global _start
+_start:
+    mov eax, 4                    ; chamada do sistema: escrever
+    mov ebx, 1                    ; na saída padrão (a tela)
+    mov ecx, msg                  ; o endereço da mensagem
+    mov edx, tam                  ; o seu tamanho
+    int 0x80                      ; chama o sistema operacional
+    mov eax, 1                    ; chamada do sistema: terminar
+    xor ebx, ebx                  ; com código 0 (sucesso)
+    int 0x80
+```
+
+**FORTRAN**:
+
+```fortranfree
+program ola
+    ! Esta linha é um comentário: o compilador a ignora
+    print *, 'Olá, mundo!'
+end program ola
+```
+
+**COBOL**, com as suas "divisões":
+
+```
+IDENTIFICATION DIVISION.
+PROGRAM-ID. OLA.
+PROCEDURE DIVISION.
+    DISPLAY 'Olá, mundo!'.
+    STOP RUN.
+```
+
+**BASIC**, com as linhas numeradas:
+
+```
+10 PRINT "Olá, mundo!"
+20 END
+```
+
+**Pascal**:
+
+```pascal
+program ola;
+begin
+    writeln('Olá, mundo!');
+end.
+```
+
+**C**:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    printf("Olá, mundo!\n");
+    return 0;
+}
+```
+
+**Prolog**:
+
+```prolog
+:- initialization(main).
+main :- writeln('Olá, mundo!').
+```
+
+**Java**:
+
+```java
+class Ola {
+    public static void main(String[] args) {
+        System.out.println("Olá, mundo!");
+    }
+}
+```
+
+**Python** e **Lua**, iguais neste caso:
+
+```python
+print("Olá, mundo!")
+```
+
+Compare a linguagem de montagem com as outras: oito instruções, que dependem do
+processador e do sistema operacional, contra uma única linha em Python. Repare
+também que, em quase todas as linguagens, o programa tem um início e um fim bem
+marcados (`program … end`, `begin … end.`, as chaves `{ … }` do C e do Java) e um
+comando para escrever (`print`, `DISPLAY`, `writeln`, `printf`).
 
 ## A linguagem Simples
 
-<!-- A escrever. -->
+Neste livro, os algoritmos serão escritos na linguagem **Simples**, uma linguagem
+pequena, criada para o ensino de programação, cujas palavras-chave estão em
+português: `programa`, `inicio`, `leia`, `escreva`, `se`, `entao`, `senao`,
+`enquanto`, `faca`… O "Olá, mundo!" em Simples é assim:
 
 ```{.simples .executavel}
 programa ola
@@ -44,3 +276,59 @@ inicio
     escreva "Olá, mundo!"
 fimprograma
 ```
+
+O programa começa com a palavra `programa`, seguida do seu nome, e termina com
+`fimprograma`. Entre `inicio` e `fimprograma` ficam os comandos, executados um depois
+do outro, como na estrutura sequencial do @sec-algoritmos. O comando `escreva`
+escreve o texto entre aspas.
+
+Os programas em Simples são executados pelo **jswi**, que funciona dentro do
+navegador. O jswi tem duas partes, como o Java:
+
+- um **compilador**, que traduz o programa em Simples para as instruções da **MVS**,
+  a máquina virtual da linguagem Simples, parecida com o computador simplificado do
+  @sec-computador;
+- um **interpretador** da MVS, que executa essas instruções.
+
+Para o programa acima, o compilador gera quatro instruções da MVS:
+
+```
+      INPP                   inicia o programa
+      CRCT  "Olá, mundo!"    carrega a constante (o texto)
+      ESCR                   escreve o valor carregado
+      FIMP                   termina o programa
+```
+
+::: {.content-visible when-format="html"}
+No editor acima, clique em **▶ Executar** para compilar e executar o programa, e em
+**Código MVS** para ver as instruções geradas. Experimente também alterar a mensagem,
+ou acrescentar um segundo comando `escreva`, e executar de novo. Se o programa tiver
+um erro, como uma aspa sem par, o compilador indica a linha e a coluna do erro.
+:::
+
+::: {.content-visible unless-format="html"}
+Na versão HTML deste livro, o programa pode ser editado e executado diretamente na
+página, e as instruções da MVS podem ser vistas e executadas uma a uma.
+:::
+
+A partir do próximo capítulo, estudaremos os itens fundamentais da linguagem: as
+constantes e as variáveis, as expressões, a atribuição, a entrada e a saída e as
+estruturas de condição e de repetição. A descrição completa da linguagem Simples está
+no @sec-linguagem-simples, e a do jswi, no @sec-jswi.
+
+## Exercícios
+
+1. Qual é a diferença entre a linguagem de máquina, uma linguagem de montagem e uma
+   linguagem de programação como o Pascal ou o C?
+2. Explique a diferença entre um compilador e um interpretador. Cite uma vantagem de
+   cada um.
+3. Pesquise e escreva um parágrafo sobre uma das programadoras do ENIAC, sobre Ada
+   Lovelace ou sobre Grace Hopper.
+4. Escolha uma linguagem da @tbl-linguagens que não apareceu nos exemplos de código e
+   pesquise como é o "Olá, mundo!" nessa linguagem.
+5. Altere o programa em Simples para escrever o seu nome numa linha e o nome do seu
+   curso na linha seguinte. Quantas instruções da MVS são geradas? Confira em
+   **Código MVS**.
+6. Retire a última aspa do programa em Simples e execute-o. Qual é a mensagem de erro?
+   Em que etapa o erro foi encontrado: na compilação ou na execução?
+7. Por que a escolha do algoritmo é mais importante que a escolha da linguagem?
