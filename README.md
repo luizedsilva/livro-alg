@@ -9,6 +9,7 @@ máquina virtual MVS no navegador). No PDF e no EPUB, os mesmos programas aparec
 realce de sintaxe.
 
 - Versão online: <https://luizedsilva.github.io/livro-alg/>
+- Slides das aulas: <https://luizedsilva.github.io/livro-alg/slides/>
 - jswi: <https://github.com/luizedsilva/jswi>
 
 ## Organização
@@ -21,7 +22,8 @@ realce de sintaxe.
 | `simples.lua` | Filtro que transforma os blocos `{.simples .executavel}` em programas executáveis (HTML). |
 | `simples.xml` | Realce de sintaxe da linguagem Simples (PDF, EPUB e HTML). |
 | `styles.css`, `include-in-header.tex` | Estilos do HTML/EPUB e do PDF. |
-| `.github/workflows/publish.yml` | Publica o HTML no GitHub Pages a cada push na branch `main`. |
+| `slides/` | Slides das aulas (reveal.js), um projeto Quarto à parte; veja [Slides das aulas](#slides-das-aulas). |
+| `.github/workflows/publish.yml` | Publica o HTML e os slides no GitHub Pages a cada push na branch `main`. |
 
 Cada capítulo traz, num comentário, a aula dos slides em que se baseia
 (`Algoritmos/Material/Aulas`). As partes ainda não escritas estão marcadas com `<!-- A escrever. -->`.
@@ -68,6 +70,41 @@ quarto render --to pdf    # só um formato
 ```
 
 O PDF precisa de uma distribuição LaTeX (por exemplo, `quarto install tinytex`).
+
+## Slides das aulas
+
+A pasta `slides/` tem os slides das 15 aulas, um arquivo por aula (`aula01-algoritmos.qmd` …
+`aula15-arquivos.qmd`), feitos a partir dos capítulos do livro. É um projeto Quarto separado,
+no formato [reveal.js](https://quarto.org/docs/presentations/revealjs/) (HTML), com os mesmos
+programas executáveis do livro.
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| `slides/_quarto.yml` | Configuração: tamanho do slide (1280×720), tema, rodapé, filtro `../simples.lua` e endereço do jswi. |
+| `slides/index.qmd` | Página inicial, com a lista das aulas e os links para os capítulos. |
+| `slides/slides.scss` | Tema: cores da capa, títulos e tamanho dos editores. |
+| `slides/jswi-reveal.html` | Redesenha os editores ao trocar de slide e corrige a posição do cursor quando o slide é ampliado ou reduzido. |
+| `slides/images` | Link para `chapters/images`: os slides usam as figuras do livro. |
+
+Para gerar, rode os comandos **na pasta do livro** (`livro-alg`), não dentro de `slides/`:
+
+```bash
+quarto render slides                # todas as aulas em slides/_site/
+quarto render slides/aula08-condicao.qmd   # só uma aula
+quarto preview slides               # com atualização automática
+```
+
+Para abrir sem o preview, use `xdg-open slides/_site/index.html`. Na apresentação, `F` põe em tela
+cheia, `S` abre as notas do apresentador e `M` abre o menu com a lista dos slides.
+
+Nos slides, o editor fica ao lado do terminal (`jswi-layout: page` em `slides/_quarto.yml`). Um
+programa longo pode usar a classe `.alto`, que deixa o editor mais alto:
+```` ```{.simples .executavel .alto entrada="..."} ````. Para uma aula nova, copie uma das existentes:
+cada uma começa com os objetivos e termina com *Exercícios* e *Experimente aqui*. Os slides de
+seção usam `# Título {background-color="#1e3a34"}`.
+
+No GitHub, o workflow gera os slides depois do livro e os copia para `_book/slides`; por isso eles
+ficam em `…/livro-alg/slides/`.
 
 ## Licença
 
