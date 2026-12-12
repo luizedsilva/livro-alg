@@ -8,11 +8,248 @@
 
 <!-- Base: slides de Algoritmos — Aula9-repeticao (repeticao.tex). -->
 
-<!-- A escrever. -->
+Com as estruturas sequencial e condicional, cada comando de um algoritmo é executado
+no máximo uma vez. Muitos problemas, porém, pedem que as mesmas ações sejam feitas
+várias vezes: calcular a média de cada aluno de uma turma, escrever uma tabuada, ler
+valores até que o usuário indique que terminou. A **estrutura de repetição** permite
+que uma sequência de comandos seja executada repetidamente, até que uma determinada
+**condição de interrupção** seja satisfeita. Ela é a terceira estrutura básica da
+programação estruturada, que vimos no @sec-algoritmos.
+
+No pseudocódigo, como em @farrer1999, as palavras-chave **repita** e **fim-repita**
+delimitam a estrutura de repetição, e o comando **interrompa** encerra a repetição:
+quando ele é executado, o algoritmo pula para o comando que vem depois do
+**fim-repita**. O **interrompa** fica dentro de uma estrutura condicional, que testa
+a condição de interrupção. Conforme o lugar do teste, há três formas de repetição:
+com a condição no início, no meio ou no fim.
+
+Cada execução da sequência de comandos repetidos é chamada de **iteração**, ou, mais
+informalmente, de **volta** da repetição.
 
 ## Condição no início
 
-<!-- A escrever. -->
+Na repetição com a **condição no início**, o teste é o primeiro comando da
+repetição:
+
+```pseudocodigo
+repita
+    se condição
+        então interrompa
+    fim-se
+    sequência-de-comandos
+fim-repita
+```
+
+A sequência de comandos é executada repetidas vezes, até que a condição seja
+verdadeira e interrompa a repetição; então, o próximo comando executado é o que vem
+logo depois do **fim-repita**. Como o teste é feito no início, se a condição já for
+verdadeira na primeira avaliação, a sequência de comandos **não é executada nenhuma
+vez**.
+
+O algoritmo a seguir lê um número e escreve uma contagem regressiva, do número lido
+até zero.
+
+```pseudocodigo
+algoritmo
+    declare A numérico
+    leia A
+    repita
+        se A < 0
+            então interrompa
+        fim-se
+        escreva A
+        A ← A - 1
+    fim-repita
+    escreva "Fim da repetição"
+fim-algoritmo
+```
+
+Para entender uma repetição, é útil **simular** a execução, anotando os valores das
+variáveis a cada volta. Se o valor lido for 3, a simulação é a da
+@tbl-simulacao.
+
+| Volta | $A$ no início | $A < 0$? | Escreve | $A$ no fim |
+|:-----:|:-------------:|:--------:|:-------:|:----------:|
+| 1     | 3             | falso    | 3       | 2          |
+| 2     | 2             | falso    | 2       | 1          |
+| 3     | 1             | falso    | 1       | 0          |
+| 4     | 0             | falso    | 0       | −1         |
+| 5     | −1            | verdadeiro | —     | —          |
+
+: Simulação do algoritmo com a condição no início, para $A = 3$. {#tbl-simulacao}
+
+Na quinta volta, a condição é verdadeira, a repetição é interrompida e o algoritmo
+escreve "Fim da repetição". Se o valor lido for negativo, a condição é verdadeira já
+na primeira avaliação, e nada é escrito antes de "Fim da repetição".
+
+### A estrutura enquanto da linguagem Simples
+
+A linguagem Simples não tem o **repita** nem o **interrompa**. A sua única estrutura
+de repetição é o **enquanto**, que já apareceu nos programas do @sec-algoritmos e do @sec-estruturados:
+
+```simples
+enquanto condição faca
+    comandos
+fimenquanto
+```
+
+Antes de cada volta, a condição é avaliada: se for **verdadeira**, os comandos entre
+`faca` e `fimenquanto` são executados, e a condição é avaliada de novo; se for
+**falsa**, a repetição termina, e a execução continua depois do `fimenquanto`.
+
+O `enquanto` é exatamente a repetição com a condição no início, com uma diferença: a
+condição do `enquanto` diz quando a repetição **continua**, e a do **repita** diz
+quando ela **para**. Para passar de uma forma à outra, basta negar a condição: "repita
+até que $A < 0$" é o mesmo que "enquanto **não** $A < 0$". O exemplo da contagem
+regressiva fica assim:
+
+```{.simples .executavel entrada="3"}
+programa condinicio
+    inteiro a
+inicio
+    leia a
+    enquanto nao (a < 0) faca
+        escreva a
+        a <- a - 1
+    fimenquanto
+    escreva "Fim da repetição"
+fimprograma
+```
+
+::: {.content-visible when-format="html"}
+Use o botão **🐞 Depurar** e avance com **Próxima** para acompanhar a simulação: a cada
+volta, o painel mostra o novo valor de `a`. Depois, execute com um valor negativo.
+:::
+
+## Condição no meio {#sec-condicao-meio}
+
+Na repetição com a **condição no meio**, o teste fica entre duas sequências de
+comandos:
+
+```pseudocodigo
+repita
+    sequência-de-comandos-A
+    se condição
+        então interrompa
+    fim-se
+    sequência-de-comandos-B
+fim-repita
+```
+
+As sequências A e B são executadas repetidas vezes, até que a condição seja
+verdadeira. A sequência A é executada **pelo menos uma vez**, antes do primeiro
+teste. Quando o teste é verdadeiro, a repetição é interrompida, e a sequência B não é
+executada naquela volta. No exemplo da contagem, a escrita passa para antes do teste:
+
+```pseudocodigo
+algoritmo
+    declare A numérico
+    leia A
+    repita
+        escreva A
+        se A < 0
+            então interrompa
+        fim-se
+        A ← A - 1
+    fim-repita
+    escreva "Fim da repetição"
+fim-algoritmo
+```
+
+Agora, com $A = 3$, o algoritmo escreve 3, 2, 1, 0 e também −1, porque o valor é
+escrito antes do teste. Com um valor negativo, o valor é escrito uma vez.
+
+Na linguagem Simples, a repetição com a condição no meio é escrita com o `enquanto`,
+**repetindo** a sequência A: uma vez antes do `enquanto`, para a primeira volta, e uma
+vez no fim do corpo da repetição, depois da sequência B, para as voltas seguintes.
+
+```{.simples .executavel entrada="3"}
+programa meio
+    inteiro a
+inicio
+    leia a
+    escreva a
+    enquanto nao (a < 0) faca
+        a <- a - 1
+        escreva a
+    fimenquanto
+    escreva "Fim da repetição"
+fimprograma
+```
+
+Esse padrão é muito comum na leitura de dados. Quando o número de valores não é
+conhecido de antemão, o usuário indica o fim digitando um valor especial, que não é
+um dado válido, chamado **sentinela** (ou *flag*). A sequência A é a leitura de um
+valor; o teste verifica se o valor é o sentinela; a sequência B processa o valor
+lido. Veremos um exemplo na seção sobre acumuladores.
+
+## Condição no fim
+
+Na repetição com a **condição no fim**, o teste é o último comando da repetição:
+
+```pseudocodigo
+repita
+    sequência-de-comandos
+    se condição
+        então interrompa
+    fim-se
+fim-repita
+```
+
+A sequência de comandos é executada repetidas vezes, até que a condição seja
+verdadeira, e é executada **pelo menos uma vez**, antes do primeiro teste. No
+exemplo da contagem:
+
+```pseudocodigo
+algoritmo
+    declare A numérico
+    leia A
+    repita
+        escreva A
+        A ← A - 1
+        se A < 0
+            então interrompa
+        fim-se
+    fim-repita
+    escreva "Fim da repetição"
+fim-algoritmo
+```
+
+Com $A = 3$, o algoritmo escreve 3, 2, 1 e 0. Com um valor negativo, o valor é escrito
+uma vez, porque a sequência é executada antes do primeiro teste.
+
+Na linguagem Simples, uma forma de escrever a repetição com a condição no fim é usar
+uma variável lógica que guarda o resultado do teste. Ela começa falsa, para garantir
+a primeira volta, e recebe o valor da condição no fim de cada volta.
+
+```{.simples .executavel entrada="3"}
+programa fim
+    inteiro a
+    logico terminou
+inicio
+    leia a
+    terminou <- F
+    enquanto nao terminou faca
+        escreva a
+        a <- a - 1
+        terminou <- a < 0
+    fimenquanto
+    escreva "Fim da repetição"
+fimprograma
+```
+
+Compare os três programas com o mesmo valor de entrada, por exemplo 3 e depois −1, e
+observe as diferenças.
+
+## Contadores e acumuladores
+
+Duas espécies de variáveis aparecem em quase todas as repetições.
+
+Um **contador** é uma variável que conta quantas vezes algo aconteceu: ele começa com
+um valor inicial, geralmente 0 ou 1, e a cada volta é aumentado de um valor
+constante, geralmente 1, com uma atribuição como $I \leftarrow I + 1$. Um contador
+também é usado para controlar uma repetição que deve ser feita um número conhecido de
+vezes, como na tabuada:
 
 ```{.simples .executavel entrada="7"}
 programa tabuada
@@ -27,14 +264,113 @@ inicio
 fimprograma
 ```
 
-## Condição no meio
+Nessa repetição controlada por contador, três comandos precisam estar presentes: a
+**inicialização** do contador ($i \leftarrow 1$), antes da repetição; o **teste**
+($i > 10$), que encerra a repetição; e o **incremento** ($i \leftarrow i + 1$), dentro
+dela. Se o incremento for esquecido, o valor de $i$ nunca muda, a condição de
+interrupção nunca é satisfeita, e a repetição não termina: é a chamada **repetição
+infinita**, ou *loop* infinito, um dos erros mais comuns em programação.
 
-<!-- A escrever. -->
+::: {.content-visible when-format="html"}
+Se um programa entrar em repetição infinita no jswi, use o botão **■ Parar** para
+interromper a execução.
+:::
 
-## Condição no fim
+Um **acumulador** é uma variável que acumula valores: começa com um valor neutro,
+geralmente 0 para somas e 1 para produtos, e a cada volta recebe o seu próprio valor
+somado (ou multiplicado) a um novo valor, com uma atribuição como
+$\mathrm{SOMA} \leftarrow \mathrm{SOMA} + \mathrm{NOTA}$.
 
-<!-- A escrever. -->
+O programa a seguir lê as notas de uma turma e calcula a média. O número de notas não
+é conhecido: o usuário digita uma nota negativa, o sentinela, para indicar o fim. É
+uma repetição com a condição no meio, escrita como na @sec-condicao-meio: a
+leitura aparece antes do `enquanto` e no fim do corpo da repetição. A variável
+`quantidade` é um contador, e `soma` é um acumulador.
+
+```{.simples .executavel entrada="7 8,5 6 7,5 -1"}
+programa media
+    real nota soma
+    inteiro quantidade
+inicio
+    soma <- 0
+    quantidade <- 0
+    escreva "Nota (negativa para terminar):"
+    leia nota
+    enquanto nao (nota < 0) faca
+        soma <- soma + nota
+        quantidade <- quantidade + 1
+        escreva "Nota (negativa para terminar):"
+        leia nota
+    fimenquanto
+    se quantidade > 0 entao
+        escreva "Média das " quantidade " notas: " (soma / quantidade)
+    senao
+        escreva "Nenhuma nota foi digitada"
+    fimse
+fimprograma
+```
+
+O sentinela não entra nos cálculos: ele é testado logo depois de lido, antes de ser
+somado. E a estrutura condicional do fim evita a divisão por zero quando o primeiro
+valor digitado já é o sentinela.
+
+Outro uso frequente da repetição é encontrar o **maior** (ou o menor) de vários
+valores. A ideia é guardar numa variável o maior valor encontrado até o momento:
+o primeiro valor lido é, por enquanto, o maior; depois, cada novo valor é comparado
+com ele e, se for maior, toma o seu lugar.
+
+```{.simples .executavel entrada="5 8 3 12 7 10"}
+programa maior
+    inteiro i n valor maior
+inicio
+    escreva "Quantos valores?"
+    leia n
+    leia valor
+    maior <- valor
+    i <- 2
+    enquanto nao (i > n) faca
+        leia valor
+        se valor > maior entao
+            maior <- valor
+        senao
+        fimse
+        i <- i + 1
+    fimenquanto
+    escreva "O maior valor é " maior
+fimprograma
+```
 
 ## Exercícios
 
-<!-- A escrever. -->
+1. Faça um algoritmo que calcule o fatorial de $N$, representado por $N!$, sendo que
+   o valor de $N$ é lido da unidade de entrada, e que
+   $N! = 1 \times 2 \times 3 \times \cdots \times (N - 1) \times N$ e $0! = 1$.
+2. Num frigorífico existem 90 bois. Cada boi traz no pescoço um cartão com o seu
+   número de identificação e o seu peso. Faça um algoritmo que escreva o número e o
+   peso do boi mais gordo e do boi mais magro. Se houver dois ou mais bois com o mesmo
+   peso, maior que todos os demais, o seu algoritmo escreverá o número de qual deles?
+3. Uma pesquisa sobre características físicas da população de uma região coletou os
+   seguintes dados de cada habitante: sexo (masculino, feminino, não informado), cor
+   dos olhos (azuis, verdes, castanhos), cor dos cabelos (louros, castanhos, pretos)
+   e idade em anos. Para cada habitante foi digitada uma linha com esses dados, e a
+   última linha, que não corresponde a ninguém, tem idade igual a −1. Faça um
+   algoritmo que determine e escreva:
+   a) a maior idade dos habitantes;
+   b) a porcentagem de indivíduos do sexo feminino com idade entre 18 e 35 anos,
+   inclusive, olhos verdes e cabelos louros.
+4. Faça um algoritmo que leia um número indeterminado de linhas, cada uma com a idade
+   de um indivíduo. A última linha, que não entra nos cálculos, tem idade igual a
+   zero. O algoritmo deve calcular e escrever a idade média do grupo.
+5. A conversão de graus Fahrenheit para graus Celsius é dada pela fórmula
+   $C = \frac{5}{9}(F - 32)$. Faça um algoritmo que calcule e escreva uma tabela de
+   graus Celsius em função de graus Fahrenheit, que variam de 50 a 150, de 1 em 1.
+6. Faça um algoritmo que calcule e escreva a soma dos 50 primeiros termos da série
+   $$
+   \frac{1!}{1} - \frac{2!}{3} + \frac{3!}{7} - \frac{4!}{15} + \frac{5!}{31} - \cdots
+   $$
+   Dica: observe como o numerador, o denominador e o sinal de cada termo podem ser
+   calculados a partir do termo anterior.
+7. Simule os três algoritmos da contagem regressiva (condição no início, no meio e no
+   fim) para $A = 0$, montando uma tabela como a @tbl-simulacao para cada um.
+8. Escreva na linguagem Simples os algoritmos dos exercícios 1, 4, 5 e 6 e
+   execute-os.
