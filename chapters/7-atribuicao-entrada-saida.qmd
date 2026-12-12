@@ -133,7 +133,11 @@ do editor mostra o valor de `x` mudando a cada atribuição.
 ## Comandos de entrada e saída
 
 As unidades de **entrada** e de **saída** são os dispositivos que permitem a
-comunicação entre o usuário e o computador. Pelo **teclado**, o dispositivo de
+comunicação entre o usuário e o computador (@fig-entrada-saida).
+
+![Entrada e saída de dados. Ilustração gerada por inteligência artificial.](images/entrada-saida.png){#fig-entrada-saida width=70% fig-alt="Um computador sobre uma mesa, com teclado e mouse. Uma seta azul, com o rótulo Entrada, aponta para o teclado; uma seta verde, com o rótulo Saída, sai da tela."}
+
+Pelo **teclado**, o dispositivo de
 entrada mais comum, o usuário fornece ao programa os dados, que vão para a memória do
 computador. Pelo **monitor**, a tela, o dispositivo de saída mais comum, o computador
 apresenta ao usuário os resultados e outras mensagens. No computador simplificado do
