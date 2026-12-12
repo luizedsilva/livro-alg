@@ -155,20 +155,11 @@ E5: imprima E15
 E6: pare
 ```
 
-No quadro-negro, o programa ocupa os escaninhos de E0 a E6. Os escaninhos E14 e E15
-receberão os valores lidos, e os demais não são usados.
+No quadro-negro (@fig-programa1), o programa ocupa os escaninhos de E0 a E6,
+destacados na figura. Os escaninhos E14 e E15 receberão os valores lidos, e os demais
+não são usados.
 
-| **E0**                      | **E1**                      | **E2**                             | **E3**      |
-|-----------------------------|-----------------------------|------------------------------------|-------------|
-| leia cartão e guarde em E15 | leia cartão e guarde em E14 | se E15 maior que E14 vá para E5    | imprima E14 |
-| **E4**                      | **E5**                      | **E6**                             | **E7**      |
-| vá para E6                  | imprima E15                 | pare                               |             |
-| **E8**                      | **E9**                      | **E10**                            | **E11**     |
-|                             |                             |                                    |             |
-| **E12**                     | **E13**                     | **E14**                            | **E15**     |
-|                             |                             |                                    |             |
-
-: O Programa 1 na memória do computador simplificado. {#tbl-programa1}
+![O Programa 1 na memória do computador simplificado.](images/programa1.png){#fig-programa1 width=80%}
 
 Vamos executar o programa seguindo o ciclo de máquina, com os cartões 4 e 3 na
 bandeja. A @tbl-execucao1 mostra, para cada volta do ciclo, o escaninho anotado na
