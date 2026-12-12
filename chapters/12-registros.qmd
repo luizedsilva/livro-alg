@@ -8,27 +8,103 @@
 
 <!-- Base: slides de Algoritmos — Aula12-registro (registro.tex). -->
 
-<!-- A escrever. -->
+Os vetores e as matrizes dos capítulos anteriores agrupam dados do **mesmo tipo**:
+todas as notas de uma turma, todas as temperaturas de um período. Muitas vezes, porém,
+os dados que queremos agrupar descrevem uma mesma coisa, mas são de tipos diferentes.
+Como nos capítulos anteriores, as definições e a notação seguem @farrer1999.
 
 ## Variáveis compostas heterogêneas
 
-<!-- A escrever. -->
+As **variáveis compostas heterogêneas** são conjuntos de dados **logicamente
+relacionados**, mas de **tipos diferentes**. Um exemplo é a ficha de um funcionário
+de uma empresa, como a da @tbl-ficha.
+
+| Campo         | Valor                                       |
+|---------------|---------------------------------------------|
+| Número        | 22345                                       |
+| Nome          | Joaquim José da Silva Xavier                |
+| Endereço      | Rua Tiradentes, 1500 – Tiradentes, Minas Gerais |
+| Situação      | Normal                                      |
+| Estado civil  | Solteiro                                    |
+| CPF           | 111.111.111-11                              |
+| Salário       | R\$ 2.000,00                                |
+
+: A ficha de um funcionário. {#tbl-ficha}
+
+Os dados da ficha têm tipos diferentes: o nome e o endereço são literais, o salário
+é numérico. Mas todos se referem ao mesmo funcionário, e por isso faz sentido
+tratá-los em conjunto. Outro funcionário teria uma ficha com os mesmos itens, mas com
+valores diferentes.
+
+Cada conjunto de informações de um funcionário pode ser referenciado por um único
+nome, por exemplo $\mathrm{FICHA}$. Essas estruturas são chamadas de **registros**, e
+os seus elementos são chamados de **campos**.
 
 ## Registros
 
-<!-- A escrever. -->
-
 ### Campos
 
-<!-- A escrever. -->
+Entre os campos do registro de um funcionário, podemos citar:
+
+- $\mathrm{NOME}$, do tipo literal;
+- $\mathrm{ESTADOCIVIL}$, do tipo literal;
+- $\mathrm{SALARIO}$, do tipo numérico.
+
+Os registros agrupam variáveis que **não são do mesmo tipo**, mas que guardam alguma
+relação lógica entre si. Cada campo é uma variável como as outras, com o seu nome e o
+seu tipo.
 
 ### Acesso
 
-<!-- A escrever. -->
+Numa variável composta homogênea, como um vetor, os elementos são individualizados
+por **índices**: $\mathrm{NOTA}[3]$. Numa variável composta heterogênea, os elementos
+são individualizados pelo **nome do campo**, escrito depois do nome do registro e
+separado dele por um ponto:
+
+$$
+\mathrm{FICHA.NOME}
+$$
+
+é o campo $\mathrm{NOME}$ do registro $\mathrm{FICHA}$. Assim como um elemento de um
+vetor, um campo pode receber um valor numa atribuição ou num **leia**, e pode
+aparecer em expressões: $\mathrm{FICHA.SALARIO} \leftarrow
+\mathrm{FICHA.SALARIO} * 1{,}1$ dá ao funcionário um aumento de 10%.
 
 ### Declaração
 
-<!-- A escrever. -->
+No pseudocódigo, a forma geral da declaração de uma variável composta heterogênea é
+
+```pseudocodigo
+declare lista-de-identificadores registro (componentes)
+```
+
+em que os **componentes** são as declarações dos campos, com os seus nomes e tipos.
+O registro da ficha do funcionário, por exemplo, é declarado assim:
+
+```pseudocodigo
+declare FICHA registro (NUMERO numérico,
+                        NOME,
+                        ENDERECO,
+                        SITUACAO,
+                        ESTADOCIVIL literal,
+                        SALARIO numérico)
+```
+
+Como nas declarações de variáveis simples, os campos de mesmo tipo podem ser
+listados juntos, separados por vírgulas, antes do tipo: $\mathrm{NOME}$,
+$\mathrm{ENDERECO}$, $\mathrm{SITUACAO}$ e $\mathrm{ESTADOCIVIL}$ são todos literais.
+
+Um campo pode ser, ele mesmo, uma variável composta: um vetor ou outro registro. O
+endereço, por exemplo, poderia ser um registro com a rua, o número e o CEP; e o
+acesso ao número da casa do funcionário seria
+$\mathrm{FICHA.ENDERECO.NUMERO}$.
+
+### Registros na linguagem Simples
+
+Na linguagem Simples, um registro é usado em duas etapas. Primeiro, o **tipo** do
+registro é definido, entre `def` e `fimdef`, com as declarações dos campos e, depois
+do `fimdef`, o nome do tipo. Depois, as variáveis são declaradas com a palavra
+`registro`, o nome do tipo e os nomes das variáveis.
 
 ```{.simples .executavel}
 programa cadastro
@@ -46,10 +122,163 @@ inicio
 fimprograma
 ```
 
+A separação entre o tipo e as variáveis tem uma vantagem: uma vez definido o tipo
+`Pessoa`, podemos declarar quantas variáveis quisermos com ele, todas com os mesmos
+campos. As definições de tipos ficam entre as declarações globais, antes do
+`inicio`, e um tipo deve ser definido antes de ser usado.
+
+Os campos podem ser vetores ou registros de outro tipo já definido. No programa a
+seguir, o funcionário tem um endereço, que é um registro do tipo `Endereco`, e o
+acesso ao número da casa é `f.endereco.numero`. Repare também na atribuição
+`g <- f`: um registro inteiro pode ser copiado para outro do mesmo tipo, campo por
+campo; depois da cópia, `g` é uma variável independente de `f`, e mudar `g` não muda
+`f`.
+
+```{.simples .executavel}
+programa ficha
+    def
+        literal rua
+        inteiro numero
+        literal cep
+    fimdef Endereco
+    def
+        inteiro numero
+        literal nome
+        registro Endereco endereco
+        literal estadocivil
+        real salario
+    fimdef Funcionario
+    registro Funcionario f g
+inicio
+    f.numero <- 22345
+    f.nome <- "Joaquim José da Silva Xavier"
+    f.endereco.rua <- "Rua Tiradentes"
+    f.endereco.numero <- 1500
+    f.endereco.cep <- "36325-000"
+    f.estadocivil <- "solteiro"
+    f.salario <- 2000
+    g <- f
+    g.numero <- 22346
+    g.nome <- "Maria Pereira"
+    g.estadocivil <- "casada"
+    escreva f.numero " - " f.nome ", " f.estadocivil ", R$ " f.salario
+    escreva f.endereco.rua ", " f.endereco.numero " - " f.endereco.cep
+    escreva g.numero " - " g.nome ", " g.estadocivil ", R$ " g.salario
+fimprograma
+```
+
+Os dois registros têm campos chamados `numero`, um em `Funcionario` e outro em
+`Endereco`, mas não há confusão: `f.numero` e `f.endereco.numero` são campos
+diferentes. O CEP é um literal, e não um número, porque não se fazem contas com ele
+e porque ele tem um hífen.
+
+::: {.content-visible when-format="html"}
+No **🐞 Depurar**, os registros aparecem no painel das variáveis com o botão **+**, que
+mostra os seus campos.
+:::
+
 ## Conjunto de registros
 
-<!-- A escrever. -->
+Como os registros de uma empresa costumam ser muitos, um por funcionário ou por
+cliente, é comum termos um **conjunto de registros**, referenciados por um mesmo nome
+e individualizados por índices: um vetor de registros. No pseudocódigo:
+
+```pseudocodigo
+declare CLIENTE registro (NOME, RUA literal, NUMERO, SALDO numérico)
+declare CONTA[1:5] CLIENTE
+```
+
+O registro $\mathrm{CLIENTE}$ descreve os campos, e $\mathrm{CONTA}$ é um vetor de 5
+elementos, em que cada elemento tem os campos de $\mathrm{CLIENTE}$. O nome do terceiro
+cliente é dado pela expressão de acesso
+
+$$
+\mathrm{CONTA}[3].\mathrm{NOME}
+$$
+
+primeiro o índice, que escolhe o registro, depois o campo. Compare com uma matriz de
+5 linhas: as linhas seriam os clientes, mas todas as colunas teriam de ser do mesmo
+tipo. No vetor de registros, cada "coluna" é um campo, com o seu nome e o seu tipo.
+
+Na linguagem Simples, o vetor de registros é declarado com `registro`, o tipo, o nome
+e o tamanho: `registro Cliente conta[4]`; e o acesso é `conta[i].nome`. O programa a
+seguir lê o nome e o saldo de 4 clientes, lista os que têm saldo negativo e calcula o
+saldo total.
+
+```{.simples .executavel entrada="Ana 150 Bruno -30,5 Carla 1200 Davi -10"}
+programa contas
+    def
+        literal nome
+        real saldo
+    fimdef Cliente
+    registro Cliente conta[4]
+    real total
+    inteiro i
+inicio
+    i <- 0
+    enquanto i < 4 faca
+        escreva "Nome do cliente " (i + 1) ":"
+        leia conta[i].nome
+        escreva "Saldo:"
+        leia conta[i].saldo
+        i <- i + 1
+    fimenquanto
+    total <- 0
+    escreva "Clientes com saldo negativo:"
+    i <- 0
+    enquanto i < 4 faca
+        total <- total + conta[i].saldo
+        se conta[i].saldo < 0 entao
+            escreva "   " conta[i].nome ": " conta[i].saldo
+        senao
+        fimse
+        i <- i + 1
+    fimenquanto
+    escreva "Saldo total: " total
+fimprograma
+```
+
+::: {.content-visible when-format="html"}
+O nome é um literal, e o `leia` de um literal lê a linha inteira: digite cada nome e
+tecle Enter antes de digitar o saldo.
+:::
 
 ## Exercícios
 
-<!-- A escrever. -->
+1. Declare, no pseudocódigo, o registro $\mathrm{CAD}$, com os campos
+   $\mathrm{NOME}$, $\mathrm{ENDERECO}$, $\mathrm{CPF}$, $\mathrm{SEXO}$,
+   $\mathrm{HT}$, $\mathrm{NASCIMENTO}$ e $\mathrm{TEMDEP}$, em que
+   $\mathrm{ENDERECO}$ é um registro com o nome da rua, o número e o CEP;
+   $\mathrm{HT}$ é um vetor numérico de três elementos; e $\mathrm{TEMDEP}$ é uma
+   variável lógica. Depois, defina o mesmo registro na linguagem Simples.
+2. Dada a tabela de profissões abaixo, escreva um algoritmo que, dados 100 códigos de
+   profissões, escreva o nome da profissão correspondente a cada um. Dica: guarde a
+   tabela num vetor de registros, com os campos código e nome.
+
+   | Código | Nome      |
+   |:------:|-----------|
+   | 100    | Alfaiate  |
+   | 101    | Mecânico  |
+   | 105    | Padeiro   |
+   | 120    | Professor |
+   | 201    | Vendedor  |
+
+3. Escreva um algoritmo que leia um conjunto de linhas, cada uma com uma data no
+   formato dia, mês e ano, como 15 mar 1985, em que o mês é escrito com as três
+   primeiras letras do nome. A última linha, que não deve ser processada, tem a data
+   00 jan 0000. Para cada data, verifique se ela está correta, isto é, se o mês é um
+   dos meses do ano e se o dia está de acordo com o mês, e se o ano é 1985. Se a data
+   não estiver correta, escreva "Data incorreta". Use um registro com os campos dia,
+   mês e ano.
+4. Para controlar os veículos que circulam numa cidade, a Secretaria dos Transportes
+   criou um registro com os campos proprietário, combustível, modelo, cor, ano e
+   placa. O combustível pode ser álcool, diesel ou gasolina. Sabendo que a cidade tem
+   5000 veículos (um conjunto de registros), e que os valores não precisam ser lidos:
+   a) construa um algoritmo que liste todos os proprietários cujos carros são do ano
+   de 1980 ou posterior e movidos a diesel;
+   b) escreva um algoritmo que liste todas as placas que terminam com 0, 2, 4, 6 ou 8
+   e os seus respectivos proprietários. Sugestão: guarde a placa como um número
+   inteiro, ou um vetor de literais, um para cada caractere.
+5. Escreva na linguagem Simples o algoritmo do exercício 2, com a tabela de profissões
+   preenchida por atribuições no início do programa e uma quantidade menor de códigos
+   lidos.
