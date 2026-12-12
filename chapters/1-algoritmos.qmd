@@ -8,40 +8,397 @@
 
 <!-- Base: slides de Algoritmos — Aula1-apresentacao (Apresentacao.tex). -->
 
-<!-- A escrever. -->
+A palavra *algoritmo* deixou de ser um termo técnico e passou a aparecer nas notícias.
+Fala-se do algoritmo da rede social que escolhe as postagens que vemos, do algoritmo
+do aplicativo de transporte que calcula o preço da corrida, do algoritmo do banco que
+decide se um empréstimo será aprovado. As reportagens mostram que essas decisões,
+tomadas por programas de computador, afetam a vida das pessoas, para o bem e para o
+mal. Mas, afinal, o que é um algoritmo?
+
+Este capítulo responde a essa pergunta sem usar computador nenhum. Veremos que um
+algoritmo é uma ideia mais antiga e mais simples do que a máquina que o executa: uma
+receita, escrita com cuidado, para resolver um problema. No fim do capítulo, o mesmo
+algoritmo será escrito na linguagem Simples e executado aqui mesmo, no livro.
 
 ## O que é um algoritmo
 
-<!-- A escrever. -->
-
 ### Definição
 
-<!-- A escrever. -->
+Para definir algoritmo, comecemos pela noção de ação.
+
+::: {.callout-tip title="Ação"}
+**Ação** é um acontecimento que, a partir de um **estado inicial**, após um período
+de **tempo finito**, produz um **estado final previsível** e bem definido.
+:::
+
+![Uma ação leva de um estado inicial a um estado final.](images/acao.png){#fig-acao width=55%}
+
+Três características dessa definição merecem atenção:
+
+- **Estado inicial**: toda ação parte de uma situação conhecida. Para preparar um café,
+  é preciso saber se há água, pó e filtro.
+- **Tempo finito**: a ação termina. Uma ação que nunca termina não produz resultado
+  nenhum.
+- **Estado final previsível e bem definido**: partindo do mesmo estado inicial, a ação
+  produz sempre o mesmo resultado, e é possível dizer com precisão qual é esse
+  resultado.
+
+Vejamos um exemplo, que nos acompanhará pelo resto do capítulo.
+
+::: {.callout-note title="Problema: termos de Fibonacci"}
+Escolha um valor numérico $L$ e escreva os termos da sequência de Fibonacci inferiores
+a $L$.
+
+A sequência de Fibonacci tem os dois primeiros termos iguais a 1, e cada termo seguinte
+é igual à soma dos dois termos imediatamente anteriores: 1, 1, 2, 3, 5, 8, 13, 21, …
+:::
+
+A sequência de Fibonacci aparece na natureza com uma frequência surpreendente: no
+número de pétalas de muitas flores, na disposição das folhas em torno de um caule e nas
+espirais das sementes do girassol e das escamas do abacaxi e da pinha.
+
+Escolhendo o estado inicial $L = 13$, depois de um número limitado de passos obtemos o
+resultado
+
+```
+1  1  2  3  5  8
+```
+
+Um resultado previsível e bem definido: quem resolver o problema com $L = 13$, hoje ou
+daqui a um ano, à mão ou no computador, deve chegar exatamente a esses seis números.
+
+Uma ação, porém, raramente resolve um problema sozinha. Para escrever os termos de
+Fibonacci, precisamos de várias ações, uma depois da outra: receber o valor de $L$,
+somar dois termos, comparar o resultado com $L$, escrever um número… Chegamos assim à
+definição de algoritmo.
+
+::: {.callout-tip title="Algoritmo"}
+**Algoritmo** é a descrição de um **conjunto de comandos** que, obedecidos, resultam
+numa **sucessão finita de ações**.
+:::
+
+Cada ação leva o problema de um estado ao estado seguinte, até chegar ao estado final
+desejado (@fig-sequencia).
+
+![Um algoritmo é uma sucessão finita de ações, que leva do estado inicial *a* ao estado final *x*.](images/sequencia.png){#fig-sequencia width=80%}
+
+Note a diferença entre as duas palavras da definição. O algoritmo é a **descrição**:
+um texto, que pode ser lido, copiado e corrigido. As ações são o que acontece quando
+alguém (uma pessoa ou um computador) **obedece** a essa descrição. Um mesmo algoritmo
+pode ser executado muitas vezes, com estados iniciais diferentes: a receita de bolo é a
+mesma, mas cada bolo é um bolo novo.
+
+### A origem da palavra
+
+A palavra algoritmo vem do nome do matemático persa Muhammad ibn Musa
+**al-Khwarizmi**, que viveu no século IX e trabalhou na Casa da Sabedoria, em Bagdá.
+Um dos seus livros explicava como fazer contas com os algarismos indianos, os mesmos
+que usamos hoje. A tradução latina desse livro começa com as palavras
+*Dixit Algorizmi*, "disse Algorizmi", e o nome do autor passou a designar os
+procedimentos de cálculo que ele ensinava. Da mesma origem vem a palavra
+*algarismo*; e do título de outro livro seu, sobre *al-jabr*, vem a palavra *álgebra*.
 
 ### Algoritmos do dia a dia
 
-<!-- A escrever. -->
+Muito antes dos computadores, as pessoas já escreviam algoritmos, mesmo sem usar esse
+nome. Encontramos algoritmos na vida cotidiana em:
+
+- um manual de eletrodoméstico, que ensina, passo a passo, a instalar e usar o
+  aparelho;
+- uma receita de bolo;
+- um guia para preenchimento de formulários;
+- uma regra para determinar os máximos de uma função;
+- a maneira como a conta de telefone é calculada.
+
+A receita culinária é o exemplo mais conhecido. Uma receita de pão, por exemplo, tem
+duas partes:
+
+- **Ingredientes**: a farinha, o sal, o açúcar, o azeite, a água e o fermento, cada
+  um na sua quantidade. Correspondem aos **dados** do algoritmo, o estado inicial.
+- **Modo de preparo**: uma lista numerada de passos, como "dissolva o fermento na
+  água morna e deixe descansar por 10 minutos" e "cozinhe cada pão na frigideira, cerca
+  de 3 minutos de cada lado". Correspondem aos **comandos** do algoritmo.
+
+O estado final é o pão pronto. Os passos são executados na ordem em que estão escritos,
+e alguns dependem do resultado dos anteriores: não se pode abrir a massa antes de
+deixá-la descansar.
+
+A receita também mostra as limitações da linguagem do dia a dia. O que é "fogo médio"?
+Quanto é "sove ligeiramente"? Um cozinheiro experiente preenche essas lacunas com o
+bom senso; um computador não tem bom senso nenhum. Por isso, um algoritmo para
+computador precisa ser escrito de forma **precisa**, sem ambiguidades: cada comando
+deve ter um único significado possível.
 
 ## Pseudocódigo
 
-<!-- A escrever. -->
+Entre a linguagem do dia a dia, ambígua, e uma linguagem de programação, rigorosa
+mas cheia de detalhes, existe um meio-termo: o **pseudocódigo**. É uma forma de
+escrever algoritmos em português, mas com uma estrutura fixa, que deixa claros o
+início, o fim e a ordem dos comandos.
+
+Um algoritmo em pseudocódigo tem um nome e um corpo:
+
+```
+algoritmo "termos de Fibonacci"
+inicio
+    escreva os termos de Fibonacci inferiores a L
+fim-algoritmo
+```
+
+Esse algoritmo está correto, mas não ajuda muito: ele apenas repete o enunciado do
+problema. O comando "escreva os termos de Fibonacci inferiores a L" é complexo demais
+para ser obedecido sem mais explicações. Precisamos detalhá-lo.
 
 ### Refinamentos sucessivos
 
-<!-- A escrever. -->
+A técnica de **refinamentos sucessivos** consiste em começar com uma descrição geral
+do algoritmo, com poucos comandos, e detalhar cada comando complexo num
+**refinamento**, até que todos os comandos sejam simples o bastante para serem
+obedecidos diretamente. É a estratégia de dividir para conquistar: em vez de resolver
+um problema grande de uma vez, resolvemos vários problemas pequenos.
+
+Numeramos os comandos para identificar os refinamentos:
+
+```
+algoritmo "termos de Fibonacci"
+inicio
+    1. escreva os termos inferiores a L
+fim-algoritmo
+```
+
+O comando 1 é detalhado no refinamento 1:
+
+```
+refinamento 1
+    1.1. receba o valor de L
+    1.2. processe os dois primeiros termos
+    1.3. processe os termos restantes (inferiores a L)
+fim-refinamento
+```
+
+Por que separar os dois primeiros termos dos restantes? Porque eles são diferentes:
+os dois primeiros são dados pela definição da sequência (ambos valem 1), enquanto os
+restantes são calculados pela soma dos dois anteriores.
+
+Os comandos 1.2 e 1.3 ainda são complexos e serão refinados a seguir. Ao detalhá-los,
+encontraremos as três formas de organizar os comandos de um algoritmo: a sequência, a
+condição e a repetição. Elas são as **estruturas de controle**, e com apenas essas três
+é possível escrever qualquer algoritmo. Voltaremos a elas no @sec-estruturados e,
+com mais detalhes, nos capítulos [-@sec-atribuicao], [-@sec-condicao] e
+[-@sec-repeticao].
 
 ### Estrutura sequencial
 
-<!-- A escrever. -->
+Na **estrutura sequencial**, os comandos são escritos um depois do outro
+
+```
+comando 1
+comando 2
+...
+comando n
+```
+
+e cada comando é executado logo depois que termina a execução do comando anterior.
+
+O refinamento 1 é uma estrutura sequencial: primeiro recebemos o valor de $L$, depois
+processamos os dois primeiros termos e, por fim, os termos restantes. A ordem é
+importante: não podemos comparar um termo com $L$ antes de conhecer o valor de $L$.
 
 ### Estrutura condicional
 
-<!-- A escrever. -->
+Na **estrutura condicional**, um teste decide quais comandos serão executados:
+
+```
+se condição
+    então comandos-1
+    senão comandos-2
+fim-se
+```
+
+Se a condição for verdadeira, a sequência *comandos-1* é executada; caso contrário
+(senão), é a sequência *comandos-2* que é executada. A parte *senão* pode ser omitida,
+e então nada é feito quando a condição é falsa.
+
+Ao processar os dois primeiros termos, não basta escrevê-los: um termo só deve ser
+escrito se for menor que $L$. Se o usuário escolher $L = 1$, por exemplo, nenhum termo
+deve ser escrito. O refinamento do comando 1.2 usa duas estruturas condicionais:
+
+```
+refinamento 1.2
+    atribua 1 ao valor do primeiro termo
+    se ele é menor que L
+        então escreva-o
+    fim-se
+    atribua 1 ao valor do segundo termo
+    se ele é menor que L
+        então escreva-o
+    fim-se
+fim-refinamento
+```
 
 ### Estrutura de repetição
 
-<!-- A escrever. -->
+Na **estrutura de repetição**, uma sequência de comandos é executada várias vezes, até
+que uma condição seja verificada como verdadeira:
+
+```
+repita
+    comandos
+    se condição
+        então interrompa
+    fim-se
+fim-repita
+```
+
+Os comandos são repetidos até que a condição seja verdadeira; nesse momento, o comando
+*interrompa* encerra a repetição, e a execução continua no comando seguinte ao
+*fim-repita*.
+
+O comando 1.3 precisa calcular e escrever um número de termos que não conhecemos
+antecipadamente: com $L = 13$ são quatro termos (2, 3, 5 e 8), mas com $L = 100$ são
+nove. Por isso, usamos uma repetição, que termina quando encontramos o primeiro termo
+maior ou igual a $L$:
+
+```
+refinamento 1.3
+    repita
+        calcule o novo termo somando os dois termos anteriores
+        se o novo termo é maior ou igual a L
+            então interrompa
+            senão escreva-o
+        fim-se
+    fim-repita
+fim-refinamento
+```
+
+Repare que a repetição sempre termina: como cada termo, a partir do terceiro, é maior
+que o anterior, mais cedo ou mais tarde um termo alcança $L$. Lembre-se da definição de
+ação: o tempo deve ser **finito**. Uma repetição cuja condição nunca se torna
+verdadeira não termina, e o algoritmo deixa de ser um algoritmo.
 
 ### Juntando tudo
 
-<!-- A escrever. -->
+Substituindo cada comando pelo seu refinamento, obtemos o algoritmo completo:
+
+```
+algoritmo "termos de Fibonacci"
+    receba o valor de L
+    atribua 1 ao valor do primeiro termo
+    se ele é menor que L
+        então escreva-o
+    fim-se
+    atribua 1 ao valor do segundo termo
+    se ele é menor que L
+        então escreva-o
+    fim-se
+    repita
+        calcule o novo termo somando os dois termos anteriores
+        se o novo termo é maior ou igual a L
+            então interrompa
+            senão escreva-o
+        fim-se
+    fim-repita
+fim-algoritmo
+```
+
+Ainda há um detalhe impreciso: "os dois termos anteriores" mudam a cada repetição.
+Depois de calcular o novo termo, o segundo termo passa a ser o primeiro e o novo termo
+passa a ser o segundo, para que a próxima soma use os valores certos. Esse tipo de
+detalhe, fácil de esquecer em português, é exatamente o que uma linguagem de
+programação nos obriga a escrever.
+
+Vamos executar o algoritmo à mão, com $L = 13$, anotando os dois termos anteriores, o
+novo termo e o que é escrito (@tbl-fibonacci).
+
+| Passo                 | Primeiro | Segundo | Novo | Escreve      |
+|-----------------------|:--------:|:-------:|:----:|:------------:|
+| dois primeiros termos | 1        | 1       |      | 1  1         |
+| 1ª repetição          | 1        | 1       | 2    | 2            |
+| 2ª repetição          | 1        | 2       | 3    | 3            |
+| 3ª repetição          | 2        | 3       | 5    | 5            |
+| 4ª repetição          | 3        | 5       | 8    | 8            |
+| 5ª repetição          | 5        | 8       | 13   | (interrompe) |
+
+: Execução do algoritmo com $L = 13$. {#tbl-fibonacci}
+
+O resultado, 1 1 2 3 5 8, é o esperado. Essa técnica, chamada **teste de mesa**, é a
+melhor forma de verificar um algoritmo antes de escrevê-lo numa linguagem de
+programação.
+
+## Do pseudocódigo ao programa
+
+O pseudocódigo é feito para ser lido por pessoas. Para que um computador execute o
+algoritmo, ele precisa ser escrito numa **linguagem de programação**. Neste livro,
+usaremos a linguagem **Simples**, cujas palavras-chave estão em português e lembram o
+pseudocódigo.
+
+Abaixo está o algoritmo dos termos de Fibonacci escrito em Simples. Não se preocupe
+ainda com os detalhes: cada comando será explicado nos próximos capítulos.
+
+::: {.content-visible when-format="html"}
+Clique em **Executar**, digite um valor para $L$ e veja os termos aparecerem.
+Experimente também o botão **Depurar**, que executa o programa comando a comando e
+mostra o valor de cada variável, como no teste de mesa da @tbl-fibonacci.
+:::
+
+::: {.content-visible unless-format="html"}
+Na versão HTML deste livro, o programa pode ser editado e executado diretamente na
+página, com a entrada sugerida abaixo dele (veja o @sec-jswi).
+:::
+
+```{.simples .executavel entrada="13"}
+programa fibonacci
+    inteiro L anterior atual novo
+inicio
+    leia L
+    anterior <- 0
+    atual <- 1
+    enquanto atual < L faca
+        escreva atual
+        novo <- anterior + atual
+        anterior <- atual
+        atual <- novo
+    fimenquanto
+fimprograma
+```
+
+O programa não é uma tradução literal do pseudocódigo. Começando com um termo
+"anterior" igual a 0, os dois primeiros termos deixam de ser um caso especial e
+podem ser tratados pela própria repetição: o programa fica mais curto e não precisa das
+duas estruturas condicionais. Isso mostra que um mesmo problema pode ser resolvido por
+vários algoritmos diferentes, todos corretos. Parte do trabalho de quem programa é
+escolher, entre eles, o mais claro e o mais eficiente.
+
+## Exercícios
+
+1. Dê três exemplos de algoritmos do dia a dia que não estão na lista deste capítulo.
+   Para cada um, identifique o estado inicial, os comandos e o estado final.
+2. Escreva, em pseudocódigo, um algoritmo para trocar uma lâmpada queimada. Use pelo
+   menos uma estrutura condicional (o que fazer se a lâmpada nova também não acender?)
+   e uma estrutura de repetição.
+3. Faça o teste de mesa do algoritmo dos termos de Fibonacci com $L = 1$, $L = 2$ e
+   $L = 30$. Confira os resultados executando o programa em Simples.
+4. Por que a instrução "mexa até dar o ponto" não é um bom comando para um computador?
+   Reescreva-a de forma precisa.
+5. Usando refinamentos sucessivos, escreva em pseudocódigo um algoritmo que receba um
+   valor $N$ e escreva os $N$ primeiros termos da sequência de Fibonacci (e não os
+   termos inferiores a $N$). O que muda na condição da repetição?
+6. A sequência 2, 4, 8, 16, 32, … começa com 2 e cada termo é o dobro do anterior.
+   Escreva em pseudocódigo um algoritmo que receba um valor $L$ e escreva os termos
+   dessa sequência inferiores a $L$. Depois, altere o programa em Simples deste capítulo
+   para resolver esse problema.
+7. O algoritmo a seguir pretende escrever os números ímpares de 1 a 9. Ele está
+   correto? Ele termina? Corrija-o, se necessário.
+
+   ```
+   algoritmo "ímpares"
+       atribua 1 a n
+       repita
+           escreva n
+           some 2 a n
+           se n é igual a 10
+               então interrompa
+           fim-se
+       fim-repita
+   fim-algoritmo
+   ```
