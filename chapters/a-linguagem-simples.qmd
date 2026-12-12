@@ -212,24 +212,31 @@ Em EBNF: `{ x }` repete zero ou mais vezes, `[ x ]` é opcional, `|` separa alte
 e os símbolos terminais estão entre aspas.
 
 ```ebnf
-programa    = "programa" id { declaração } { rotina } "inicio" { comando } "fimprograma" ;
+programa    = "programa" id { declaração } { rotina }
+              "inicio" { comando } "fimprograma" ;
 declaração  = tipo item { item }
-            | "def" tipo item { item } { tipo item { item } } "fimdef" id ;
-tipo        = "inteiro" | "real" | "logico" | "literal" | "registro" id ;
+            | "def" tipo item { item } { tipo item { item } }
+              "fimdef" id ;
+tipo        = "inteiro" | "real" | "logico" | "literal"
+            | "registro" id ;
 item        = id { "[" inteiro "]" } ;
-rotina      = "proc" nome "(" { parâmetro } ")" { declaração } "inicio" { comando } "fimproc"
-            | "func" tipo nome "(" { parâmetro } ")" { declaração } "inicio" { comando } "fimfunc" ;
+rotina      = "proc" nome "(" { parâmetro } ")" { declaração }
+              "inicio" { comando } "fimproc"
+            | "func" tipo nome "(" { parâmetro } ")" { declaração }
+              "inicio" { comando } "fimfunc" ;
 parâmetro   = [ "ref" ] tipo id { "[" inteiro "]" } ;
 comando     = acesso "<-" expressão
             | "leia" acesso
             | "escreva" termo { termo } FIM_DE_LINHA
-            | "se" expressão "entao" { comando } "senao" { comando } "fimse"
+            | "se" expressão "entao" { comando }
+              "senao" { comando } "fimse"
             | "enquanto" expressão "faca" { comando } "fimenquanto"
             | chamada ;
 chamada     = nome "(" { expressão } ")" ;
 acesso      = id { "[" expressão "]" | "." id } ;
 expressão   = expressão operador expressão | termo ;
-operador    = "*" | "div" | "/" | "+" | "-" | ">" | "<" | "=" | "e" | "ou" ;
+operador    = "*" | "div" | "/" | "+" | "-" | ">" | "<" | "="
+            | "e" | "ou" ;
 termo       = acesso | chamada | inteiro | real | texto | "V" | "F"
             | "nao" termo | "(" expressão ")" ;
 ```

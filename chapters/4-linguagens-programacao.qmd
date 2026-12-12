@@ -172,7 +172,7 @@ em registradores do processador e pede ao sistema operacional que escreva:
 
 ```nasm
 section .data
-    msg db "Olá, mundo!", 10     ; a mensagem, seguida de uma quebra de linha
+    msg db "Olá, mundo!", 10     ; a mensagem e a quebra de linha
     tam equ $ - msg               ; o tamanho da mensagem, em bytes
 section .text
     global _start

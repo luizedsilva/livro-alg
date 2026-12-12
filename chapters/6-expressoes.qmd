@@ -298,17 +298,17 @@ combinações de valores de `p` e `q`.
 programa tabela_verdade
     logico p q
 inicio
-    escreva "p q | p e q | p ou q | nao p"
+    escreva "p q | e | ou | nao"
     p <- V
     q <- V
-    escreva p " " q " |   " (p e q) "   |   " (p ou q) "    |   " (nao p)
+    escreva p " " q " | " (p e q) " | " (p ou q) "  | " (nao p)
     q <- F
-    escreva p " " q " |   " (p e q) "   |   " (p ou q) "    |   " (nao p)
+    escreva p " " q " | " (p e q) " | " (p ou q) "  | " (nao p)
     p <- F
     q <- V
-    escreva p " " q " |   " (p e q) "   |   " (p ou q) "    |   " (nao p)
+    escreva p " " q " | " (p e q) " | " (p ou q) "  | " (nao p)
     q <- F
-    escreva p " " q " |   " (p e q) "   |   " (p ou q) "    |   " (nao p)
+    escreva p " " q " | " (p e q) " | " (p ou q) "  | " (nao p)
 fimprograma
 ```
 
