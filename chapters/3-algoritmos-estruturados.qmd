@@ -8,20 +8,315 @@
 
 <!-- Base: slides de Algoritmos — Aula3-algoritmos-estruturados (algoritmos-estruturados.tex). -->
 
-<!-- A escrever. -->
+Nos primeiros tempos da computação, o tempo de processamento dos computadores era
+muito caro. Os computadores eram poucos, ocupavam salas inteiras e eram
+compartilhados por muitos usuários, que pagavam por minuto de uso. Não se podia
+desperdiçar esse tempo com tentativas e erros: antes de usar o computador para
+resolver um problema, era necessário
+
+- **planejar** a solução;
+- **desenvolver** o algoritmo;
+- **testar** o algoritmo, ou seja, antecipar as situações que podem ocorrer quando ele
+  for posto em execução.
+
+Hoje o tempo de processamento é barato, mas o tempo das pessoas que escrevem e mantêm
+os programas não é. Os programas cresceram: um sistema bancário ou um aplicativo de
+celular tem milhões de linhas, escritas e modificadas por equipes ao longo de anos.
+As técnicas de desenvolvimento estruturado, criadas para economizar o tempo do
+computador, tornaram-se essenciais para economizar o tempo das pessoas.
 
 ## Tipos de problemas
 
-<!-- A escrever. -->
+Do ponto de vista de quem desenvolve algoritmos, os problemas podem ser classificados
+em dois tipos:
+
+- **Problemas simples**: não há dificuldade em desenvolver o algoritmo adequado. Ler
+  dois números e escrever o maior deles, como no Programa 1 do @sec-computador, é um
+  problema simples: a solução é evidente e cabe em poucas linhas.
+- **Problemas complexos**: a solução não é evidente, envolve muitos passos e muitos
+  casos diferentes. Para resolvê-los, precisamos de técnicas como o **desenvolvimento
+  estruturado** de algoritmos.
+
+A fronteira entre os dois tipos depende da experiência de quem resolve o problema: o
+que é complexo para um iniciante pode ser simples para um programador experiente. Mas
+todo programador, cedo ou tarde, encontra problemas complexos demais para serem
+resolvidos de uma só vez.
 
 ## Objetivos das técnicas
 
-<!-- A escrever. -->
+As técnicas de desenvolvimento estruturado têm os seguintes objetivos:
+
+- facilitar o **desenvolvimento** dos algoritmos;
+- facilitar o seu **entendimento** pelas pessoas;
+- antecipar a comprovação da sua **correção**, isto é, verificar que o algoritmo está
+  certo antes de executá-lo no computador;
+- facilitar a sua **manutenção** e a sua **modificação**;
+- permitir o seu entendimento por uma **equipe** de pessoas.
+
+Repare que quase todos os objetivos falam de **pessoas**, e não do computador. Para o
+computador, tanto faz se um programa está bem organizado ou não: ele executa as
+instruções da mesma forma. Um programa bem estruturado é escrito para ser lido por
+pessoas: por quem o escreveu, que precisa entendê-lo para encontrar os erros; por
+quem vai modificá-lo, meses ou anos depois; e pelos colegas de equipe.
 
 ## Desenvolvimento estruturado
 
-<!-- A escrever. -->
+O desenvolvimento estruturado de algoritmos segue quatro princípios:
+
+1. Os algoritmos devem ser desenvolvidos por **refinamentos sucessivos**, do geral
+   para o particular. Essa abordagem também é chamada **_top-down_** (de cima para
+   baixo).
+2. Os refinamentos devem ser **módulos independentes**, com pouco vínculo com os
+   outros módulos.
+3. Em cada módulo, deve-se usar **um número limitado de comandos** e de estruturas de
+   controle.
+4. Deve-se buscar a **simplicidade** e a **clareza**.
+
+O primeiro princípio já foi usado no @sec-algoritmos, no algoritmo dos termos de
+Fibonacci: começamos com um único comando, "escreva os termos inferiores a L", e o
+detalhamos em refinamentos até que todos os comandos fossem simples.
+
+### As três estruturas de controle
+
+O terceiro princípio tem uma base teórica importante. Em 1966, os matemáticos
+italianos Corrado Böhm e Giuseppe Jacopini demonstraram que **qualquer algoritmo pode
+ser escrito usando apenas três estruturas de controle**: a sequência, a condição e a
+repetição, as mesmas que vimos no @sec-algoritmos.
+
+Compare com os programas do computador simplificado, no @sec-computador. Neles, o
+fluxo de controle era determinado pelos desvios, *vá para* e *se … vá para*, que
+podem levar a execução para qualquer escaninho. Com desvios, é fácil escrever
+programas difíceis de acompanhar, em que a execução salta de um ponto a outro sem
+uma ordem aparente; os programadores chamam esse tipo de programa de "código
+espaguete". Em 1968, o cientista da computação holandês Edsger Dijkstra publicou uma
+carta, que ficou famosa, defendendo que o comando de desvio fosse abolido das
+linguagens de programação, por ser a principal causa de programas confusos.
+
+Vejamos o Programa 2 do @sec-computador, que lê cartões até encontrar um cartão com o
+valor 0 ou 1:
+
+```
+E0:  leia cartão e guarde em E13
+E1:  se E13 igual a E15 vá para E4
+E2:  se E13 igual a E14 vá para E4
+E3:  vá para E0
+E4:  pare
+```
+
+Para entender esse programa, é preciso seguir os desvios e perceber que E0 a E3
+formam uma repetição. Escrito com as estruturas de controle, o mesmo algoritmo deixa
+a repetição evidente:
+
+```pseudocodigo
+algoritmo "lê até 0 ou 1"
+    repita
+        leia um cartão e guarde em valor
+        se valor é igual a 0 ou valor é igual a 1
+            então interrompa
+        fim-se
+    fim-repita
+fim-algoritmo
+```
+
+Cada estrutura de controle tem **uma única entrada e uma única saída**: a execução
+entra pelo início da estrutura e sai pelo seu fim. Por isso, uma estrutura pode ser
+lida e entendida sozinha, e pode ser colocada dentro de outra, como a condição dentro
+da repetição acima. Um algoritmo estruturado é formado por estruturas de controle
+encaixadas umas nas outras, como as peças de um jogo de montar.
+
+As linguagens de programação modernas, como a linguagem Simples que usaremos neste
+livro, oferecem diretamente as estruturas de controle. O tradutor da linguagem gera
+os desvios de máquina necessários, como vimos no fim do @sec-computador, e o
+programador não precisa escrevê-los.
 
 ### Módulos
 
-<!-- A escrever. -->
+Um **módulo** é uma parte de um algoritmo que resolve uma parte bem definida do
+problema. Cada refinamento do desenvolvimento *top-down* é um módulo. Dividir um
+algoritmo em módulos tem várias vantagens:
+
+- contorna a **limitação humana** para compreender a complexidade: ninguém consegue
+  pensar em todos os detalhes de um problema grande ao mesmo tempo, mas qualquer um
+  consegue pensar num módulo pequeno de cada vez;
+- cada módulo pode ser desenvolvido de forma **independente**, desde que se saiba o
+  que ele recebe e o que ele deve produzir;
+- cada módulo pode ser desenvolvido por um membro da equipe e depois **integrado**
+  aos módulos desenvolvidos pelos outros membros.
+
+Para que os módulos sejam independentes, cada um deve ter uma tarefa clara, que possa
+ser descrita numa frase curta, e deve depender o mínimo possível dos detalhes dos
+outros módulos. Um módulo que "calcula a média de um aluno" não precisa saber como as
+notas foram lidas, nem o que será feito com a média depois.
+
+## Um exemplo de desenvolvimento estruturado
+
+Vamos aplicar o desenvolvimento estruturado a um problema um pouco maior.
+
+::: {.callout-note title="Problema: boletim da turma"}
+Uma turma tem $N$ alunos, e cada aluno fez duas provas. A média do aluno é a média
+aritmética das duas notas, e o aluno é aprovado se a sua média for maior ou igual a 6.
+Escreva, para cada aluno, a sua média e a sua situação (aprovado ou reprovado) e, no
+fim, quantos alunos foram aprovados.
+:::
+
+Começamos pela descrição mais geral possível:
+
+```pseudocodigo
+algoritmo "boletim da turma"
+    1. receba o número de alunos N
+    2. processe os N alunos
+    3. escreva o número de aprovados
+fim-algoritmo
+```
+
+O comando 1 é simples. O comando 2 é complexo: precisa ser refinado. Processar os
+$N$ alunos significa repetir, para cada aluno, o processamento de um aluno. Para
+saber quando parar, contamos os alunos já processados:
+
+```pseudocodigo
+refinamento 2
+    atribua 1 ao número do aluno
+    repita
+        se o número do aluno é maior que N
+            então interrompa
+        fim-se
+        2.1. processe o aluno
+        some 1 ao número do aluno
+    fim-repita
+fim-refinamento
+```
+
+O comando 2.1 ainda é complexo. Processar um aluno é receber as suas notas, calcular a
+média e escrever a situação:
+
+```pseudocodigo
+refinamento 2.1
+    receba a primeira e a segunda nota
+    calcule a média, somando as duas notas e dividindo por 2
+    se a média é menor que 6
+        então escreva a média e "reprovado"
+        senão escreva a média e "aprovado"
+              some 1 ao número de aprovados
+    fim-se
+fim-refinamento
+```
+
+O refinamento 2.1 usa o número de aprovados, que é escrito no comando 3. Para que a
+contagem dê certo, o número de aprovados precisa começar com zero, antes de qualquer
+aluno ser processado. Esse detalhe, que só apareceu no último refinamento, nos obriga
+a voltar ao algoritmo principal e acrescentar um comando:
+
+```pseudocodigo
+algoritmo "boletim da turma"
+    1. receba o número de alunos N
+    atribua 0 ao número de aprovados
+    2. processe os N alunos
+    3. escreva o número de aprovados
+fim-algoritmo
+```
+
+O desenvolvimento *top-down* raramente é uma linha reta: ao detalhar um módulo,
+descobrimos coisas que afetam os outros, e voltamos para corrigi-los. O importante é
+que cada correção é feita num lugar pequeno e bem identificado.
+
+A divisão em módulos pode ser vista como uma árvore, em que cada módulo se divide nos
+seus refinamentos:
+
+- **boletim da turma**
+  - 1\. receba o número de alunos
+  - 2\. processe os N alunos
+    - 2.1. processe o aluno
+      - receba as notas
+      - calcule a média
+      - escreva a situação
+  - 3\. escreva o número de aprovados
+
+Repare como os módulos são independentes. O refinamento 2 não sabe como um aluno é
+processado: se a regra de aprovação mudar, por exemplo para média 7, só o refinamento
+2.1 é alterado. Da mesma forma, se as provas passarem a ser três, só a leitura das
+notas e o cálculo da média mudam. Numa equipe, uma pessoa poderia escrever o
+refinamento 2 e outra o refinamento 2.1, combinando apenas o que é "processar um
+aluno".
+
+### O programa
+
+Abaixo está o algoritmo do boletim escrito na linguagem Simples. A repetição usa a
+estrutura `enquanto … faca … fimenquanto`, que repete os comandos enquanto a
+condição for verdadeira; ela será estudada no @sec-repeticao. Compare cada parte do
+programa com o refinamento correspondente.
+
+```{.simples .executavel entrada="3 7 8 4 5.5 6 6"}
+programa boletim
+    inteiro n i aprovados
+    real nota1 nota2 media
+inicio
+    leia n
+    aprovados <- 0
+    i <- 1
+    enquanto nao (i > n) faca
+        leia nota1
+        leia nota2
+        media <- (nota1 + nota2) / 2
+        se media < 6 entao
+            escreva "Aluno " i ": média " media ", reprovado"
+        senao
+            escreva "Aluno " i ": média " media ", aprovado"
+            aprovados <- aprovados + 1
+        fimse
+        i <- i + 1
+    fimenquanto
+    escreva "Aprovados: " aprovados " de " n
+fimprograma
+```
+
+::: {.content-visible when-format="html"}
+Ao executar, digite primeiro o número de alunos e depois as duas notas de cada aluno.
+Os valores podem ser digitados um por linha ou todos numa mesma linha, separados por
+espaço.
+:::
+
+Com a entrada sugerida (3 alunos, com as notas 7 e 8, 4 e 5,5, 6 e 6), o programa
+escreve
+
+```
+Aluno 1: média 7.5, aprovado
+Aluno 2: média 4.75, reprovado
+Aluno 3: média 6, aprovado
+Aprovados: 2 de 3
+```
+
+Note que, no programa, os números reais são escritos com ponto, e não com vírgula:
+7.5, e não 7,5.
+
+Neste programa, os módulos aparecem apenas como partes do texto. No @sec-modularizacao,
+veremos como a linguagem Simples permite escrever cada módulo como uma **rotina**
+separada, com nome próprio, que pode ser desenvolvida e testada sozinha.
+
+## Exercícios
+
+1. Dê um exemplo de problema simples e um de problema complexo, diferentes dos
+   apresentados neste capítulo. Por que o segundo é complexo?
+2. Por que a maioria dos objetivos das técnicas de desenvolvimento estruturado se
+   refere às pessoas, e não ao computador?
+3. Reescreva o Programa 3 do @sec-computador, que soma os valores dos cartões até
+   encontrar um 0, usando as estruturas de controle em vez dos desvios.
+4. Altere os refinamentos do boletim para que a média seja ponderada: a primeira prova
+   tem peso 2 e a segunda, peso 3. Quais módulos precisam ser alterados?
+5. Acrescente ao boletim a média da turma, escrita no fim. Que informação precisa ser
+   acumulada durante o processamento dos alunos? Onde ela deve começar com zero?
+   Depois, altere o programa em Simples.
+6. Desenvolva por refinamentos sucessivos um algoritmo para a conta de luz de uma
+   casa: a conta tem uma taxa fixa, um valor por quilowatt-hora consumido e um
+   acréscimo de 10% se o consumo passar de 300 kWh. Desenhe a árvore dos módulos.
+7. Um colega escreveu o algoritmo a seguir, com desvios. Reescreva-o usando apenas as
+   estruturas de controle e diga o que ele faz.
+
+   ```
+   1. receba N
+   2. atribua 0 a S
+   3. se N é igual a 0, vá para 7
+   4. some N a S
+   5. subtraia 1 de N
+   6. vá para 3
+   7. escreva S
+   ```
