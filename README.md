@@ -42,8 +42,9 @@ fimprograma
 
 - `.executavel`: no HTML, o bloco vira um editor do jswi (Executar, Depurar, Depuração MVS, Código
   MVS). Sem essa classe, o bloco `{.simples}` é só código com realce.
-- `entrada` (opcional): valores já fornecidos aos `leia`, separados por espaço. Sem ele, cada `leia`
-  é digitado no terminal da página. No PDF e no EPUB, aparece abaixo do código como *Entrada:*.
+- `entrada` (opcional): valores sugeridos para os `leia`, separados por espaço. No HTML, o leitor
+  digita cada valor no terminal da página, e a sugestão aparece abaixo do editor como
+  *Experimente digitar:*. No PDF e no EPUB, aparece abaixo do código como *Entrada:*.
 - `altura` (opcional): altura do editor, por exemplo `altura="14em"`.
 
 O jswi é carregado de `jswi-url` (em `_quarto.yml`), por padrão o site do jswi, que acompanha a

@@ -76,15 +76,20 @@ local function code_block(el)
 
   if quarto.doc.is_format("html:js") then
     add_header()
+    -- A entrada sugerida NÃO vai para data-inputs (que o jswi consumiria sozinho):
+    -- cada `leia` é digitado pelo leitor no terminal; a sugestão aparece abaixo do editor.
     local attrs = ""
-    if entrada ~= "" then attrs = attrs .. ' data-inputs="' .. escape_html(entrada) .. '"' end
     if altura ~= "" then attrs = attrs .. ' data-height="' .. escape_html(altura) .. '"' end
     local id = ""
     if el.identifier and el.identifier ~= "" then id = ' id="' .. escape_html(el.identifier) .. '"' end
     -- O código vai como texto: o jswi o lê com textContent e monta o editor.
     -- Sem JavaScript, o <pre> continua legível.
-    return pandoc.RawBlock("html",
-      '<div class="jsimples"' .. id .. attrs .. '><pre>' .. escape_html(el.text) .. '</pre></div>')
+    local html = '<div class="jsimples"' .. id .. attrs .. '><pre>' .. escape_html(el.text) .. '</pre></div>'
+    if entrada ~= "" then
+      html = html .. '\n<p class="jsimples-entrada"><em>Experimente digitar:</em> <code>'
+        .. escape_html(entrada) .. '</code></p>'
+    end
+    return pandoc.RawBlock("html", html)
   end
 
   -- Formatos impressos: código com realce + entrada sugerida.
