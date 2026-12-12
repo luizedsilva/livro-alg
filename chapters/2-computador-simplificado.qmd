@@ -16,7 +16,9 @@ em linhas gerais, como ele funciona.
 
 Um computador real tem milhões de componentes e envolve muitos conceitos. Para
 apresentar os mais importantes, usaremos um modelo: o **computador simplificado**, em
-que cada componente do computador é representado por um objeto do dia a dia.
+que cada componente do computador é representado por um objeto do dia a dia. O modelo, os seus passos e os programas de exemplo deste capítulo foram adaptados
+do material de Rodolfo F. Resende, do Departamento de Ciência da Computação da UFMG
+[@resende2007].
 
 ## O computador simplificado
 

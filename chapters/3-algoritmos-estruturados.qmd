@@ -79,7 +79,7 @@ detalhamos em refinamentos até que todos os comandos fossem simples.
 ### As três estruturas de controle
 
 O terceiro princípio tem uma base teórica importante. Em 1966, os matemáticos
-italianos Corrado Böhm e Giuseppe Jacopini demonstraram que **qualquer algoritmo pode
+italianos Corrado Böhm e Giuseppe Jacopini [@bohm1966] demonstraram que **qualquer algoritmo pode
 ser escrito usando apenas três estruturas de controle**: a sequência, a condição e a
 repetição, as mesmas que vimos no @sec-algoritmos.
 
@@ -90,7 +90,8 @@ programas difíceis de acompanhar, em que a execução salta de um ponto a outro
 uma ordem aparente; os programadores chamam esse tipo de programa de "código
 espaguete". Em 1968, o cientista da computação holandês Edsger Dijkstra publicou uma
 carta, que ficou famosa, defendendo que o comando de desvio fosse abolido das
-linguagens de programação, por ser a principal causa de programas confusos.
+linguagens de programação, por ser a principal causa de programas confusos
+[@dijkstra1968].
 
 Vejamos o Programa 2 do @sec-computador, que lê cartões até encontrar um cartão com o
 valor 0 ou 1:
@@ -240,12 +241,24 @@ aluno".
 
 ### O programa
 
-Abaixo está o algoritmo do boletim escrito na linguagem Simples. A repetição usa a
-estrutura `enquanto … faca … fimenquanto`, que repete os comandos enquanto a
-condição for verdadeira; ela será estudada no @sec-repeticao. Compare cada parte do
-programa com o refinamento correspondente.
+Abaixo está o algoritmo do boletim escrito na linguagem Simples. Compare cada parte
+do programa com o refinamento correspondente.
 
-```{.simples .executavel entrada="3 7 8 4 5.5 6 6"}
+A linguagem Simples não tem o `repita … interrompa` do pseudocódigo. A repetição usa
+outra estrutura, o `enquanto … faca … fimenquanto`: antes de cada volta, a condição é
+testada; se for verdadeira, os comandos entre `faca` e `fimenquanto` são executados e
+a condição é testada de novo; se for falsa, a repetição termina. A condição
+`nao (i > n)` é, portanto, o contrário da condição de interrupção do refinamento 2:
+os alunos são processados enquanto o número do aluno **não** for maior que $N$.
+
+::: {.callout-tip title="Mais adiante"}
+Não se preocupe, por enquanto, com os detalhes do `enquanto`, nem das declarações, das
+expressões e dos comandos `leia` e `escreva`: tudo isso será detalhado nos próximos
+capítulos. A estrutura `enquanto` e as outras formas de repetição serão estudadas no
+@sec-repeticao.
+:::
+
+```{.simples .executavel entrada="3 7 8 4 5,5 6 6"}
 programa boletim
     inteiro n i aprovados
     real nota1 nota2 media
@@ -279,14 +292,11 @@ Com a entrada sugerida (3 alunos, com as notas 7 e 8, 4 e 5,5, 6 e 6), o program
 escreve
 
 ```
-Aluno 1: média 7.5, aprovado
-Aluno 2: média 4.75, reprovado
+Aluno 1: média 7,5, aprovado
+Aluno 2: média 4,75, reprovado
 Aluno 3: média 6, aprovado
 Aprovados: 2 de 3
 ```
-
-Note que, no programa, os números reais são escritos com ponto, e não com vírgula:
-7.5, e não 7,5.
 
 Neste programa, os módulos aparecem apenas como partes do texto. No @sec-modularizacao,
 veremos como a linguagem Simples permite escrever cada módulo como uma **rotina**

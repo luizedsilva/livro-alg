@@ -41,7 +41,7 @@ programa cadastro
 inicio
     p.nome <- "Maria"
     p.idade <- 30
-    p.salario <- 3500.5
+    p.salario <- 3500,5
     escreva p.nome " (" p.idade " anos): R$ " p.salario
 fimprograma
 ```

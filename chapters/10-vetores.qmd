@@ -26,7 +26,7 @@
 
 <!-- A escrever. -->
 
-```{.simples .executavel entrada="7 4.5 9 6"}
+```{.simples .executavel entrada="7 4,5 9 6"}
 programa notas
     real nota[4]
     real soma media

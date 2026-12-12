@@ -47,6 +47,7 @@
         <keyword attribute="Keyword" context="#stay" String="keywords"/>
         <keyword attribute="Data Type" context="#stay" String="types"/>
         <keyword attribute="Constant" context="#stay" String="constants"/>
+        <RegExpr attribute="Float" context="#stay" String="\b[0-9]+,[0-9]+\b"/>
         <Float attribute="Float" context="#stay"/>
         <Int attribute="Decimal" context="#stay"/>
         <DetectChar attribute="String" context="String" char="&quot;"/>
