@@ -8,28 +8,402 @@
 
 <!-- Base: slides de Algoritmos — Aula15-arquivos (arquivos.tex). -->
 
-<!-- A escrever. -->
+Todos os programas que escrevemos até aqui têm um problema em comum: quando o
+programa termina, os dados se perdem. As variáveis ficam na memória principal, que só
+guarda os valores enquanto o programa é executado. Se uma turma tem 50 alunos, as 50
+notas precisam ser digitadas de novo a cada execução. Para que os dados **persistam
+entre as execuções** de um programa, eles precisam ser gravados em **arquivos**, na
+memória secundária do computador: o disco rígido, o SSD, o *pen drive*.
 
-::: {.callout-warning}
-A linguagem Simples ainda não tem comandos para arquivos. Este capítulo depende dessa extensão do jswi, ou pode apresentar os arquivos em C, como nos slides.
+::: {.callout-important title="Arquivos e o jswi"}
+Os exemplos deste capítulo estão escritos na **linguagem C**, como nos slides da
+disciplina, e não na linguagem Simples. Um programa que usa arquivos precisa ter
+acesso ao **sistema de arquivos** do computador, para criar, abrir, ler e gravar os
+arquivos do disco. O jswi é executado dentro do navegador, e os navegadores, por
+segurança, não deixam que uma página leia ou grave livremente os arquivos do
+computador de quem a visita. Por isso, o jswi não tem comandos para arquivos, e os
+programas deste capítulo não podem ser executados no livro.
+
+Para executá-los, use um compilador da linguagem C instalado no computador, como o
+`gcc`. Com o programa gravado no arquivo `programa.c`, os comandos
+
+```bash
+gcc programa.c -o programa
+./programa
+```
+
+compilam e executam o programa. No Windows, o executável se chama `programa.exe`.
 :::
 
 ## Conceito
 
-<!-- A escrever. -->
+Um **arquivo** é um conjunto de dados gravado na memória secundária, identificado por
+um **nome**, como `notas.txt`. Nos algoritmos e nas linguagens de programação,
+distinguem-se dois tipos de arquivos, nos quais os dados de um programa podem ser
+gravados e lidos, e persistir entre as suas execuções:
+
+- os **arquivos de texto**;
+- os **arquivos binários**.
 
 ## Arquivos de texto
 
-<!-- A escrever. -->
+Os **arquivos de texto** contêm dados codificados como uma sequência de
+**caracteres**, organizados em linhas. São arquivos de texto simples, como um
+documento com a extensão `.txt`, e também os programas que escrevemos: um arquivo
+`.sim` ou `.c` é um arquivo de texto.
+
+Como são formados por caracteres, os arquivos de texto podem ser lidos facilmente por
+pessoas, abertos em qualquer editor de texto, e são muito usados para guardar
+informações lidas e manipuladas por programas. A leitura e a escrita de arquivos de
+texto são, em geral, mais simples que as de arquivos binários, porque os caracteres
+são guardados numa codificação padronizada, como a ASCII ou a UTF-8.
+
+Num arquivo de texto, o número 2026 é guardado como os quatro caracteres `2`, `0`,
+`2` e `6`, que ocupam 4 bytes; e o número 7,5 é guardado como os caracteres `7`, `.`
+e `5`.
 
 ## Arquivos binários
 
-<!-- A escrever. -->
+Um **arquivo binário** contém dados codificados diretamente na representação binária
+usada pelo computador, a mesma usada na memória. O número inteiro 2026, por exemplo, é
+guardado com os mesmos 4 bytes que ocupa numa variável inteira, e não como
+caracteres.
+
+Os arquivos binários são usados principalmente para guardar dados estruturados,
+como imagens, áudio, vídeo, programas executáveis e registros de um programa. Eles
+costumam ser mais compactos que os de texto e são lidos e gravados mais rapidamente,
+porque não há conversão entre números e caracteres. Em compensação, não podem ser
+lidos por pessoas num editor de texto, e a sua leitura e escrita exigem conhecer de
+antemão a sua estrutura: quantos bytes tem cada dado, e em que ordem eles estão.
+
+## Arquivos em C
+
+O sistema de arquivos da linguagem C foi definido para trabalhar com diversos
+dispositivos: **impressoras**, **terminais**, **discos**. Esses dispositivos são vistos
+pelo programa como arquivos lógicos, chamados de ***streams*** (fluxos), que são uma
+abstração do dispositivo. O dispositivo real é chamado de **arquivo**: um arquivo do
+disco, a impressora, o console. Uma *stream* é associada a um arquivo por uma operação
+de **abertura** do arquivo.
+
+O teclado e a tela também são *streams*, abertas automaticamente quando o programa
+começa: `stdin`, a entrada padrão, e `stdout`, a saída padrão. É por isso que ler um
+arquivo se parece tanto com ler do teclado.
+
+Há dois conjuntos de funções de entrada e saída em C: a **E/S ANSI**, com *buffer*, ou
+formatada, e a **E/S UNIX**, sem *buffer*, ou não formatada. Daremos ênfase ao
+primeiro conjunto, que faz parte do padrão da linguagem e funciona da mesma forma em
+qualquer sistema. As suas principais funções, declaradas no arquivo de cabeçalho
+`stdio.h`, estão na @tbl-funcoes-arquivo.
+
+| Função                | Descrição                                          |
+|-----------------------|----------------------------------------------------|
+| `fopen()`             | abre um arquivo (associa uma *stream* ao arquivo)  |
+| `fclose()`            | fecha um arquivo                                   |
+| `putc()` e `fputc()`  | escreve um caractere no arquivo                    |
+| `getc()` e `fgetc()`  | lê um caractere do arquivo                         |
+| `fprintf()`           | escrita formatada no arquivo                       |
+| `fscanf()`            | leitura formatada do arquivo                       |
+| `fputs()`             | escreve uma cadeia de caracteres no arquivo        |
+| `fgets()`             | lê uma cadeia de caracteres do arquivo             |
+| `feof()`              | verdadeiro se o fim do arquivo foi alcançado       |
+| `fwrite()`            | escrita de registros no arquivo                    |
+| `fread()`             | leitura de registros do arquivo                    |
+| `fseek()`             | posiciona num registro do arquivo                  |
+
+: Funções de arquivo da linguagem C. {#tbl-funcoes-arquivo}
+
+### Ponteiro para arquivo
+
+A estrutura `FILE`, predefinida em `stdio.h`, contém as informações sobre um arquivo
+aberto: o seu nome, a sua situação (aberto ou fechado) e a posição atual de leitura
+ou escrita. O programa manipula o arquivo por meio de um **ponteiro** para essa
+estrutura, como os ponteiros do @sec-modularizacao. Uma variável ponteiro de arquivo é
+declarada assim:
+
+```c
+FILE *arq;
+```
+
+### Abrindo arquivos
+
+A função que abre um arquivo é `fopen()`. Ela recebe o **nome físico** do arquivo,
+isto é, o nome com que ele aparece no disco, e o **modo** como ele deve ser aberto, e
+devolve um ponteiro associado ao arquivo, ou `NULL` (nulo), se o arquivo não puder ser
+aberto. Por exemplo:
+
+```c
+arq = fopen("teste.txt", "w");
+```
+
+O modo é formado pela combinação das letras `r` (*read*, leitura), `w` (*write*,
+escrita), `a` (*append*, acréscimo), `b` (*binary*, binário), `t` (*text*, texto) e
+`+` (leitura e escrita), como mostra a @tbl-modos.
+
+| Modo                    | Significado                                                       |
+|-------------------------|-------------------------------------------------------------------|
+| `r` ou `rt`             | abre um arquivo texto, que já deve existir, para leitura          |
+| `w` ou `wt`             | cria um arquivo texto para escrita (se ele existir, é apagado)    |
+| `a` ou `at`             | abre um arquivo texto para acrescentar dados no fim               |
+| `rb`, `wb` ou `ab`      | abre, cria ou acrescenta num arquivo binário                      |
+| `r+`, `w+` ou `a+`      | abre, cria ou acrescenta num arquivo texto, para leitura e escrita |
+| `r+b`, `w+b` ou `a+b`   | abre, cria ou acrescenta num arquivo binário, para leitura e escrita |
+
+: Modos de abertura de arquivos em C. {#tbl-modos}
+
+Cuidado com o modo `w`: ele cria um arquivo novo, vazio, e, se já existir um arquivo
+com o mesmo nome, o seu conteúdo é **perdido**. Para acrescentar dados a um arquivo
+existente, use o modo `a`.
+
+### Fechando arquivos
+
+A função `fclose()` fecha o arquivo. Antes de fechar, ela esvazia o *buffer*: os
+dados que o programa mandou gravar e que ainda estavam numa área de memória
+intermediária são gravados de fato no disco. Um arquivo que não é fechado pode ficar
+incompleto.
+
+```c
+fclose(arq);
+```
+
+O programa a seguir tenta abrir o arquivo `teste.txt` para leitura e informa se
+conseguiu. Repare que o arquivo só é fechado se tiver sido aberto: chamar `fclose()`
+com o ponteiro `NULL` é um erro.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    FILE *arq;
+    arq = fopen("teste.txt", "r");
+    if (arq == NULL) {
+        puts("Arquivo não existe");
+        return 1;
+    }
+    puts("Arquivo aberto");
+    fclose(arq);
+    return 0;
+}
+```
+
+O teste do valor devolvido por `fopen()` deve estar em todo programa que usa
+arquivos: o arquivo pode não existir, o nome pode estar errado, ou o programa pode não
+ter permissão para gravar na pasta.
 
 ## Leitura e escrita
 
-<!-- A escrever. -->
+As funções `fgetc()`, `fputc()`, `fscanf()`, `fprintf()`, `fgets()` e `fputs()`
+funcionam de forma parecida com a leitura do teclado e a escrita na tela. A diferença
+é que elas têm um parâmetro a mais, o ponteiro do arquivo, que indica de onde o dado
+é lido ou onde é escrito. Por exemplo, `fprintf(arq, "%d\n", x)` escreve o valor de
+`x` no arquivo, assim como `printf("%d\n", x)` o escreve na tela.
+
+### Lendo caractere a caractere
+
+O programa a seguir mostra na tela o conteúdo de um arquivo de texto, lendo-o
+caractere a caractere com `fgetc()`. Quando não há mais caracteres, `fgetc()` devolve
+o valor especial `EOF` (*end of file*, fim de arquivo). Por isso, a variável `c` é
+declarada como `int`, e não como `char`: ela precisa guardar qualquer caractere e
+também o valor `EOF`.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    FILE *arq;
+    int c;
+    arq = fopen("texto.txt", "r");
+    if (arq == NULL) {
+        puts("Arquivo não existe");
+        return 1;
+    }
+    c = fgetc(arq);
+    while (c != EOF) {
+        putchar(c);
+        c = fgetc(arq);
+    }
+    fclose(arq);
+    return 0;
+}
+```
+
+A repetição tem a forma com a condição no meio, do @sec-repeticao: a leitura é feita
+antes da repetição e de novo no fim de cada volta, e o valor `EOF` faz o papel do
+sentinela. A função `feof()` também indica o fim do arquivo, mas só depois que uma
+leitura tentou passar do fim; por isso, o teste do valor devolvido pela própria
+leitura é mais seguro.
+
+### Gravando e lendo dados formatados
+
+O programa a seguir lê do teclado o nome e a nota de alguns alunos e os grava no
+arquivo de texto `notas.txt`, um aluno por linha, com `fprintf()`.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    FILE *arq;
+    char nome[50];
+    float nota;
+    int i, n;
+    arq = fopen("notas.txt", "w");
+    if (arq == NULL) {
+        puts("Não foi possível criar o arquivo");
+        return 1;
+    }
+    printf("Quantos alunos? ");
+    scanf("%d", &n);
+    for (i = 0; i < n; i++) {
+        printf("Nome e nota do aluno %d: ", i + 1);
+        scanf("%49s %f", nome, &nota);
+        fprintf(arq, "%s %.1f\n", nome, nota);
+    }
+    fclose(arq);
+    printf("%d alunos gravados em notas.txt\n", n);
+    return 0;
+}
+```
+
+A linguagem C usa o **ponto** como separador decimal, e não a vírgula: digite as notas
+como `8.5`. Depois de executar o programa com três alunos, o arquivo `notas.txt` pode
+ser aberto num editor de texto, e contém:
+
+```
+Ana 7.0
+Bruno 8.5
+Carla 6.0
+```
+
+Outro programa, executado depois, em outro dia, lê o mesmo arquivo com `fscanf()` e
+calcula a média, sem que nada precise ser digitado de novo:
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    FILE *arq;
+    char nome[50];
+    float nota, soma = 0;
+    int n = 0;
+    arq = fopen("notas.txt", "r");
+    if (arq == NULL) {
+        puts("Arquivo notas.txt não existe");
+        return 1;
+    }
+    while (fscanf(arq, "%49s %f", nome, &nota) == 2) {
+        printf("%-10s %5.1f\n", nome, nota);
+        soma = soma + nota;
+        n = n + 1;
+    }
+    fclose(arq);
+    if (n > 0)
+        printf("Média de %d alunos: %.2f\n", n, soma / n);
+    return 0;
+}
+```
+
+A função `fscanf()` devolve a quantidade de valores que conseguiu ler; quando chega ao
+fim do arquivo, devolve menos que 2, e a repetição termina. O programa não precisa
+saber de antemão quantos alunos há no arquivo. A saída é:
+
+```
+Ana          7.0
+Bruno        8.5
+Carla        6.0
+Média de 3 alunos: 7.17
+```
+
+### Arquivos binários: `fread()` e `fwrite()`
+
+As funções `fread()` e `fwrite()` servem para ler e gravar estruturas maiores, como
+vetores e registros, diretamente na forma binária. Os seus parâmetros são:
+
+```c
+fread(buffer, tamanho, quantidade, arquivo);
+fwrite(buffer, tamanho, quantidade, arquivo);
+```
+
+em que:
+
+- **buffer** é o endereço, na memória, da estrutura para onde os dados serão lidos,
+  no `fread()`, ou de onde serão gravados, no `fwrite()`;
+- **tamanho** é o tamanho, em bytes, de cada estrutura lida ou gravada, que é dado
+  pelo operador `sizeof`;
+- **quantidade** é o número de estruturas lidas ou gravadas de cada vez;
+- **arquivo** é o ponteiro do arquivo.
+
+Num arquivo binário de registros, todos os registros têm o mesmo tamanho. Por isso, o
+programa pode ir direto a um registro qualquer, sem ler os anteriores, com a função
+`fseek()`:
+
+```c
+int fseek(FILE *arquivo, long deslocamento, int origem);
+```
+
+Ela reposiciona o indicador de posição do arquivo, `deslocamento` bytes a partir da
+`origem`, que pode ser:
+
+- `SEEK_SET`, o começo do arquivo;
+- `SEEK_CUR`, a posição atual;
+- `SEEK_END`, o fim do arquivo.
+
+O `fseek()` é mais indicado para arquivos binários, em que a posição de cada dado pode
+ser calculada. O programa a seguir grava num arquivo binário um vetor de registros,
+como os do @sec-registros, e depois lê apenas o terceiro registro, saltando os dois
+primeiros.
+
+```c
+#include <stdio.h>
+
+struct Aluno {
+    char nome[20];
+    float nota;
+};
+
+int main(void) {
+    struct Aluno turma[3] = {
+        {"Ana", 7.0}, {"Bruno", 8.5}, {"Carla", 6.0}
+    };
+    struct Aluno a;
+    FILE *arq;
+    /* grava os 3 registros de uma vez */
+    arq = fopen("turma.dat", "wb");
+    if (arq == NULL)
+        return 1;
+    fwrite(turma, sizeof(struct Aluno), 3, arq);
+    fclose(arq);
+    /* lê só o terceiro registro (índice 2), sem ler os anteriores */
+    arq = fopen("turma.dat", "rb");
+    if (arq == NULL)
+        return 1;
+    fseek(arq, 2 * sizeof(struct Aluno), SEEK_SET);
+    fread(&a, sizeof(struct Aluno), 1, arq);
+    printf("Terceiro aluno: %s, nota %.1f\n", a.nome, a.nota);
+    fclose(arq);
+    return 0;
+}
+```
+
+A saída é `Terceiro aluno: Carla, nota 6.0`. O registro `struct Aluno` ocupa 24 bytes
+(20 do nome e 4 da nota), e o arquivo `turma.dat` fica com 72 bytes. Aberto num editor
+de texto, ele mostra os nomes no meio de caracteres sem sentido, que são as notas na
+forma binária e os bytes não usados dos nomes.
 
 ## Exercícios
 
-<!-- A escrever. -->
+1. Escreva um programa em C que leia o nome de um arquivo de texto e conte quantos
+   caracteres e quantas linhas ele tem. Dica: cada linha termina com o caractere
+   `'\n'`.
+2. Escreva um programa em C que copie um arquivo de texto para outro, caractere a
+   caractere, abrindo o primeiro para leitura e o segundo para escrita.
+3. Modifique o programa que grava as notas para que ele **acrescente** os novos alunos
+   ao arquivo `notas.txt`, em vez de apagar os que já estavam lá.
+4. Escreva um programa em C que leia o arquivo `notas.txt` e grave, num segundo
+   arquivo, `aprovados.txt`, apenas os alunos com nota maior ou igual a 6.
+5. Usando o arquivo binário `turma.dat`, escreva um programa que leia um número $k$ e
+   escreva o nome e a nota do aluno da posição $k$, usando `fseek()`. O que acontece se
+   $k$ for maior que a quantidade de alunos no arquivo? Como o programa pode
+   descobrir quantos registros o arquivo tem? Dica: use `fseek()` com `SEEK_END` e a
+   função `ftell()`, que devolve a posição atual no arquivo, em bytes.
+6. Escreva um programa que grave os números inteiros de 1 a 1000 num arquivo de texto,
+   um por linha, e num arquivo binário, com `fwrite()`. Compare os tamanhos dos dois
+   arquivos e explique a diferença.
