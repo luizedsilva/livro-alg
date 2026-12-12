@@ -19,6 +19,9 @@ programação, que estudaremos nesta parte do livro. Os outros são as expressõ
 (@sec-expressoes), a atribuição, a entrada e a saída (@sec-atribuicao) e as
 estruturas de condição (@sec-condicao) e de repetição (@sec-repeticao).
 
+As definições de constante, variável e comentário e a notação de pseudocódigo
+deste capítulo, inclusive a declaração com `declare`, seguem @farrer1999.
+
 ## Constantes
 
 Uma **constante** é um valor fixo, que não muda ao longo da execução do algoritmo.

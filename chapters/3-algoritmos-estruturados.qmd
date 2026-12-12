@@ -25,6 +25,9 @@ celular tem milhões de linhas, escritas e modificadas por equipes ao longo de a
 As técnicas de desenvolvimento estruturado, criadas para economizar o tempo do
 computador, tornaram-se essenciais para economizar o tempo das pessoas.
 
+A classificação dos problemas, os objetivos das técnicas e os princípios do
+desenvolvimento estruturado apresentados neste capítulo seguem @farrer1999.
+
 ## Tipos de problemas
 
 Do ponto de vista de quem desenvolve algoritmos, os problemas podem ser classificados

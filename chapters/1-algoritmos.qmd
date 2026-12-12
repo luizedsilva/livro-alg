@@ -24,7 +24,9 @@ algoritmo será escrito na linguagem Simples e executado aqui mesmo, no livro.
 
 ### Definição
 
-Para definir algoritmo, comecemos pela noção de ação.
+As definições de ação e de algoritmo a seguir, o exemplo dos termos de Fibonacci e a
+notação de pseudocódigo usada neste livro são as de @farrer1999. Para definir
+algoritmo, comecemos pela noção de ação.
 
 ::: {.callout-tip title="Ação"}
 **Ação** é um acontecimento que, a partir de um **estado inicial**, após um período
