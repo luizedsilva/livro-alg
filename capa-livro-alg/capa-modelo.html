@@ -13,12 +13,12 @@
   --lombada: 8mm;     /* 156 p. em offset 75 g ≈ 8 mm: confirme com a gráfica */
   --sangria: 3mm;
 
-  --verde: #1e3a34;
-  --verde-2: #284a42;
+  --vinho: #4a1c26;
+  --vinho-2: #5c2833;
   --creme: #f3eee3;
   --ouro: #b8924a;
   --ouro-escuro: #8f6b2c;
-  --cinza: #93aaa2;
+  --cinza: #b89ca1;
 }
 
 @page { size: calc(2 * 160mm + 8mm + 6mm) 236mm; margin: 0; }
@@ -31,18 +31,18 @@ body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   width: calc(2 * var(--largura) + var(--lombada) + 2 * var(--sangria));
   height: calc(var(--altura) + 2 * var(--sangria));
   background: var(--creme);
-  color: var(--verde);
+  color: var(--vinho);
   overflow: hidden;
   font-family: "EB Garamond", "EB Garamond 12", Georgia, serif;
 }
 
 /* ---------- Painéis ---------- */
 .verso   { position: absolute; left: 0; top: 0; width: calc(var(--sangria) + var(--largura)); height: 100%; }
-.lombada { position: absolute; left: calc(var(--sangria) + var(--largura)); top: 0; width: var(--lombada); height: 100%; background: var(--verde); }
+.lombada { position: absolute; left: calc(var(--sangria) + var(--largura)); top: 0; width: var(--lombada); height: 100%; background: var(--vinho); }
 .frente  { position: absolute; left: calc(var(--sangria) + var(--largura) + var(--lombada)); top: 0; width: calc(var(--largura) + var(--sangria)); height: 100%; }
 
 /* ---------- Frente ---------- */
-.frente .painel { position: absolute; left: 0; top: 0; width: 100%; height: 140mm; background: var(--verde); }
+.frente .painel { position: absolute; left: 0; top: 0; width: 100%; height: 140mm; background: var(--vinho); }
 .frente .painel svg { position: absolute; left: 0; top: 0; width: 163mm; height: 140mm; }
 .frente .autor {
   position: absolute; left: 13mm; top: 13mm;
@@ -71,7 +71,7 @@ body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .lombada .l-titulo span { margin-top: 10mm; }
 
 /* ---------- Verso ---------- */
-.verso .faixa { position: absolute; left: 0; top: 0; width: 100%; height: 12mm; background: var(--verde); }
+.verso .faixa { position: absolute; left: 0; top: 0; width: 100%; height: 12mm; background: var(--vinho); }
 .verso .titulo-v { position: absolute; left: 16mm; top: 24mm; font-style: italic; font-size: 6mm; }
 .verso .fio { position: absolute; left: 16mm; top: 34mm; width: 18mm; height: .6mm; background: var(--ouro); }
 .verso .sinopse {
@@ -81,7 +81,7 @@ body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .verso .sinopse p + p { margin-top: 2.6mm; text-indent: 0; }
 .verso .codigo {
   position: absolute; left: 16mm; top: 117mm; width: 128mm;
-  background: var(--verde); color: var(--creme); border-radius: 1.2mm;
+  background: var(--vinho); color: var(--creme); border-radius: 1.2mm;
   padding: 5mm 7mm; font-family: "DejaVu Sans Mono", monospace; font-size: 3.05mm; line-height: 1.6;
   white-space: pre;
 }

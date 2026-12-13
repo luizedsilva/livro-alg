@@ -16,12 +16,12 @@
   --lombada: 8mm;     /* 156 p. em offset 75 g ≈ 8 mm: confirme com a gráfica */
   --sangria: 3mm;
 
-  --verde: #1e3a34;
-  --verde-2: #284a42;
+  --vinho: #4a1c26;
+  --vinho-2: #5c2833;
   --creme: #f3eee3;
   --ouro: #b8924a;
   --ouro-escuro: #8f6b2c;
-  --cinza: #93aaa2;
+  --cinza: #b89ca1;
 }
 
 @page { size: calc(2 * 160mm + 8mm + 6mm) 236mm; margin: 0; }
@@ -34,18 +34,18 @@ body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   width: calc(2 * var(--largura) + var(--lombada) + 2 * var(--sangria));
   height: calc(var(--altura) + 2 * var(--sangria));
   background: var(--creme);
-  color: var(--verde);
+  color: var(--vinho);
   overflow: hidden;
   font-family: "EB Garamond", "EB Garamond 12", Georgia, serif;
 }
 
 /* ---------- Painéis ---------- */
 .verso   { position: absolute; left: 0; top: 0; width: calc(var(--sangria) + var(--largura)); height: 100%; }
-.lombada { position: absolute; left: calc(var(--sangria) + var(--largura)); top: 0; width: var(--lombada); height: 100%; background: var(--verde); }
+.lombada { position: absolute; left: calc(var(--sangria) + var(--largura)); top: 0; width: var(--lombada); height: 100%; background: var(--vinho); }
 .frente  { position: absolute; left: calc(var(--sangria) + var(--largura) + var(--lombada)); top: 0; width: calc(var(--largura) + var(--sangria)); height: 100%; }
 
 /* ---------- Frente ---------- */
-.frente .painel { position: absolute; left: 0; top: 0; width: 100%; height: 140mm; background: var(--verde); }
+.frente .painel { position: absolute; left: 0; top: 0; width: 100%; height: 140mm; background: var(--vinho); }
 .frente .painel svg { position: absolute; left: 0; top: 0; width: 163mm; height: 140mm; }
 .frente .autor {
   position: absolute; left: 13mm; top: 13mm;
@@ -74,7 +74,7 @@ body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .lombada .l-titulo span { margin-top: 10mm; }
 
 /* ---------- Verso ---------- */
-.verso .faixa { position: absolute; left: 0; top: 0; width: 100%; height: 12mm; background: var(--verde); }
+.verso .faixa { position: absolute; left: 0; top: 0; width: 100%; height: 12mm; background: var(--vinho); }
 .verso .titulo-v { position: absolute; left: 16mm; top: 24mm; font-style: italic; font-size: 6mm; }
 .verso .fio { position: absolute; left: 16mm; top: 34mm; width: 18mm; height: .6mm; background: var(--ouro); }
 .verso .sinopse {
@@ -84,7 +84,7 @@ body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .verso .sinopse p + p { margin-top: 2.6mm; text-indent: 0; }
 .verso .codigo {
   position: absolute; left: 16mm; top: 117mm; width: 128mm;
-  background: var(--verde); color: var(--creme); border-radius: 1.2mm;
+  background: var(--vinho); color: var(--creme); border-radius: 1.2mm;
   padding: 5mm 7mm; font-family: "DejaVu Sans Mono", monospace; font-size: 3.05mm; line-height: 1.6;
   white-space: pre;
 }
@@ -152,28 +152,28 @@ body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     <div class="painel">
       <!-- Fluxograma de uma repetição: escreve os números de 1 a N. -->
       <svg viewBox="0 0 163 140" xmlns="http://www.w3.org/2000/svg">
-        <defs><marker id="seta" viewBox="0 0 6 6" refX="5.4" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#93aaa2"/></marker></defs>
-        <rect x="56.54" y="30.5" width="18.92" height="7.0" rx="3.5" fill="#284a42" stroke="#b8924a" stroke-width=".35"/>
+        <defs><marker id="seta" viewBox="0 0 6 6" refX="5.4" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#b89ca1"/></marker></defs>
+        <rect x="56.54" y="30.5" width="18.92" height="7.0" rx="3.5" fill="#5c2833" stroke="#b8924a" stroke-width=".35"/>
         <text x="66" y="35.19" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="3.3" fill="#b8924a" xml:space="preserve">início</text>
-        <path d="M57.94,45.5 L78.86,45.5 L74.06,52.5 L53.14,52.5 z" fill="#284a42" stroke="#4f7268" stroke-width=".35"/>
+        <path d="M57.94,45.5 L78.86,45.5 L74.06,52.5 L53.14,52.5 z" fill="#5c2833" stroke="#86525d" stroke-width=".35"/>
         <text x="66" y="50.19" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="3.3" fill="#f3eee3" xml:space="preserve">leia N</text>
-        <rect x="57.53" y="59.5" width="16.93" height="7.0" rx=".8" fill="#284a42" stroke="#4f7268" stroke-width=".35"/>
+        <rect x="57.53" y="59.5" width="16.93" height="7.0" rx=".8" fill="#5c2833" stroke="#86525d" stroke-width=".35"/>
         <text x="66" y="64.19" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="3.3" fill="#f3eee3" xml:space="preserve">I ← 1</text>
-        <path d="M66,73.5 L85.0,82 L66,90.5 L47.0,82 z" fill="#284a42" stroke="#b8924a" stroke-width=".35"/>
+        <path d="M66,73.5 L85.0,82 L66,90.5 L47.0,82 z" fill="#5c2833" stroke="#b8924a" stroke-width=".35"/>
         <text x="66" y="83.19" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="3.3" fill="#b8924a" xml:space="preserve">I ≤ N ?</text>
-        <path d="M54.96,98.5 L81.84,98.5 L77.04,105.5 L50.16,105.5 z" fill="#284a42" stroke="#4f7268" stroke-width=".35"/>
+        <path d="M54.96,98.5 L81.84,98.5 L77.04,105.5 L50.16,105.5 z" fill="#5c2833" stroke="#86525d" stroke-width=".35"/>
         <text x="66" y="103.19" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="3.3" fill="#f3eee3" xml:space="preserve">escreva I</text>
-        <rect x="53.56" y="113.5" width="24.88" height="7.0" rx=".8" fill="#284a42" stroke="#4f7268" stroke-width=".35"/>
+        <rect x="53.56" y="113.5" width="24.88" height="7.0" rx=".8" fill="#5c2833" stroke="#86525d" stroke-width=".35"/>
         <text x="66" y="118.19" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="3.3" fill="#f3eee3" xml:space="preserve">I ← I + 1</text>
-        <rect x="119.52" y="78.5" width="12.96" height="7.0" rx="3.5" fill="#284a42" stroke="#b8924a" stroke-width=".35"/>
+        <rect x="119.52" y="78.5" width="12.96" height="7.0" rx="3.5" fill="#5c2833" stroke="#b8924a" stroke-width=".35"/>
         <text x="126" y="83.19" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="3.3" fill="#b8924a" xml:space="preserve">fim</text>
-        <path d="M66.00,37.50 L66.00,45.50" fill="none" stroke="#93aaa2" stroke-width=".35" marker-end="url(#seta)"/>
-        <path d="M66.00,52.50 L66.00,59.50" fill="none" stroke="#93aaa2" stroke-width=".35" marker-end="url(#seta)"/>
-        <path d="M66.00,66.50 L66.00,73.50" fill="none" stroke="#93aaa2" stroke-width=".35" marker-end="url(#seta)"/>
-        <path d="M66.00,90.50 L66.00,98.50" fill="none" stroke="#93aaa2" stroke-width=".35" marker-end="url(#seta)"/>
-        <path d="M66.00,105.50 L66.00,113.50" fill="none" stroke="#93aaa2" stroke-width=".35" marker-end="url(#seta)"/>
-        <path d="M53.56,117.00 L35.00,117.00 L35.00,82.00 L47.00,82.00" fill="none" stroke="#93aaa2" stroke-width=".35" marker-end="url(#seta)"/>
-        <path d="M85.00,82.00 L119.52,82.00" fill="none" stroke="#93aaa2" stroke-width=".35" marker-end="url(#seta)"/>
+        <path d="M66.00,37.50 L66.00,45.50" fill="none" stroke="#b89ca1" stroke-width=".35" marker-end="url(#seta)"/>
+        <path d="M66.00,52.50 L66.00,59.50" fill="none" stroke="#b89ca1" stroke-width=".35" marker-end="url(#seta)"/>
+        <path d="M66.00,66.50 L66.00,73.50" fill="none" stroke="#b89ca1" stroke-width=".35" marker-end="url(#seta)"/>
+        <path d="M66.00,90.50 L66.00,98.50" fill="none" stroke="#b89ca1" stroke-width=".35" marker-end="url(#seta)"/>
+        <path d="M66.00,105.50 L66.00,113.50" fill="none" stroke="#b89ca1" stroke-width=".35" marker-end="url(#seta)"/>
+        <path d="M53.56,117.00 L35.00,117.00 L35.00,82.00 L47.00,82.00" fill="none" stroke="#b89ca1" stroke-width=".35" marker-end="url(#seta)"/>
+        <path d="M85.00,82.00 L119.52,82.00" fill="none" stroke="#b89ca1" stroke-width=".35" marker-end="url(#seta)"/>
         <text x="68.5" y="95.0" text-anchor="start" font-family="EB Garamond" font-style="italic" font-size="4" fill="#b8924a">sim</text>
         <text x="102.26005" y="79.5" text-anchor="middle" font-family="EB Garamond" font-style="italic" font-size="4" fill="#b8924a">não</text>
       </svg>

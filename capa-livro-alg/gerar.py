@@ -41,8 +41,8 @@ for fam, estilo, arq, fmt in FONTES:
 FS = 3.3            # tamanho da fonte mono (mm)
 CW = FS * 0.602     # largura de um caractere DejaVu Sans Mono
 H = 7.0             # altura das caixas
-VERDE, VERDE2 = "#1e3a34", "#284a42"
-CREME, OURO, CINZA, BORDA = "#f3eee3", "#b8924a", "#93aaa2", "#4f7268"
+VINHO, VINHO2 = "#4a1c26", "#5c2833"
+CREME, OURO, CINZA, BORDA = "#f3eee3", "#b8924a", "#b89ca1", "#86525d"
 CX = 66             # coluna principal
 
 svg = [f'<defs><marker id="seta" viewBox="0 0 6 6" refX="5.4" refY="3" markerWidth="5" '
@@ -73,7 +73,7 @@ def largura(t):
 def oval(x, y, t):
     w = largura(t)
     svg.append(f'<rect x="{x - w / 2:.2f}" y="{y - H / 2}" width="{w:.2f}" height="{H}" rx="{H / 2}" '
-               f'fill="{VERDE2}" stroke="{OURO}" stroke-width=".35"/>')
+               f'fill="{VINHO2}" stroke="{OURO}" stroke-width=".35"/>')
     svg.append(texto(x, y, t, OURO))
     return w
 
@@ -81,7 +81,7 @@ def oval(x, y, t):
 def caixa(x, y, t):
     w = largura(t)
     svg.append(f'<rect x="{x - w / 2:.2f}" y="{y - H / 2}" width="{w:.2f}" height="{H}" rx=".8" '
-               f'fill="{VERDE2}" stroke="{BORDA}" stroke-width=".35"/>')
+               f'fill="{VINHO2}" stroke="{BORDA}" stroke-width=".35"/>')
     svg.append(texto(x, y, t))
     return w
 
@@ -90,14 +90,14 @@ def paralelogramo(x, y, t):
     w, k = largura(t) + 2, 2.4
     x0, x1, y0, y1 = x - w / 2, x + w / 2, y - H / 2, y + H / 2
     svg.append(f'<path d="M{x0 + k:.2f},{y0} L{x1 + k:.2f},{y0} L{x1 - k:.2f},{y1} L{x0 - k:.2f},{y1} z" '
-               f'fill="{VERDE2}" stroke="{BORDA}" stroke-width=".35"/>')
+               f'fill="{VINHO2}" stroke="{BORDA}" stroke-width=".35"/>')
     svg.append(texto(x, y, t))
     return w
 
 
 def losango(x, y, t, w=38, h=17):
     svg.append(f'<path d="M{x},{y - h / 2} L{x + w / 2},{y} L{x},{y + h / 2} L{x - w / 2},{y} z" '
-               f'fill="{VERDE2}" stroke="{OURO}" stroke-width=".35"/>')
+               f'fill="{VINHO2}" stroke="{OURO}" stroke-width=".35"/>')
     svg.append(texto(x, y, t, OURO))
     return w, h
 
