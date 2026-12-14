@@ -18,6 +18,7 @@ realce de sintaxe.
 | --- | --- |
 | `_quarto.yml` | Configuração do livro: capítulos, formatos (HTML, PDF, EPUB) e endereço do jswi. |
 | `index.qmd` | Prefácio (página inicial do site). |
+| `chapters/dedicatoria.qmd` | Dedicatória. No PDF ela vem de `before-body.tex` (ao alterar um texto, altere o outro); `dedicatoria.lua` a põe antes do Prefácio no EPUB e no DOCX. |
 | `chapters/` | Capítulos, apêndices, referências (`referencias.bib`) e imagens (`images/`). |
 | `simples.lua` | Filtro que transforma os blocos `{.simples .executavel}` em programas executáveis (HTML). |
 | `simples.xml` | Realce de sintaxe da linguagem Simples (PDF, EPUB e HTML). |

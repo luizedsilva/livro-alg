@@ -17,6 +17,7 @@ number-depth: 2
 
 filters:
   - simples.lua
+  - dedicatoria.lua
 
 # Endereço do jswi (compilador Simples + MVS) carregado pelos blocos executáveis.
 # Para fixar uma versão, use um commit pelo jsDelivr, por exemplo:
@@ -43,6 +44,7 @@ book:
   cover-image-alt: "Capa do livro Algoritmos: uma abordagem interativa com a linguagem Simples, de Luiz Eduardo da Silva"
   chapters:
     - index.qmd               # prefácio (página inicial do site)
+    - chapters/dedicatoria.qmd
     - part: "Fundamentos"
       chapters:
         - chapters/1-algoritmos.qmd
