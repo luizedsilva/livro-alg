@@ -347,6 +347,15 @@ Nas instruções da MVS, é fácil reconhecer o Programa 1:
 A MVS tem outras características, como a **Pilha M**, onde ficam os valores das
 variáveis e os resultados intermediários das contas, que veremos ao longo do livro.
 
+Neste livro, a linguagem Simples e a MVS são ferramentas para aprender algoritmos e
+programação: não é preciso conhecer a MVS a fundo para escrever programas. Quem quiser ir
+além encontra as duas no livro
+[*Teoria de Linguagens e Compiladores*](https://luizedsilva.github.io/livro-tlc/), que as
+usa para ensinar a construção de um compilador e o funcionamento de uma máquina baseada em
+pilha. Lá se vê como cada comando em Simples é traduzido para instruções da MVS, como a
+Pilha M guarda variáveis e resultados intermediários e como a máquina executa o programa
+passo a passo.
+
 ## Exercícios
 
 1. Descreva, com as suas palavras, o que acontece em cada passo do ciclo de máquina.
