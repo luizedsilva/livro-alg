@@ -12,7 +12,7 @@ A notação de algoritmos em pseudocódigo, as definições dos itens fundamenta
 
 Os algoritmos do livro são escritos na linguagem **Simples**, uma linguagem de programação didática, em português, criada para o ensino de algoritmos e de compiladores. Um programa em Simples é compilado para a **MVS**, uma máquina virtual de pilha, que o executa.
 
-```{.simples .executavel}
+```{.simples .executavel exemplo="olamundo"}
 programa ola
 inicio
     escreva "Olá, mundo!"
@@ -31,7 +31,7 @@ Em cada bloco executável:
 :::
 
 ::: {.content-hidden when-format="html:js"}
-Para executar um exemplo, copie o programa para o editor do [jswi](https://luizedsilva.github.io/jswi/), que roda no navegador, e pressione **Executar**. O uso do jswi é descrito no @sec-jswi.
+Abaixo de cada programa há um QR code e um link que abrem o programa no [jswi](https://luizedsilva.github.io/jswi/), que compila e executa programas Simples no navegador, sem instalar nada. Aponte a câmera do celular para o QR code, ou clique no link, e pressione **▶ Executar**. No jswi, o programa pode ser alterado e executado de novo, e também depurado. O uso do jswi é descrito no @sec-jswi.
 
 Este livro também está disponível online, em <https://luizedsilva.github.io/livro-alg/>. Lá, os exemplos podem ser executados, depurados e modificados diretamente na página.
 :::

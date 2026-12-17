@@ -16,6 +16,18 @@
 }
 \usepackage{amsmath}
 \usepackage{tikz}   % usado para posicionar a capa
+
+% Abaixo de cada programa executável (filtro simples.lua): QR code e link
+% que abrem o programa no jswi. \exemplojswi{<url>}. O bloco não se separa
+% do código na quebra de página.
+\usepackage{qrcode}
+\newcommand{\exemplojswi}[1]{%
+  \par\nopagebreak\smallskip\noindent
+  \begin{minipage}[c]{1.6cm}\qrcode[height=1.4cm]{#1}\end{minipage}%
+  \begin{minipage}[c]{\dimexpr\linewidth-1.6cm\relax}
+    \footnotesize\textit{Execute no jswi:}\\
+    \href{#1}{\nolinkurl{#1}}
+  \end{minipage}\par\medskip}
 \allowdisplaybreaks
 
 % Espaço suficiente para o cabeçalho

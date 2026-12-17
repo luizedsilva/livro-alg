@@ -20,7 +20,8 @@ realce de sintaxe.
 | `index.qmd` | Prefácio (página inicial do site). |
 | `chapters/dedicatoria.qmd` | Dedicatória. No PDF ela vem de `before-body.tex` (ao alterar um texto, altere o outro); `dedicatoria.lua` a põe antes do Prefácio no EPUB e no DOCX. |
 | `chapters/` | Capítulos, apêndices, referências (`referencias.bib`) e imagens (`images/`). |
-| `simples.lua` | Filtro que transforma os blocos `{.simples .executavel}` em programas executáveis (HTML). |
+| `simples.lua` | Filtro que transforma os blocos `{.simples .executavel}` em programas executáveis (HTML) e põe o QR code e o link do jswi abaixo deles (PDF, EPUB, DOCX). |
+| `exemplos.lua`, `scripts/exportar-exemplos.lua` | Nome de cada programa na pasta `exemplo/` do jswi e a cópia dos programas para lá; veja [QR codes e links para o jswi](#qr-codes-e-links-para-o-jswi). |
 | `simples.xml` | Realce de sintaxe da linguagem Simples (PDF, EPUB e HTML). |
 | `styles.css`, `include-in-header.tex` | Estilos do HTML/EPUB e do PDF. |
 | `slides/` | Slides das aulas (reveal.js), um projeto Quarto à parte; veja [Slides das aulas](#slides-das-aulas). |
@@ -49,6 +50,38 @@ fimprograma
   digita cada valor no terminal da página, e a sugestão aparece abaixo do editor como
   *Experimente digitar:*. No PDF e no EPUB, aparece abaixo do código como *Entrada:*.
 - `altura` (opcional): altura do editor, por exemplo `altura="14em"`.
+- `exemplo` (opcional): nome do programa na pasta `exemplo/` do jswi, usado no link e no QR code
+  dos formatos impressos (veja abaixo).
+
+### QR codes e links para o jswi
+
+No PDF, no EPUB e no DOCX, cada programa executável traz um QR code e um link que o abrem no jswi,
+por exemplo <https://luizedsilva.github.io/jswi/?exemplo=7-soma>. O jswi lê o programa da sua pasta
+[`exemplo/`](https://github.com/luizedsilva/jswi/tree/main/exemplo), um arquivo `.simples` por
+programa.
+
+O nome é `<capítulo>-<programa>`: o prefixo do arquivo do capítulo (o `9` de `9-repeticao.qmd`, o
+`a` de `a-linguagem-simples.qmd`) e o nome depois de `programa`, com `_` trocado por `-`. Um nome
+repetido no mesmo capítulo ganha `-2`, `-3`… (`9-maior`, `9-maior-2`). O atributo `exemplo` dá
+outro nome: o programa do Prefácio é `exemplo="olamundo"`. A regra está em `exemplos.lua`, usada
+pelo filtro e pelo script de exportação.
+
+**Depois de acrescentar, tirar, reordenar ou alterar um programa executável**, copie os programas
+para o jswi e publique o jswi:
+
+```bash
+pandoc lua scripts/exportar-exemplos.lua ../caminho/do/jswi/exemplo
+cd ../caminho/do/jswi && npm test     # compila e executa todos os exemplos
+git add exemplo && git commit -m "Exemplos do livro de Algoritmos" && git push
+```
+
+Inserir um programa no meio de um capítulo não muda o nome dos outros, a não ser que ele tenha o
+mesmo nome de programa de outro do mesmo capítulo: aí os sufixos `-2`, `-3`… mudam. Para fixar um
+nome, use o atributo `exemplo`.
+
+No PDF, o QR code é desenhado pelo pacote `qrcode` do LaTeX (`\exemplojswi`, em
+`include-in-header.tex`). No EPUB e no DOCX, é uma imagem gerada pelo programa `qrencode`
+(`sudo apt install qrencode`); sem ele, fica só o link.
 
 Os algoritmos em pseudocódigo vão em blocos ```` ```pseudocodigo ````: as palavras das estruturas de
 controle (`algoritmo`, `se`, `então`, `senão`, `fim-se`, `repita`, `interrompa`, `fim-repita`,
@@ -68,6 +101,7 @@ do jswi: ao mudar a linguagem, atualize os dois.
 quarto preview            # site com atualização automática
 quarto render             # HTML, PDF e EPUB em _book/
 quarto render --to pdf    # só um formato
+quarto render --to docx   # DOCX (não está na lista de formatos do _quarto.yml)
 ```
 
 O PDF precisa de uma distribuição LaTeX (por exemplo, `quarto install tinytex`).

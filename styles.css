@@ -225,3 +225,7 @@ h1.dedicatoria-titulo {
   text-align: right;
   margin: 2em 0 3em 25%;
 }
+
+/* EPUB: QR code e link que abrem o programa no jswi (filtro simples.lua) */
+.exemplo-jswi p { font-size: 0.85em; }
+.exemplo-jswi img { vertical-align: middle; margin-right: 0.5em; }

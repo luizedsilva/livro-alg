@@ -8,6 +8,10 @@ O **jswi** (*jsimples web interpreter*) reúne o compilador da linguagem Simples
 
 A página tem o editor à esquerda e, à direita, as abas **Terminal**, **Depuração MVS**, **Código MVS** e **Símbolos**. O seletor **Exemplos…** carrega programas prontos.
 
+## Abrir os exemplos do livro
+
+No PDF e no EPUB, o QR code e o link abaixo de cada programa abrem o jswi com o programa já no editor: o endereço termina em `?exemplo=` e o nome do programa, como em <https://luizedsilva.github.io/jswi/?exemplo=olamundo>. O terminal mostra a entrada sugerida, quando o programa lê valores. O programa pode ser alterado à vontade: a alteração fica só na página aberta.
+
 ## Executar um programa
 
 **▶ Executar** (ou Ctrl+Enter) compila e executa o programa. Os erros de compilação aparecem no terminal, com a linha e a coluna, e a linha fica marcada no editor. Quando o programa executa um `leia`, o terminal espera um valor: digite-o e tecle Enter. Uma mesma linha pode trazer vários valores, separados por espaço.

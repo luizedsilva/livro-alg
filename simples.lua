@@ -22,11 +22,17 @@
 --   layout   "inline" (editor e terminal empilhados, o padrão) ou "page"
 --            (lado a lado, usado nos slides). O padrão do documento pode ser
 --            dado em "jswi-layout" (_quarto.yml).
+--   exemplo  nome do programa na pasta exemplo/ do jswi (padrão:
+--            <capítulo>-<programa>, por exemplo 9-media; veja exemplos.lua)
 --
 -- HTML: o bloco vira um editor com os botões Executar, Depurar, Depuração MVS,
 --   Código MVS e o terminal.
 -- PDF/EPUB/DOCX (formatos sem JavaScript): o código é impresso com realce de
---   sintaxe (simples.xml), seguido da entrada sugerida, se houver.
+--   sintaxe (simples.xml), seguido da entrada sugerida, se houver, e de um QR
+--   code e um link que abrem o programa no jswi (<jswi-url>?exemplo=<nome>).
+--   No PDF, o QR code é desenhado pelo pacote qrcode do LaTeX; no EPUB e no
+--   DOCX, é uma imagem PNG gerada pelo programa qrencode (sem ele, fica só o link).
+--   Os programas são copiados para o jswi por scripts/exportar-exemplos.lua.
 -- Um bloco {.simples} sem .executavel é só código com realce, em todos os formatos.
 --
 -- O jswi é carregado do endereço em "jswi-url" (_quarto.yml).
@@ -37,6 +43,25 @@ local CODEMIRROR = "https://cdn.jsdelivr.net/npm/codemirror@5.65.18/"
 local jswi_url = JSWI_DEFAULT
 local jswi_layout = ""
 local header_added = false
+
+-- exemplos.lua fica na mesma pasta deste filtro
+local exemplos = dofile(pandoc.path.join({
+  pandoc.path.directory(PANDOC_SCRIPT_FILE or "simples.lua"), "exemplos.lua" }))
+local proximo_nome = nil -- contador de nomes do capítulo atual
+
+-- No PDF (e no EPUB e no DOCX) do livro, o Quarto junta todos os capítulos num
+-- só documento e marca o início de cada um com um comentário
+-- <!-- quarto-file-metadata: base64(JSON) -->, que traz o arquivo (bookItemFile).
+-- O nome dos exemplos depende do capítulo: o contador recomeça em cada marca.
+local function marca_capitulo(el)
+  local b64 = el.text:match("quarto%-file%-metadata:%s*([%w+/=]+)")
+  if not b64 then return nil end
+  local ok, info = pcall(function() return pandoc.json.decode(quarto.base64.decode(b64)) end)
+  if ok and type(info) == "table" and info.bookItemFile then
+    proximo_nome = exemplos.novo(info.bookItemFile)
+  end
+  return nil
+end
 
 local function read_meta(meta)
   if meta["jswi-url"] then
@@ -72,10 +97,40 @@ local function escape_html(s)
   return (s:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"):gsub('"', "&quot;"))
 end
 
+-- QR code em PNG (EPUB e DOCX), guardado no mediabag; nil sem o qrencode.
+local function qr_png(nome, url)
+  local ok, png = pcall(pandoc.pipe, "qrencode", { "-t", "PNG", "-s", "8", "-m", "2", "-o", "-", url }, "")
+  if not ok or not png or png == "" then return nil end
+  local arquivo = "qrcode/" .. nome .. ".png"
+  pandoc.mediabag.insert(arquivo, "image/png", png)
+  return arquivo
+end
+
+-- Link e QR code que abrem o programa no jswi (formatos impressos).
+local function link_jswi(nome)
+  local url = exemplos.url(jswi_url, nome)
+  if quarto.doc.is_format("latex") then
+    -- \exemplojswi está em include-in-header.tex
+    return pandoc.RawBlock("latex", "\\exemplojswi{" .. url .. "}")
+  end
+  local inlines = {}
+  local png = qr_png(nome, url)
+  if png then
+    table.insert(inlines, pandoc.Image({}, png, "", pandoc.Attr("", {}, { { "width", "2.2cm" } })))
+    table.insert(inlines, pandoc.Space())
+  end
+  table.insert(inlines, pandoc.Emph({ pandoc.Str("Execute no jswi:") }))
+  table.insert(inlines, pandoc.Space())
+  table.insert(inlines, pandoc.Link({ pandoc.Str(url) }, url))
+  return pandoc.Div({ pandoc.Para(inlines) }, pandoc.Attr("", { "exemplo-jswi" }, {}))
+end
+
 local function code_block(el)
-  if not (el.classes:includes("simples") and el.classes:includes("executavel")) then
+  if not exemplos.executavel(el) then
     return nil
   end
+  if not proximo_nome then proximo_nome = exemplos.novo(quarto.doc.input_file) end
+  local nome = proximo_nome(el)
 
   local entrada = el.attributes["entrada"] or ""
   local altura = el.attributes["altura"] or ""
@@ -113,10 +168,13 @@ local function code_block(el)
       pandoc.Emph({ pandoc.Str("Entrada:") }), pandoc.Space(), pandoc.Code(entrada)
     }))
   end
+  table.insert(blocks, link_jswi(nome))
   return blocks
 end
 
 return {
   { Meta = read_meta },
-  { CodeBlock = code_block }
+  -- topdown: os blocos são visitados na ordem do texto, cada marca de
+  -- capítulo antes dos programas dele
+  { traverse = "topdown", RawBlock = marca_capitulo, CodeBlock = code_block }
 }
