@@ -6,9 +6,11 @@
 # Dedicatória {.unnumbered .dedicatoria-titulo}
 
 ::: {.dedicatoria custom-style="Dedicatória"}
-*Aos meus alunos das diversas disciplinas de Computação, com quem aprendi tanto quanto ensinei. Em especial, aos que viram este material nascer em sala de aula e acompanharam, turma após turma, cada nova versão das apresentações, dos exemplos e dos exercícios. Suas perguntas, dúvidas e sugestões estão presentes em cada página deste livro.*
+*À minha esposa, Regiane, companheira de todas as horas, que divide comigo os dias, os planos e as preocupações, e que tantas vezes segurou o mundo lá fora para que eu pudesse escrever. Sem a sua paciência, o seu incentivo e o seu amor, este livro não existiria.*
 
-*À minha esposa, Regiane, e às minhas filhas, Bibiana e Catarina, que, direta ou indiretamente, me dão o apoio necessário para desenvolver este e tantos outros trabalhos de ensino, pesquisa e extensão.*
+*Às minhas filhas, Bibiana e Catarina, minha maior alegria e meu maior orgulho. Que este livro seja, para vocês, um lembrete de que vale a pena aprender sempre, e de que cada hora que passei diante do computador também foi pensando em vocês.*
+
+*Aos meus alunos das diversas disciplinas de Computação, com quem aprendi tanto quanto ensinei, e que viram este material nascer em sala de aula. Suas perguntas, dúvidas e sugestões estão presentes em cada página.*
 
 ```{=openxml}
 <w:p><w:r><w:br w:type="page" /></w:r></w:p>
